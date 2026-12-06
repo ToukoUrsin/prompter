@@ -12,7 +12,9 @@ A rhythm game set in the prompter's box of an opera house. The singers have forg
 - **Encore:** write your own wrong line; the server asks Eleven Music to re-sing that one line of Act I live, keeping the orchestra around it.
 - **Gag reel:** every wrong line you have heard, 115 in all.
 
-Keyboard (Space, F, J) or touch (left and right half of the screen). Sound check and relaxed timing windows are in the menu.
+Two levels. **Prompter** has one cue per line. **Maestro** (the default) adds a cue on every sung syllable, 254 in all (1.68 to 2.4 cues a second): only the line cue decides whether she sings the right line, but a missed syllable breaks your combo and makes her glance down at the box. Every 20 cues in a row (8 on Prompter) the house applauds and throws roses.
+
+Keyboard (Space, F, J) or touch (left and right half of the screen; on a phone the two lanes stack, top and bottom). Sound check and relaxed timing windows are in the menu.
 
 ## How the music works
 
@@ -29,6 +31,10 @@ Why inpainting and not just generating the song again with the changed lyric? We
 So the game inpaints every line except the last line of an act, where the same-seed re-render matched better. Inpainting did not make the wrong line easier to hear (Scribe heard the full wrong line in 7/30 takes either way), so the pipeline screens 1 to 5 takes per wrong line with ElevenLabs Scribe and keeps a take only if Scribe hears at least 60% of its words: 115 of 117 wrong lines made it. Eleven Music refused most inpainting requests on the Act III recording as "copyrighted material" (the Verdi melody and Piave text are public domain); those lines use same-seed re-renders, switched the same way.
 
 The cue times are the measured sung onsets: ElevenLabs Forced Alignment on the separated vocal stem, checked against Scribe (agree within 40 ms on 33 of 39 lines; Scribe's time is used on the one line where the two disagreed by more than a second). A recording of the game's own output with scripted taps matched the original on 23/23 on-time lines and the wrong take on 15/16 missed lines.
+
+Maestro's syllable cues come from the same Forced Alignment (character timings, split into Italian syllables); each one moves to the nearest note start in the vocal stem when one is within 90 ms (205 of 256), and cues stay at least 180 ms apart (`tools/sylls.py`).
+
+All test data and scripts are in [`proof/`](proof/README.md): the inpainting vs re-render test, the recording check, the 30-input test and the Maestro cue stats.
 
 Nobody has listened to every take with human ears yet; all quality numbers above are measurements, not listening tests.
 

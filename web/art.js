@@ -52,8 +52,12 @@ const BACKDROPS = {
     '<g id="guests" ' + shadow + '>' + [180, 330, 1180, 1340, 1460].map((x, k) => '<g transform="translate(' + x + ' 470)"><circle cx="0" cy="0" r="22" fill="' + INK + '"/><path d="M-40 160 Q-36 40 0 26 Q36 40 40 160Z" fill="' + ['#3a2c4f', '#6b1f2c', '#2d4038', '#4b2a1f', '#2f3a5c'][k] + '" stroke="' + INK + '" stroke-width="3"/></g>').join('') + '</g>' +
     floor('#7a4a2c', '#5f3920') + chandelier(560, 30, .8) + chandelier(1040, 30, .8),
 };
+let bdN = 0;
 export function backdrop(id) {
-  return '<svg class="backdrop" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + BACKDROPS[id]() +
+  // ids defined inside a backdrop get a per-copy suffix: with two copies (stage + curtain call) Chrome resolves url(#id) to the first, which may sit in a hidden screen and draw nothing
+  let s = BACKDROPS[id](); const k = ++bdN;
+  for (const m of new Set([...s.matchAll(/id="([\w-]+)"/g)].map((x) => x[1]))) s = s.split('id="' + m + '"').join('id="' + m + '-' + k + '"').split('url(#' + m + ')').join('url(#' + m + '-' + k + ')');
+  return '<svg class="backdrop" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s +
     '<rect width="1600" height="900" filter="url(#paper)" opacity=".9"/><rect y="560" width="1600" height="340" fill="url(#glow)"/></svg>';
 }
 

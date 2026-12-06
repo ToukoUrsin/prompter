@@ -7,7 +7,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('prompter.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('prompter.' + k, JSON.stringify(v)); } catch {} },
 };
-const settings = Object.assign({ offset: 0, windows: 'normal' }, store.get('settings', {}));
+const settings = Object.assign({ offset: 0, windows: 'normal', level: 'maestro' }, store.get('settings', {}));
+const LEVELS = { prompter: { name: 'Prompter', every: 4 }, maestro: { name: 'Maestro', every: 10 } };
 const WINDOWS = { normal: [0.045, 0.09, 0.14], relaxed: [0.062, 0.122, 0.185] };
 const GRADE = [['perfetto', 'Perfetto!', 'perfect', 100], ['bene', 'Bene!', 'good', 70], ['cosi', 'Così così', 'ok', 40]];
 const MARK = { C: 0.4, L: 0.88, R: 0.12 };
@@ -58,7 +59,17 @@ const UP = CURVE(true), DOWN = CURVE(false), XF = 0.04;
 
 // ---------- screens ----------
 const app = $('#app');
-function show(id) { for (const s of app.querySelectorAll('.screen')) s.hidden = s.id !== id; document.body.dataset.screen = id; if (id !== 'play') document.querySelectorAll('.bubble').forEach((e) => e.remove()); }
+function show(id) {
+  for (const s of app.querySelectorAll('.screen')) s.hidden = s.id !== id; document.body.dataset.screen = id;
+  if (id !== 'play') document.querySelectorAll('.bubble').forEach((e) => e.remove());
+  window.scrollTo(0, 0);
+  if (id === 'menu') { if (history.state) history.replaceState(null, ''); } else if (!history.state) history.pushState({ s: 'in' }, '');
+}
+// Back in the browser: in an act it pauses (the act stays), anywhere else it returns to the menu
+addEventListener('popstate', () => {
+  if (run && !run.done && document.body.dataset.screen === 'play') { history.pushState({ s: 'in' }, ''); pause(); return; }
+  stopCheck(); if (gagSrc) try { gagSrc.stop(); } catch {} menu();
+});
 
 function gags() { return new Set(store.get('gags', [])); }
 function addGag(k) { const g = gags(); const isNew = !g.has(k); g.add(k); store.set('gags', [...g]); return isNew; }
@@ -67,12 +78,14 @@ let totalGags = 0;
 async function menu() {
   show('menu'); stopRun();
   const best = store.get('best', {});
+  for (const b of document.querySelectorAll('#level button')) b.setAttribute('aria-pressed', String(b.dataset.level === settings.level));
   for (const id of ACTS) {
-    const b = best[id]; const el = $('#best-' + id);
+    const b = best[bestKey(id)]; const el = $('#best-' + id);
     if (el) el.textContent = b ? Math.round(b.acc * 100) + '% on time · ' + b.score.toLocaleString('en') : 'not played yet';
   }
   $('#gagcount').textContent = gags().size + ' / ' + (totalGags || '…');
 }
+const bestKey = (id) => settings.level === 'maestro' ? id + ':maestro' : id;
 
 // ---------- the run ----------
 let run = null;
@@ -112,19 +125,31 @@ async function startAct(id, opts = {}) {
   $('#acttitle').textContent = d.title; $('#actsource').textContent = d.source_ref.opera.split(',')[0] + ' · ' + d.source_ref.librettist;
   $('#sur-it').textContent = ''; $('#sur-en').textContent = '';
   const W = WINDOWS[settings.windows] || WINDOWS.normal;
+  const maestro = settings.level === 'maestro';
   const notes = [], lines = d.lines.map((l) => {
     const lanes = LANES[id][l.who];
     const tau = (l.onset_ms - d.flight_ms) / 1000;
-    const L = { ...l, lanes, tau, notes: [], state: 'pending', s: l.s_ms / 1000, e: l.e_ms / 1000, on: l.onset_ms / 1000 };
-    for (const lane of lanes) { const n = { line: L, lane, tau, state: 'pending', el: null }; L.notes.push(n); notes.push(n); }
+    const L = { ...l, lanes, tau, notes: [], syl: [], state: 'pending', s: l.s_ms / 1000, e: l.e_ms / 1000, on: l.onset_ms / 1000 };
+    for (const lane of lanes) { const n = { line: L, lane, tau, kind: 'line', state: 'pending', el: null }; L.notes.push(n); notes.push(n); }
+    // Maestro: one small cue on every sung syllable (Forced Alignment, snapped to the vocal stem's onsets; tools/sylls.py)
+    if (maestro) for (const o of l.sylls || []) {
+      const lane = lanes.length === 1 ? lanes[0] : lanes[o.w % 2];
+      const n = { line: L, lane, tau: o.t_ms / 1000, kind: 'syl', x: o.x, state: 'pending', el: null }; L.syl.push(n); notes.push(n);
+    }
     return L;
   });
-  run = { id, d, W, lines, notes, sources: [], score: 0, combo: 0, best: 0, counts: { perfetto: 0, bene: 0, cosi: 0, miss: 0, shh: 0 },
-    missStreak: 0, heard: [], newGags: 0, route: null, T0: 0, done: false, lead: LEAD[id], bot: params.get('bot') };
+  notes.sort((a, b) => a.tau - b.tau);
+  // phones: rails are wider (stacked), and notes travel a little faster so dense syllables stay apart
+  const narrow = matchMedia('(max-width:700px)').matches;
+  run = { id, d, W, lines, notes, maestro, every: LEVELS[maestro ? 'maestro' : 'prompter'].every, sources: [], score: 0, combo: 0, best: 0, counts: { perfetto: 0, bene: 0, cosi: 0, miss: 0, shh: 0, syl: 0, sylHit: 0 },
+    missStreak: 0, heard: [], newGags: 0, route: null, T0: 0, done: false, lead: LEAD[id] * (narrow ? 0.78 : 1), bot: params.get('bot') };
   const from = opts.from || 0;
   const c = ctx, T0 = c.currentTime + 1.9 - from; run.T0 = T0;
   run.filmT0 = performance.now() / 1000 + 1.9 - from;
-  if (from) for (const L of lines) if (L.tau < from + 0.1) { L.state = 'skip'; L.shown = L.on < from; L.cleared = L.e < from; for (const n of L.notes) n.state = 'skip'; }
+  if (from) for (const L of lines) {
+    if (L.tau < from + 0.1) { L.state = 'skip'; L.shown = L.on < from; L.cleared = L.e < from; for (const n of L.notes) n.state = 'skip'; }
+    for (const n of L.syl) if (n.tau < from + 0.1) n.state = 'skip';
+  }
   flog({ kind: 'act', act: id, at: run.filmT0, from, file: 'audio/' + id + '/' + d.orig });
   playSfx('baton', c.currentTime + 0.15, 0.9);
   const og = c.createGain(); og.gain.value = 1; og.connect(c.master);
@@ -136,7 +161,8 @@ async function startAct(id, opts = {}) {
     rec.ondataavailable = (e) => chunks.push(e.data); rec.start(); run.rec = { rec, chunks, offset: c.currentTime - T0 };
   }
   $('#score').textContent = '0'; $('#combo').textContent = '';
-  const first = !store.get('taught', false) && id === 'act1';
+  $('#teach-maestro').hidden = !maestro;
+  const first = (!store.get('taught', false) && id === 'act1') || (maestro && !store.get('taughtM', false));
   $('#teach').hidden = !first; run.teach = first;
   $('#pausebtn').onclick = pause;
   run.tick = setInterval(update, 15);
@@ -171,9 +197,14 @@ function tap(lane, perf) {
   }
   const err = t - best.tau, a = Math.abs(err);
   best.err = err; best.tapped = true;
+  if (best.kind === 'syl') {
+    if (a <= run.W[2]) sylHit(best, a <= run.W[0] ? 0 : a <= run.W[1] ? 1 : 2);
+    else { best.state = 'miss'; best.why = 'early'; sylMiss(best); judge(lane, 'presto', 'Presto!', 'too early'); }
+    return;
+  }
   if (a <= run.W[2]) {
     const g = a <= run.W[0] ? 0 : a <= run.W[1] ? 1 : 2;
-    best.state = 'hit'; best.grade = g;
+    best.state = 'hit'; best.grade = g; flash(lane);
     judge(lane, GRADE[g][0], GRADE[g][1], GRADE[g][2] + ' · ' + (err >= 0 ? '+' : '') + Math.round(err * 1000) + ' ms');
   } else {
     best.state = 'miss'; best.why = 'early';
@@ -181,6 +212,42 @@ function tap(lane, perf) {
   }
   whisper(best, perf);
   settle(best.line);
+}
+const mult = () => Math.min(4, 1 + Math.floor(run.combo / run.every));
+function bump() {
+  run.combo++; run.best = Math.max(run.best, run.combo);
+  if (run.combo % (run.every * 2) === 0) ovation();
+}
+function comboText() {
+  $('#score').textContent = run.score.toLocaleString('en');
+  $('#combo').textContent = run.combo > 1 ? '×' + mult() + ' · ' + run.combo + ' in a row' : '';
+}
+function sylHit(n, g) {
+  n.state = 'hit'; n.grade = g; run.counts.sylHit++; flash(n.lane, true);
+  bump(); run.score += Math.round(GRADE[g][3] / 2) * mult(); comboText();
+}
+function sylMiss(n) {
+  run.counts.syl++;
+  if (run.combo >= run.every) playSfx('gasp', 0, 0.35);
+  run.combo = 0; comboText(); glance(n.line);
+}
+// the candle flares on every hit; small for a syllable
+function flash(lane, small) {
+  const r = $('.rail[data-lane="' + lane + '"]'); if (!r) return;
+  const c = small ? 'hit-s' : 'hit'; r.classList.remove('hit', 'hit-s'); void r.offsetWidth; r.classList.add(c);
+}
+function singersOf(L) { return [...document.querySelectorAll('#stage .fig')].filter((f) => LANES[run.id][L.who].length > 1 || f.dataset.who === L.who); }
+// a missed syllable: the singer glances down at the prompter's box
+function glance(L) { for (const f of singersOf(L)) { f.classList.remove('glance'); void f.offsetWidth; f.classList.add('glance'); clearTimeout(f._g); f._g = setTimeout(() => f.classList.remove('glance'), 700); } }
+// a long run: the house calls bravo and throws roses
+function ovation() {
+  playSfx('applause_polite', 0, 0.45); const st = $('#stage'); if (!st) return;
+  const b = document.createElement('div'); b.className = 'bravo'; b.textContent = run.combo >= run.every * 6 ? 'Bravissimi!' : 'Bravi!'; st.appendChild(b); setTimeout(() => b.remove(), 1600);
+  for (let i = 0; i < Math.min(9, 2 + run.combo / run.every); i++) {
+    const r = document.createElement('i'); r.className = 'rose'; r.style.left = (14 + Math.random() * 72) + '%'; r.style.animationDelay = (Math.random() * 0.4).toFixed(2) + 's';
+    r.style.setProperty('--rx', (Math.random() * 360 | 0) + 'deg'); st.appendChild(r); setTimeout(() => r.remove(), 2400);
+  }
+  flog({ kind: 'ovation', combo: run.combo });
 }
 function judge(lane, cls, word, small) {
   const el = $('.rail[data-lane="' + lane + '"] .judge'); if (!el) return;
@@ -196,8 +263,8 @@ function settle(L) {
     L.state = 'hit';
     const g = Math.max(...L.notes.map((n) => n.grade));
     run.counts[GRADE[g][0]]++;
-    run.combo++; run.best = Math.max(run.best, run.combo); run.missStreak = 0;
-    run.score += GRADE[g][3] * Math.min(4, 1 + Math.floor(run.combo / 4));
+    bump(); run.missStreak = 0;
+    run.score += GRADE[g][3] * mult();
   } else {
     L.state = 'miss'; run.counts.miss++; run.combo = 0;
     run.missStreak++;
@@ -209,8 +276,7 @@ function settle(L) {
     if (take) scheduleWrong(L, take);
   }
   for (const n of L.notes) if (n.state === 'pending') n.state = 'miss';
-  $('#score').textContent = run.score.toLocaleString('en');
-  $('#combo').textContent = run.combo > 1 ? '×' + Math.min(4, 1 + Math.floor(run.combo / 4)) + ' · ' + run.combo + ' in a row' : '';
+  comboText();
 }
 function curve(g, arr, t) { try { g.gain.setValueCurveAtTime(arr, t, XF); } catch (e) { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(arr[arr.length - 1], t + XF); } }
 function scheduleWrong(L, take) {
@@ -242,8 +308,9 @@ function whisper(n, perf) {
   const target = LANES[run.id][who].length > 1 ? (n.lane === 'L' ? figs[0] : figs[figs.length - 1]) : figs.find((f) => f.dataset.who === who) || figs[0];
   const a = rail.getBoundingClientRect(), b = target.getBoundingClientRect();
   const el = document.createElement('div'); el.className = 'bubble'; el.textContent = n.line.it.split(' ').slice(0, 3).join(' ') + '…';
-  document.body.appendChild(el);
   const x0 = a.left + a.width / 2, y0 = a.top, x1 = b.left + b.width * 0.5, y1 = b.top + b.height * 0.2;
+  el.style.transform = 'translate(' + x0 + 'px,' + y0 + 'px) translate(-50%,-100%) scale(.7)'; // placed before it is shown (no flash at 0,0)
+  document.body.appendChild(el);
   const flight = run.d.flight_ms / 1000, t0 = songAtPerf(perf);
   n.bubble = { el, x0, y0, x1, y1, t0, flight };
   playSfx('whisper', 0, 0.8, 0.95 + Math.random() * 0.1);
@@ -252,7 +319,7 @@ function whisper(n, perf) {
 function update() {
   if (!run || run.paused) return;
   const t = songNow();
-  for (const n of run.notes) if (n.state === 'pending' && t > n.tau + run.W[2]) { n.state = 'miss'; n.why = 'none'; settle(n.line); }
+  for (const n of run.notes) if (n.state === 'pending' && t > n.tau + run.W[2]) { n.state = 'miss'; n.why = 'none'; if (n.kind === 'syl') sylMiss(n); else settle(n.line); }
   for (const L of run.lines) {
     if (!L.shown && t >= L.on - 0.05) {
       L.shown = true;
@@ -271,10 +338,12 @@ function update() {
         const laugh = L.tier >= 3 ? 'laugh_big' : 'laugh_small';
         playSfx(laugh, run.T0 + L.on + 1.1, L.tier >= 2 ? 0.9 : 0.6);
       }
-      if (run.teach && L.i >= 2) { $('#teach').hidden = true; run.teach = false; store.set('taught', true); }
+      if (run.teach && L.i >= 2) { $('#teach').hidden = true; run.teach = false; store.set('taught', true); if (run.maestro) store.set('taughtM', true); }
     }
     if (L.shown && !L.cleared && t >= L.e - 0.25) {
       L.cleared = true; for (const f of document.querySelectorAll('.fig')) f.classList.remove('singing');
+      const clean = L.state === 'hit' && (!run.maestro || (L.syl.length && L.syl.every((n) => n.state === 'hit')));
+      if (clean && (run.maestro || run.combo >= 3)) for (const f of singersOf(L)) { f.classList.add('bow'); setTimeout(() => f.classList.remove('bow'), 900); }
     }
   }
   if (!run.done && t > run.d.duration_ms / 1000 - 0.2) curtain();
@@ -288,14 +357,16 @@ function draw() {
     const dt = n.tau - t;
     const vis = n.state === 'pending' ? dt < run.lead && dt > -0.5 : false;
     if (!n.el && vis) {
-      const el = document.createElement('div'); el.className = 'card who-' + n.line.who;
-      el.innerHTML = '<span class="ital">' + n.line.it + '</span>';
+      const el = document.createElement('div');
+      if (n.kind === 'syl') { el.className = 'note who-' + n.line.who; el.innerHTML = '<span>' + n.x + '</span>'; }
+      else { el.className = 'card who-' + n.line.who + (run.maestro ? ' short' : ''); el.innerHTML = '<span class="ital">' + (run.maestro ? n.line.it.split(' ')[0].replace(/[,.;:!?]+$/, '') + '…' : n.line.it) + '</span>'; }
       rails[n.lane].appendChild(el); n.el = el;
     }
     if (n.el) {
       if (n.state !== 'pending') { n.el.classList.add(n.state === 'hit' ? 'gone' : 'dropped'); const e = n.el; n.el = null; setTimeout(() => e.remove(), 450); continue; }
       const p = Math.max(-0.3, dt / run.lead), r = rails[n.lane], w = r.clientWidth, mk = r.querySelector('.mark'), m = mk ? mk.offsetLeft + 2 : w * MARK[n.lane], cw = n.el.offsetWidth;
-      const x = n.lane === 'L' ? m - p * m - cw : m + p * (w - m);
+      const half = n.kind === 'syl' ? cw / 2 : 0;
+      const x = n.lane === 'L' ? m - p * m - cw + half : m + p * (w - m) - half;
       n.el.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
       n.el.classList.toggle('near', Math.abs(dt) < 0.25);
     }
@@ -328,19 +399,26 @@ function curtain() {
     const R = run.rec, meta = { act: run.id, offset: R.offset, lines: run.lines.map((l) => ({ i: l.i, state: l.state, tier: l.tier || 0, take: l.take ? l.take.file : null, sung: l.take ? l.take.it : l.it, err: l.notes.map((n) => n.err == null ? null : Math.round(n.err * 1000)) })) };
     setTimeout(() => { R.rec.onstop = () => { const fd = new FormData(); fd.append('meta', JSON.stringify(meta)); fd.append('audio', new Blob(R.chunks, { type: 'audio/webm' }), 'rec.webm'); fetch('api/rec', { method: 'POST', body: fd }).then(() => { window.__recDone = true; }); }; R.rec.stop(); }, 600);
   }
-  const n = run.lines.length, ontime = run.lines.filter((l) => l.state === 'hit').length, acc = ontime / n;
-  const verdict = acc >= 0.9 ? ['Bravissimo!', 'The house is on its feet. Not one wrong word.', 'applause']
+  const n = run.lines.filter((l) => l.state !== 'skip').length, ontime = run.lines.filter((l) => l.state === 'hit').length;
+  const sylN = run.notes.filter((x) => x.kind === 'syl' && x.state !== 'skip').length, sylOk = run.counts.sylHit;
+  const acc = (ontime + sylOk) / (n + sylN);
+  const fullCombo = run.best >= n + sylN && n + sylN > 0;
+  window.__lastResult.syllables = sylN; window.__lastResult.syllables_hit = sylOk; window.__lastResult.level = run.maestro ? 'maestro' : 'prompter';
+  const verdict = fullCombo ? ['Bravissimo!', 'A standing ovation. Every cue, every word, on the beat.', 'applause']
+    : acc >= 0.9 ? ['Bravissimo!', run.maestro ? 'The house is on its feet.' : 'The house is on its feet. Not one wrong word.', 'applause']
     : acc >= 0.6 ? ['Bravi!', 'A few creative lyrics. The audience is being kind.', 'applause_polite']
       : ['What a comedy!', 'The audience loved it. The maestro did not.', 'laugh_big'];
   playSfx(verdict[2], 0, 0.9);
-  const best = store.get('best', {}); const prev = best[run.id];
-  if (!prev || run.score > prev.score) { best[run.id] = { score: run.score, acc }; store.set('best', best); }
+  const best = store.get('best', {}); const bk = bestKey(run.id); const prev = best[bk];
+  if (!prev || run.score > prev.score) { best[bk] = { score: run.score, acc }; store.set('best', best); }
+  $('#cc-kicker').textContent = 'Curtain call · ' + (run.maestro ? 'Maestro' : 'Prompter') + (prev && run.score > prev.score ? ' · new best' : '');
   const nextId = ACTS[ACTS.indexOf(run.id) + 1];
   $('#cc-verdict').textContent = verdict[0]; $('#cc-line').textContent = verdict[1];
   $('#cc-stats').innerHTML = '<div><b>' + ontime + '/' + n + '</b><span>lines on time</span></div><div><b>' + run.score.toLocaleString('en') + '</b><span>score</span></div><div><b>' + run.best + '</b><span>best run</span></div>' +
-    '<div><b>' + run.counts.shh + '</b><span>stray taps (Shh!)</span></div>';
+    (run.maestro ? '<div><b>' + sylOk + '/' + sylN + '</b><span>syllables on the beat</span></div>' : '<div><b>' + run.counts.shh + '</b><span>stray taps (Shh!)</span></div>');
   $('#cc-grades').innerHTML = 'Perfetto <b>' + run.counts.perfetto + '</b> · Bene <b>' + run.counts.bene + '</b> · Così così <b>' + run.counts.cosi + '</b>';
-  $('#cc-stage').innerHTML = backdrop(run.id) + CAST[run.id].map((c) => '<div class="fig" style="left:' + c.x + '%">' + figure(c.kind) + '</div>').join('');
+  $('#cc-stage').innerHTML = backdrop(run.id) + CAST[run.id].map((c) => '<div class="fig" style="left:' + c.x + '%">' + figure(c.kind) + '</div>').join('') +
+    (acc >= 0.9 ? Array.from({ length: fullCombo ? 14 : 7 }, (_, i) => '<i class="rose" style="left:' + (8 + i * (84 / (fullCombo ? 14 : 7))).toFixed(1) + '%;animation-delay:' + (i * 0.13).toFixed(2) + 's;--rx:' + (i * 47 % 360) + 'deg"></i>').join('') : '');
   $('#cc-heard').innerHTML = run.heard.length ? '<h3>What she sang instead</h3>' + run.heard.map((h) => '<p><i>' + h.it + '</i> <span>' + h.en + '</span>' + (h.isNew ? ' <em>new</em>' : '') + '</p>').join('') : '<p class="clean">Every line as Da Ponte wrote it.</p>';
   if (run.id === 'act3') $('#cc-heard').querySelector('.clean') && ($('#cc-heard').querySelector('.clean').textContent = 'Every line as Piave wrote it.');
   $('#cc-next').hidden = !nextId; $('#cc-next').onclick = () => startAct(nextId);
@@ -390,14 +468,18 @@ async function encore() {
   if (!data.act1) data.act1 = await (await fetch('data/act1.json')).json();
   const sel = $('#enc-line'); sel.innerHTML = data.act1.lines.map((l) => '<option value="' + l.i + '">' + (l.i + 1) + '. ' + l.it + '</option>').join('');
   $('#enc-status').textContent = ''; $('#enc-play').hidden = true;
-  try { const h = await (await fetch('api/encore/status')).json(); $('#enc-left').textContent = h.enabled ? h.left + ' live encores left today' : 'Live encores are off right now.'; } catch { $('#enc-left').textContent = ''; }
+  encoreLeft();
 }
+let encBusy = false;
+async function encoreLeft() { try { const h = await (await fetch('api/encore/status', { cache: 'no-store' })).json(); $('#enc-left').textContent = h.enabled ? h.left + ' live encores left today' : 'Live encores are off right now.'; } catch { $('#enc-left').textContent = ''; } }
 async function encoreGo(ev) {
   ev.preventDefault(); audio();
   const line = +$('#enc-line').value, text = $('#enc-text').value.trim();
-  if (!text) return;
+  const st = $('#enc-status');
+  if (!text) { st.className = 'err'; st.textContent = 'Write the words she should sing first.'; return; }
+  if (encBusy) return; encBusy = true;
   $('#enc-go').disabled = true; $('#enc-play').hidden = true;
-  const st = $('#enc-status'); st.className = ''; st.textContent = 'The prompter whispers your line… Eleven Music is re-singing line ' + (line + 1) + ' with the orchestra kept.';
+  st.className = ''; st.textContent = 'The prompter whispers your line… Eleven Music is re-singing line ' + (line + 1) + ' with the orchestra kept.';
   const t0 = performance.now();
   try {
     const r = await fetch('api/encore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ line, text }) });
@@ -420,7 +502,7 @@ async function encoreGo(ev) {
     };
     $('#enc-play').hidden = false; $('#enc-play').onclick = play; play();
   } catch (e) { st.className = 'err'; st.textContent = String(e.message || e); }
-  $('#enc-go').disabled = false;
+  $('#enc-go').disabled = false; encBusy = false; encoreLeft();
 }
 
 // ---------- sound check ----------
@@ -457,6 +539,7 @@ function botPlay() {
       if (e == null) { L.botDone = true; continue; }
       if (t >= L.tau + e) { L.botDone = true; for (const n of L.notes) tap(n.lane, performance.now()); }
     }
+    if (run.maestro) for (const n of run.notes) if (n.kind === 'syl' && !n.botDone && t >= n.tau) { n.botDone = true; if (plan[n.line.i] != null && !(run.bot === 'mix' && n.line.i % 5 === 3 && n.x.length > 2)) tap(n.lane, performance.now()); }
   }, 4);
 }
 
@@ -504,6 +587,8 @@ $('#resume').onclick = resume; $('#quit').onclick = () => { $('#pause').hidden =
 $('#cc-menu').onclick = menu; $('#cc-gags').onclick = gagReel;
 $('#enc-form').onsubmit = encoreGo;
 $('#chk-minus').onclick = () => nudge(-10); $('#chk-plus').onclick = () => nudge(10);
+for (const b of document.querySelectorAll('#level button')) b.onclick = () => { settings.level = b.dataset.level; store.set('settings', settings); menu(); };
+if (params.get('level') && LEVELS[params.get('level')]) settings.level = params.get('level');
 $('#win').value = settings.windows; $('#win').onchange = (e) => { settings.windows = e.target.value; store.set('settings', settings); };
 Promise.all(ACTS.map(async (id) => { data[id] = await (await fetch('data/' + id + '.json')).json(); return data[id].lines.reduce((a, l) => a + l.takes.filter(Boolean).length, 0); }))
   .then((n) => { totalGags = n.reduce((a, b) => a + b, 0); $('#gagcount').textContent = gags().size + ' / ' + totalGags; });

@@ -1,0 +1,29 @@
+{
+ "act1": {
+  "syllable_cues": 59,
+  "line_cues": 8,
+  "maestro_cues_per_s": 1.68,
+  "lines_shifted_to_onset": 1,
+  "snapped_to_vocal_onset": 38,
+  "snappable": 59,
+  "align_vs_vocal_onset_median_ms": 44.5
+ },
+ "act2": {
+  "syllable_cues": 96,
+  "line_cues": 15,
+  "maestro_cues_per_s": 2.06,
+  "lines_shifted_to_onset": 0,
+  "snapped_to_vocal_onset": 66,
+  "snappable": 89,
+  "align_vs_vocal_onset_median_ms": 47.1
+ },
+ "act3": {
+  "syllable_cues": 99,
+  "line_cues": 16,
+  "maestro_cues_per_s": 2.4,
+  "lines_shifted_to_onset": 0,
+  "snapped_to_vocal_onset": 101,
+  "snappable": 108,
+  "align_vs_vocal_onset_median_ms": 42.6
+ }
+}

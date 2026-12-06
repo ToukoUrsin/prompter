@@ -1,7 +1,7 @@
 {
  "project": "The Prompter",
- "version": "0.1.0",
- "updated": "2026-12-06T21:31:46.474Z",
+ "version": "0.4.0",
+ "updated": "2026-12-06T22:17:01.213Z",
  "headline": [
   {
    "value": "0.9745 vs 0.9595",
@@ -22,6 +22,10 @@
   {
    "value": "33 / 39",
    "label": "line onsets where ElevenLabs Forced Alignment and Scribe agree within 40 ms (the cue times are the measured sung onsets)"
+  },
+  {
+   "value": "254 syllable cues",
+   "label": "in the Maestro charts (1.68 to 2.4 cues a second), placed by ElevenLabs Forced Alignment; 205 of 256 moved onto a note start in the vocal stem within 90 ms"
   }
  ],
  "with_without": {
@@ -220,5 +224,57 @@
   "n": 39,
   "from_forced_alignment": 38,
   "from_scribe": 1
+ },
+ "maestro": {
+  "what": "Maestro level: besides the line cue, one cue on every sung syllable",
+  "method": "ElevenLabs Forced Alignment character timings, split into syllables; each time moved to the nearest note start in the Eleven Music vocal stem (librosa onset detection) when one is within 90 ms; cues at least 180 ms apart",
+  "syllable_cues": 254,
+  "line_cues": 39,
+  "snapped_to_vocal_onset": 205,
+  "snappable": 256,
+  "per_act": {
+   "act1": {
+    "syllable_cues": 59,
+    "line_cues": 8,
+    "maestro_cues_per_s": 1.68,
+    "lines_shifted_to_onset": 1,
+    "snapped_to_vocal_onset": 38,
+    "snappable": 59,
+    "align_vs_vocal_onset_median_ms": 44.5
+   },
+   "act2": {
+    "syllable_cues": 96,
+    "line_cues": 15,
+    "maestro_cues_per_s": 2.06,
+    "lines_shifted_to_onset": 0,
+    "snapped_to_vocal_onset": 66,
+    "snappable": 89,
+    "align_vs_vocal_onset_median_ms": 47.1
+   },
+   "act3": {
+    "syllable_cues": 99,
+    "line_cues": 16,
+    "maestro_cues_per_s": 2.4,
+    "lines_shifted_to_onset": 0,
+    "snapped_to_vocal_onset": 101,
+    "snappable": 108,
+    "align_vs_vocal_onset_median_ms": 42.6
+   }
+  },
+  "script": "tools/sylls.py",
+  "data": "proof/cues/maestro-syllables.json"
+ },
+ "scoring": {
+  "multiplier": "min(4, 1 + floor(combo / every))",
+  "every": {
+   "prompter": 4,
+   "maestro": 10
+  },
+  "ovation_every_combo": {
+   "prompter": 8,
+   "maestro": 20
+  },
+  "min_cue_gap_ms": 180,
+  "snap_window_ms": 90
  }
 }

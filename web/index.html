@@ -22,6 +22,10 @@
       <h1>The Prompter</h1>
       <p class="lede">You sit in the little box under the stage. The singers have forgotten their words. Whisper each line <b>one beat early</b>: tap when the card reaches the candle, and your whisper lands as she starts to sing. Too late or too early, and she sings <b>something else</b> at full voice, while the orchestra plays on.</p>
     </header>
+    <div id="level" class="level" role="group" aria-label="Level">
+      <button data-level="prompter"><b>Prompter</b><span>one cue per line: whisper it one beat early</span></button>
+      <button data-level="maestro"><b>Maestro</b><span>also tap every sung syllable, on the beat</span></button>
+    </div>
     <ol class="acts">
       <li><button id="go-act1"><span class="num">Act I</span><span class="t">Dove sono</span><span class="d">The Countess · Le nozze di Figaro · one lane, gentle</span><span class="b" id="best-act1"></span></button></li>
       <li><button id="go-act2"><span class="num">Act II</span><span class="t">Là ci darem la mano</span><span class="d">Don Giovanni &amp; Zerlina · two lanes: F for him, J for her</span><span class="b" id="best-act2"></span></button></li>
@@ -45,10 +49,10 @@
   <div id="playfield">
     <div id="surtitle"><div id="sur-it"></div><div id="sur-en"></div></div>
     <div id="stage"></div>
+    <div id="teach" hidden><b>Tap</b> (or press Space) as the card touches the candle.<br>Your whisper flies up and lands as she starts the line.<span id="teach-maestro" hidden><br><b>Maestro:</b> the round notes are her syllables. Tap each one as it reaches the candle, on the beat she sings it.</span></div>
     <div id="box">
       <div class="shell"></div>
       <div id="rails"></div>
-      <div id="teach" hidden><b>Tap</b> (or press Space) as the card touches the candle.<br>Your whisper flies up and lands as she starts the line.</div>
     </div>
     <div id="hud"><div class="actinfo"><b id="acttitle"></b><span id="actsource"></span></div><div class="sc"><b id="score">0</b><span id="combo"></span></div><button id="pausebtn" aria-label="Pause">II</button></div>
     <div id="progressbar"><div id="progress"></div></div>
@@ -61,7 +65,7 @@
 <section class="screen" id="results" hidden>
   <div class="page">
     <div class="cc-stage" id="cc-stage" aria-hidden="true"></div>
-    <p class="kicker">Curtain call</p>
+    <p class="kicker" id="cc-kicker">Curtain call</p>
     <h1 id="cc-verdict"></h1><p class="lede" id="cc-line"></p>
     <div id="cc-stats" class="stats"></div><p id="cc-grades" class="grades"></p>
     <div id="cc-heard" class="heard"></div>
@@ -93,9 +97,10 @@
 
 <section class="screen" id="about" hidden>
   <div class="page"><button class="back" data-back>← Menu</button><h1>How it's made</h1>
-    <p>Every act is one original Eleven Music recording, sung to a public-domain libretto. For each line we made three wrong lines (mild, silly, absurd) and asked Eleven Music to re-sing only that line, keeping the music around it (inpainting). When you miss, the game crossfades to that take in 40 ms on the line's downbeat and back when the line ends.</p>
+    <p>Every act is one original Eleven Music recording, sung to a public-domain libretto. For each line we wrote three wrong lines (mild, silly, absurd) and Eleven Music sang them. In Acts I and II it re-sang only that line and kept the music around it (inpainting). In Act III Eleven Music refused inpainting on most lines, so most of its wrong lines are full re-renders with the same seed. When you miss, the game crossfades to that take in 40 ms on the line's downbeat and back when the line ends.</p>
+    <p>The cues come from the recording itself: ElevenLabs Forced Alignment placed every line and every syllable, and Scribe checked them. In Maestro, each syllable cue is moved to the nearest note start the vocal stem shows, when one is within 90 ms.</p>
     <ul id="about-numbers" class="nums"></ul>
-    <p class="small">Measured numbers, sources and code: see the README in the repository. Built by AI agents (Claude) run by Touko Ursin.</p>
+    <p class="small">Measured numbers, the scripts that made them, and the code: <a href="https://github.com/ToukoUrsin/prompter">github.com/ToukoUrsin/prompter</a> (MIT). Built by AI agents (Claude) run by Touko Ursin.</p>
   </div>
 </section>
 

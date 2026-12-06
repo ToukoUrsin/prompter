@@ -183,3 +183,64 @@ footer{font-size:12.5px;line-height:1.5;color:var(--muted);border-top:1px solid 
   #gaglist ol li{grid-template-columns:1fr}
   .nums li{grid-template-columns:1fr;gap:4px}
 }
+
+/* v0.4: level toggle, Maestro syllable notes, hit flare, singer reactions, ovation */
+.level{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px;max-width:760px}
+.level button{text-align:left;background:#fffaf0;border:1px solid #e3d5b8;border-radius:10px;padding:12px 14px;display:grid;gap:3px}
+.level button b{font:600 20px/1.1 var(--serif)}.level button span{font-size:13px;color:var(--muted)}
+.level button[aria-pressed=true]{border-color:var(--crimson);box-shadow:0 0 0 2px rgba(143,29,38,.18);background:#fff}
+.level button[aria-pressed=true] b{color:var(--crimson)}
+.note{position:absolute;left:0;top:50%;margin-top:-15px;height:30px;min-width:30px;padding:0 9px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;z-index:2;
+  border-radius:15px;background:var(--gold2);color:var(--ink);font:italic 600 15px var(--serif);box-shadow:0 0 0 2px #7a5a2c,0 4px 10px rgba(0,0,0,.45);will-change:transform;white-space:nowrap}
+.note.who-G,.note.who-A{background:#c9d3ec}.note.who-Z,.note.who-V{background:#f3c9c4}
+#rails[data-act=act1] .note{background:var(--gold2)}
+.note.near{box-shadow:0 0 0 2px #fff6d0,0 0 18px rgba(255,210,120,.7)}
+.note.gone{transition:opacity .18s,transform .18s;opacity:0}.note.dropped{transition:opacity .35s,margin-top .35s;opacity:0;margin-top:12px}
+.card.short{max-width:110px;padding:0 10px}
+.rail.hit .flame{animation:flare-big .35s ease-out,flick 1.6s ease-in-out infinite .35s}
+.rail.hit .mark{animation:glow .4s ease-out}
+.rail.hit-s .flame{animation:flare .2s ease-out,flick 1.6s ease-in-out infinite .2s}
+@keyframes flare-big{from{transform:scale(2.4);filter:brightness(1.6)}to{transform:scale(1)}}
+@keyframes glow{from{box-shadow:0 0 50px 14px rgba(255,214,130,.95)}to{box-shadow:0 0 22px 2px rgba(255,200,110,.6)}}
+/* hit words sit beside the candle, on the side the cards have already passed, so a card never covers them */
+.judge{top:50%;margin-top:-24px;z-index:3}
+.rail[data-lane=C] .judge{left:auto;right:calc(60% + 26px);transform:none;text-align:right}
+.rail[data-lane=L] .judge{left:calc(88% + 22px);transform:none;text-align:left}
+.rail[data-lane=R] .judge{left:auto;right:calc(88% + 22px);transform:none;text-align:right}
+@keyframes pop2{0%{opacity:0;transform:translateY(8px) scale(.85)}15%{opacity:1;transform:translateY(0) scale(1.06)}70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.judge.pop{animation:pop2 .7s ease-out forwards}
+.fig.glance .body{animation:glance .7s ease-out}
+@keyframes glance{0%{transform:rotate(0)}25%,60%{transform:rotate(-6deg) translateY(6px)}100%{transform:rotate(0)}}
+.fig.bow .body{animation:bow-s .9s ease-in-out}
+@keyframes bow-s{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(8deg) translateY(10px)}}
+.bravo{position:absolute;left:50%;top:18%;z-index:4;transform:translateX(-50%);font:italic 700 clamp(28px,4vw,52px) var(--serif);color:var(--gold2);text-shadow:0 2px 0 #3a1a10,0 0 24px rgba(255,200,110,.6);animation:bravo 1.6s ease-out forwards;pointer-events:none}
+@keyframes bravo{0%{opacity:0;transform:translate(-50%,16px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.rose{position:absolute;top:-6%;z-index:3;width:18px;height:18px;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 40% 40%,#e0485a,#8f1d26 70%);box-shadow:0 0 0 2px #2a0c10;animation:rose 2.2s cubic-bezier(.3,.1,.6,1) forwards;pointer-events:none}
+.rose::after{content:"";position:absolute;left:8px;top:14px;width:3px;height:16px;background:#3d6b3a;transform:rotate(20deg)}
+@keyframes rose{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(clamp(160px,34vh,420px)) rotate(var(--rx,200deg))}}
+.cc-stage .rose{animation-duration:1.8s;animation-iteration-count:1}
+.panel button.primary{background:var(--crimson);border-color:var(--crimson);color:#fff8ea}
+@media (max-width:700px){.level{grid-template-columns:1fr}#rails[data-act=act2] .card,#rails[data-act=act3] .card{max-width:30vw}.note{font-size:13px;height:26px;margin-top:-13px;min-width:26px;padding:0 7px}
+  .rail[data-lane=L] .judge{left:calc(62% + 14px)}.rail[data-lane=R] .judge{right:calc(62% + 14px)}.judge b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.rose,.bravo{animation-duration:.01s!important}.fig.glance .body,.fig.bow .body{animation:none!important}}
+#teach{grid-row:3;grid-column:1;align-self:end;justify-self:center;position:relative;left:auto;bottom:auto;transform:none;margin:0 0 14px;z-index:5;pointer-events:none;background:rgba(20,6,8,.78)}
+/* phones: two-lane acts stack their rails (each gets the full width), Act I moves its candle left, so notes have room to travel */
+@media (max-width:700px){
+  #teach{font-size:12.5px;max-width:86vw;padding:5px 10px}
+  .rail[data-lane=C] .mark{left:18%}.rail[data-lane=C] .judge{left:18%;right:auto;top:auto;bottom:2px;margin-top:0;transform:translateX(-50%);text-align:center}
+  #rails[data-act=act2] .rail[data-lane=L],#rails[data-act=act3] .rail[data-lane=L]{right:0;bottom:50%}
+  #rails[data-act=act2] .rail[data-lane=R],#rails[data-act=act3] .rail[data-lane=R]{left:0;top:50%}
+  #rails[data-act=act2] .rail[data-lane=L] .mark,#rails[data-act=act3] .rail[data-lane=L] .mark{left:80%;top:22%;bottom:10%}
+  #rails[data-act=act2] .rail[data-lane=R] .mark,#rails[data-act=act3] .rail[data-lane=R] .mark{left:20%;top:22%;bottom:10%}
+  #rails[data-act=act2] .rail[data-lane=L] .judge,#rails[data-act=act3] .rail[data-lane=L] .judge{left:auto;right:calc(20% + 18px);top:4px;margin-top:0;text-align:right}
+  #rails[data-act=act2] .rail[data-lane=R] .judge,#rails[data-act=act3] .rail[data-lane=R] .judge{left:calc(20% + 18px);right:auto;top:auto;bottom:4px;margin-top:0;text-align:left}
+  #rails[data-act=act2] .card,#rails[data-act=act3] .card{height:40px;margin-top:-20px}
+  .rail::before{background:linear-gradient(90deg,transparent,#5a3a1c 10%,#5a3a1c 90%,transparent)!important}
+  .judge small{display:none}
+}
+@media (max-width:700px){
+  #rails[data-act=act2] .rail[data-lane=L]::after,#rails[data-act=act3] .rail[data-lane=L]::after{content:"tap left";position:absolute;left:8px;top:6px;font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8a6e4a}
+  #rails[data-act=act2] .rail[data-lane=R]::after,#rails[data-act=act3] .rail[data-lane=R]::after{content:"tap right";position:absolute;right:8px;bottom:6px;font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8a6e4a}
+}
+#stage{grid-column:1}
+@media (max-width:700px){.card.short{max-width:92px;padding:0 8px;font-size:13px}}
