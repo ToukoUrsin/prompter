@@ -19,7 +19,7 @@ const ACT1 = JSON.parse(readFileSync(join(WEB, 'data', 'act1.json'), 'utf8'));
 const A1 = ACTS.acts.find((a) => a.id === 'act1');
 const TOTAL = A1.intro_ms + A1.lines.length * A1.line_ms + A1.outro_ms;
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
 function send(res, code, body, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
@@ -27,7 +27,7 @@ function serveFile(req, res, base, rel) {
   const p = normalize(join(base, rel));
   if (!p.startsWith(base) || !existsSync(p) || statSync(p).isDirectory()) return send(res, 404, { error: 'not found' });
   const st = statSync(p), type = TYPES[extname(p)] || 'application/octet-stream';
-  const cache = /\.(mp3|mp4|png|jpg)$/.test(p) ? 'public, max-age=604800' : 'no-cache';
+  const cache = /\.(mp3|mp4|png|jpg|woff2)$/.test(p) ? 'public, max-age=604800' : 'no-cache';
   const range = req.headers.range && /bytes=(\d*)-(\d*)/.exec(req.headers.range);
   if (range) {
     const a = range[1] ? +range[1] : 0, b = range[2] ? +range[2] : st.size - 1;

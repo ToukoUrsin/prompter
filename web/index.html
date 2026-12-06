@@ -8,6 +8,7 @@
 <meta property="og:title" content="The Prompter">
 <meta property="og:description" content="Whisper the words. Save the opera. A rhythm game made with Eleven Music.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 26 Q16 2 28 26Z' fill='%238f1d26'/><circle cx='16' cy='12' r='3' fill='%23d6a640'/></svg>">
+<link rel="preload" href="fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-screen="menu">
@@ -59,9 +60,10 @@
 
 <section class="screen" id="results" hidden>
   <div class="page">
+    <div class="cc-stage" id="cc-stage" aria-hidden="true"></div>
     <p class="kicker">Curtain call</p>
     <h1 id="cc-verdict"></h1><p class="lede" id="cc-line"></p>
-    <div id="cc-stats" class="stats"></div>
+    <div id="cc-stats" class="stats"></div><p id="cc-grades" class="grades"></p>
     <div id="cc-heard" class="heard"></div>
     <div class="row"><button id="cc-next" class="primary">Next act</button><button id="cc-again">Play again</button><button id="cc-gags">Gag reel</button><button id="cc-menu">Menu</button></div>
   </div>

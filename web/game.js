@@ -326,7 +326,9 @@ function curtain() {
   const nextId = ACTS[ACTS.indexOf(run.id) + 1];
   $('#cc-verdict').textContent = verdict[0]; $('#cc-line').textContent = verdict[1];
   $('#cc-stats').innerHTML = '<div><b>' + ontime + '/' + n + '</b><span>lines on time</span></div><div><b>' + run.score.toLocaleString('en') + '</b><span>score</span></div><div><b>' + run.best + '</b><span>best run</span></div>' +
-    '<div><b>' + run.counts.perfetto + ' · ' + run.counts.bene + ' · ' + run.counts.cosi + '</b><span>perfetto · bene · così</span></div><div><b>' + run.counts.shh + '</b><span>shh! (stray taps)</span></div>';
+    '<div><b>' + run.counts.shh + '</b><span>stray taps (Shh!)</span></div>';
+  $('#cc-grades').innerHTML = 'Perfetto <b>' + run.counts.perfetto + '</b> · Bene <b>' + run.counts.bene + '</b> · Così così <b>' + run.counts.cosi + '</b>';
+  $('#cc-stage').innerHTML = backdrop(run.id) + CAST[run.id].map((c) => '<div class="fig" style="left:' + c.x + '%">' + figure(c.kind) + '</div>').join('');
   $('#cc-heard').innerHTML = run.heard.length ? '<h3>What she sang instead</h3>' + run.heard.map((h) => '<p><i>' + h.it + '</i> <span>' + h.en + '</span>' + (h.isNew ? ' <em>new</em>' : '') + '</p>').join('') : '<p class="clean">Every line as Da Ponte wrote it.</p>';
   if (run.id === 'act3') $('#cc-heard').querySelector('.clean') && ($('#cc-heard').querySelector('.clean').textContent = 'Every line as Piave wrote it.');
   $('#cc-next').hidden = !nextId; $('#cc-next').onclick = () => startAct(nextId);
@@ -345,20 +347,26 @@ async function gagReel() {
     const d = data[id];
     const items = d.lines.flatMap((l) => l.takes.map((t, k) => t && { key: id + ':' + l.i + ':' + k, l, t, k })).filter(Boolean);
     list.insertAdjacentHTML('beforeend', '<h3>' + d.title + ' <span>' + items.filter((x) => g.has(x.key)).length + ' / ' + items.length + '</span></h3>');
-    const ul = document.createElement('ul');
-    for (const x of items) {
+    const ol = document.createElement('ol');
+    for (const l of d.lines) {
       const li = document.createElement('li');
-      if (g.has(x.key)) { li.innerHTML = '<button><i>' + x.t.it + '</i><span>' + x.t.en + '</span></button>'; li.querySelector('button').onclick = () => playGag(id, x.t, li); }
-      else li.innerHTML = '<div class="locked">line ' + (x.l.i + 1) + ', ' + ['first', 'second', 'third'][x.k] + ' slip in a row</div>';
-      ul.appendChild(li);
+      li.innerHTML = '<div class="gl"><small>' + (l.i + 1) + '</small>' + l.it + '</div><div class="chips"></div>';
+      const chips = li.querySelector('.chips');
+      l.takes.forEach((t, k) => {
+        if (!t) return;
+        const key = id + ':' + l.i + ':' + k;
+        if (g.has(key)) { const b = document.createElement('button'); b.className = 'chip'; b.title = t.en; b.textContent = t.it; b.onclick = () => playGag(id, t, b); chips.appendChild(b); }
+        else chips.insertAdjacentHTML('beforeend', '<span class="chip lockd" title="miss this line ' + (k + 1) + ' in a row">' + ['1st', '2nd', '3rd'][k] + ' slip</span>');
+      });
+      ol.appendChild(li);
     }
-    list.appendChild(ul);
+    list.appendChild(ol);
   }
 }
 let gagSrc = null;
 async function playGag(id, t, li) {
   audio(); if (gagSrc) try { gagSrc.stop(); } catch {}
-  document.querySelectorAll('#gaglist li').forEach((x) => x.classList.remove('playing')); li.classList.add('playing');
+  document.querySelectorAll('#gaglist .playing').forEach((x) => x.classList.remove('playing')); li.classList.add('playing');
   const b = await loadBuf('audio/' + id + '/' + t.file);
   const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.master); s.start(0, 0, t.to_end ? 6.5 : undefined); gagSrc = s;
   s.onended = () => li.classList.remove('playing');
@@ -383,7 +391,7 @@ async function encoreGo(ev) {
     const r = await fetch('api/encore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ line, text }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'failed');
-    st.textContent = 'Ready in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s. ' + (j.cached ? '(someone wrote this one before you)' : '');
+    st.textContent = j.cached ? 'Somebody wrote this one before you. Here it is again.' : 'Sung in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s.';
     const b = await loadBuf(j.url);
     const L = data.act1.lines[line];
     const play = () => {
