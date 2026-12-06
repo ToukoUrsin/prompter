@@ -1,7 +1,7 @@
 {
  "project": "The Prompter",
  "version": "0.1.0",
- "updated": "2026-12-06T20:42:28.264Z",
+ "updated": "2026-12-06T21:31:46.474Z",
  "headline": [
   {
    "value": "0.9745 vs 0.9595",
@@ -198,5 +198,27 @@
    "who": "Francesco Maria Piave, 1853",
    "url": "https://it.wikisource.org/wiki/La_traviata/Atto_primo"
   }
- ]
+ ],
+ "inputs_test": {
+  "method": "A fresh agent wrote 30 real-user inputs (encore lines, odd text, play patterns); each was run against the game or the encore server; encore lines passed when Scribe heard the written words in the sung clip.",
+  "n": 30,
+  "passed": 29,
+  "by_kind": {
+   "encore": {
+    "n": 18,
+    "passed": 17
+   },
+   "play": {
+    "n": 12,
+    "passed": 12
+   }
+  },
+  "fail": "e02: the one-word line \"Pizza!\" was not clearly sung",
+  "file": "inputs-results.jsonl (run log)"
+ },
+ "onsets": {
+  "n": 39,
+  "from_forced_alignment": 38,
+  "from_scribe": 1
+ }
 }

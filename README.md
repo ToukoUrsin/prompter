@@ -26,7 +26,7 @@ Why inpainting and not just generating the song again with the changed lyric? We
 
 So the game inpaints every line except the last line of an act, where the same-seed re-render matched better. Inpainting did not make the wrong line easier to hear (Scribe heard the full wrong line in 7/30 takes either way), so the pipeline screens 1 to 5 takes per wrong line with ElevenLabs Scribe and keeps a take only if Scribe hears at least 60% of its words: 115 of 117 wrong lines made it. Eleven Music refused most inpainting requests on the Act III recording as "copyrighted material" (the Verdi melody and Piave text are public domain); those lines use same-seed re-renders, switched the same way.
 
-The cue times are the measured sung onsets: ElevenLabs Forced Alignment on the separated vocal stem, checked against Scribe (agree within 40 ms on 33 of 39 lines; Scribe's time is used where they disagree by more than 150 ms). A recording of the game's own output with scripted taps matched the original on 23/23 on-time lines and the wrong take on 15/16 missed lines.
+The cue times are the measured sung onsets: ElevenLabs Forced Alignment on the separated vocal stem, checked against Scribe (agree within 40 ms on 33 of 39 lines; Scribe's time is used on the one line where the two disagreed by more than a second). A recording of the game's own output with scripted taps matched the original on 23/23 on-time lines and the wrong take on 15/16 missed lines.
 
 Nobody has listened to every take with human ears yet; all quality numbers above are measurements, not listening tests.
 
