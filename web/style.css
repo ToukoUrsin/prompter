@@ -136,3 +136,12 @@ footer{font-size:12.5px;line-height:1.5;color:var(--muted);border-top:1px solid 
   .acts button{grid-template-columns:1fr;}.acts .num{grid-row:auto}.acts .d,.acts .b{grid-column:1;grid-row:auto;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.fig .body{animation:none!important}.flame{animation:none!important}}
+
+.poster{position:relative;height:clamp(180px,30vw,300px);border-radius:10px;overflow:hidden;margin:0 0 30px;box-shadow:0 0 0 5px #3a1a10,0 0 0 8px var(--gold),0 18px 40px rgba(60,20,10,.25);background:#2a0c10}
+.poster::before,.poster::after{content:"";position:absolute;top:0;bottom:0;width:9%;z-index:2;background:repeating-linear-gradient(90deg,#7c1520 0 12px,#9a2230 12px 22px)}
+.poster::before{left:0;border-radius:0 0 60% 0}.poster::after{right:0;border-radius:0 0 0 60%}
+.poster .fig,.enc-stage .fig{height:92%;bottom:-8%}
+.poster-card{position:absolute;right:12%;bottom:14%;z-index:3;background:var(--paper);border-left:5px solid var(--crimson);padding:8px 14px;font:italic 600 clamp(13px,1.6vw,18px) var(--serif);box-shadow:0 6px 14px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.enc-stage{position:relative;height:clamp(200px,32vw,320px);border-radius:8px;overflow:hidden;margin-top:16px;background:#2a0c10}
+#enc-sur{margin-top:0;border-radius:0 0 8px 8px}
+@media (max-aspect-ratio:3/4){.poster-card{right:6%;bottom:8%}}

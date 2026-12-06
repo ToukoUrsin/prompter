@@ -15,6 +15,7 @@
 
 <section class="screen" id="menu">
   <div class="menu-wrap">
+    <div class="poster" id="poster" aria-hidden="true"></div>
     <header>
       <p class="kicker">A rhythm game for one prompter and three operas</p>
       <h1>The Prompter</h1>
@@ -74,7 +75,8 @@
   <div class="page"><button class="back" data-back>← Menu</button><h1>Encore</h1>
     <p class="lede">Write your own wrong line for the Countess. The server asks Eleven Music to re-sing just that line of Act I with your words, and keeps the orchestra around it.</p>
     <form id="enc-form"><label>Line<select id="enc-line"></select></label><label>She sings instead<input id="enc-text" maxlength="48" placeholder="Dove sono le mie scarpe?" autocomplete="off" required></label><button id="enc-go" class="primary">Whisper it</button></form>
-    <p id="enc-left" class="small"></p><p id="enc-status"></p><button id="enc-play" hidden>Play it again</button><div id="enc-sur"></div>
+    <p id="enc-left" class="small"></p><p id="enc-status"></p><button id="enc-play" hidden>Play it again</button>
+    <div class="enc-stage" id="enc-stage" aria-hidden="true"></div><div id="enc-sur"></div>
   </div>
 </section>
 

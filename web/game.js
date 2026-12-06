@@ -131,6 +131,7 @@ async function startAct(id, opts = {}) {
   const frame = () => { if (!run || run.stopped) return; draw(); run.raf = requestAnimationFrame(frame); };
   run.raf = requestAnimationFrame(frame);
   if (run.bot) botPlay();
+  if (opts.pattern) patternPlay(opts.pattern);
 }
 
 function laneOf(code) {
@@ -309,6 +310,7 @@ function resume() { if (!run) return; $('#pause').hidden = true; ctx.resume().th
 
 function curtain() {
   run.done = true; clearInterval(run.tick);
+  window.__lastResult = { act: run.id, on_time: run.lines.filter((l) => l.state === 'hit').length, lines: run.lines.length, score: run.score, counts: { ...run.counts }, completes: true };
   if (run.rec) {
     const R = run.rec, meta = { act: run.id, offset: R.offset, lines: run.lines.map((l) => ({ i: l.i, state: l.state, tier: l.tier || 0, take: l.take ? l.take.file : null, sung: l.take ? l.take.it : l.it, err: l.notes.map((n) => n.err == null ? null : Math.round(n.err * 1000)) })) };
     setTimeout(() => { R.rec.onstop = () => { const fd = new FormData(); fd.append('meta', JSON.stringify(meta)); fd.append('audio', new Blob(R.chunks, { type: 'audio/webm' }), 'rec.webm'); fetch('api/rec', { method: 'POST', body: fd }).then(() => { window.__recDone = true; }); }; R.rec.stop(); }, 600);
@@ -389,7 +391,10 @@ async function encoreGo(ev) {
       const from = Math.max(0, L.s_ms / 1000 - 3), to = L.e_ms / 1000 + 1;
       s.start(0, from, to - from); gagSrc = s;
       $('#enc-sur').innerHTML = '<i>' + j.text + '</i>' + (j.en ? '<span>' + j.en + '</span>' : '');
-      $('#enc-sur').classList.remove('on'); setTimeout(() => $('#enc-sur').classList.add('on'), (L.onset_ms / 1000 - from) * 1000);
+      $('#enc-sur').classList.remove('on'); const fig = $('#enc-stage .fig'); fig.classList.remove('singing');
+      clearTimeout(window.__encT1); clearTimeout(window.__encT2);
+      window.__encT1 = setTimeout(() => { $('#enc-sur').classList.add('on'); fig.classList.add('singing'); }, (L.onset_ms / 1000 - from) * 1000);
+      window.__encT2 = setTimeout(() => fig.classList.remove('singing'), (L.e_ms / 1000 - 0.3 - from) * 1000);
     };
     $('#enc-play').hidden = false; $('#enc-play').onclick = play; play();
   } catch (e) { st.className = 'err'; st.textContent = String(e.message || e); }
@@ -433,6 +438,19 @@ function botPlay() {
   }, 4);
 }
 
+// test patterns (inputs test): exact tap times, judged as if pressed at that instant
+function patternPlay(p) {
+  const evs = [];
+  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null) return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); });
+  if (p.type === 'mash') for (let t = p.from_s; t <= Math.min(p.to_s, run.d.duration_ms / 1000); t += p.every_ms / 1000) for (const ln of (p.lane === 'both' ? ['L', 'R'] : [run.id === 'act1' ? 'C' : p.lane])) evs.push({ t, lane: ln });
+  evs.sort((a, b) => a.t - b.t); let k = 0;
+  const iv = setInterval(() => {
+    if (!run || run.done) return clearInterval(iv);
+    const now = songNow(), pn = performance.now();
+    while (k < evs.length && evs[k].t <= now + 0.02) { const e = evs[k++]; tap(e.lane, pn + (e.t - now) * 1000); }
+  }, 3);
+}
+
 // ---------- input ----------
 const down = new Set();
 addEventListener('keydown', (e) => {
@@ -469,5 +487,7 @@ Promise.all(ACTS.map(async (id) => { data[id] = await (await fetch('data/' + id 
   .then((n) => { totalGags = n.reduce((a, b) => a + b, 0); $('#gagcount').textContent = gags().size + ' / ' + totalGags; });
 fetch('numbers.json').then((r) => r.json()).then((n) => { const el = $('#about-numbers'); if (el && n.headline) el.innerHTML = n.headline.map((h) => '<li><b>' + h.value + '</b> ' + h.label + '</li>').join(''); }).catch(() => {});
 if (params.get('act') && ACTS.includes(params.get('act'))) { const go = () => { removeEventListener('pointerdown', go); startAct(params.get('act')); }; addEventListener('pointerdown', go); }
+$('#poster').innerHTML = backdrop('act1') + '<div class="fig singing" style="left:50%">' + figure('countess') + '</div><div class="poster-card">Dove sono i bei momenti</div>';
+$('#enc-stage').innerHTML = backdrop('act1') + '<div class="fig" style="left:50%">' + figure('countess') + '</div>';
 menu();
 window.__prompter = { get run() { return run; }, startAct, songNow: () => run && songNow() };

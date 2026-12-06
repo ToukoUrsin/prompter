@@ -12,6 +12,7 @@ const RELAY = process.env.OPENAI_BASE_URL || 'https://hk-llm-relay.fly.dev/v1';
 const RELAY_KEY = process.env.OPENAI_API_KEY || '';
 const DAILY = +(process.env.ENCORE_DAILY || 60);
 const PORT = +(process.env.PORT || 8080);
+const IP_LIMIT = +(process.env.ENCORE_IP_LIMIT || 3);
 mkdirSync(ENC, { recursive: true });
 const ACTS = JSON.parse(readFileSync(join(ROOT, 'tools', 'acts.json'), 'utf8'));
 const ACT1 = JSON.parse(readFileSync(join(WEB, 'data', 'act1.json'), 'utf8'));
@@ -63,7 +64,9 @@ function multipart(buf, ct) {
 }
 async function inpaint(line, text) {
   const s = A1.intro_ms + line * A1.line_ms, e = s + A1.line_ms;
-  const gen = { text: '[Line ' + (line + 1) + ', The Countess, forgetting the words]\n' + text, duration_ms: A1.line_ms,
+  // a one- or two-word line is sung three times, or the singer pads the bar with words of her own
+  const sung = text.split(' ').length <= 2 ? [text, text, text].join(' ') : text;
+  const gen = { text: '[Line ' + (line + 1) + ', The Countess, forgetting the words]\n' + sung, duration_ms: A1.line_ms,
     positive_styles: ['solo operatic soprano', 'female voice', 'bel canto', 'Italian diction', 'classical orchestra accompaniment', ...A1.style.slice(0, 2)],
     negative_styles: ['pop', 'drums', 'synth', 'rap', 'electronic', 'musical theatre belting', 'autotune', 'male voice', 'choir'], context_adherence: 'high' };
   const plan = { chunks: [{ song_id: ACT1.song_id, range: { start_ms: 0, end_ms: s } }, gen, { song_id: ACT1.song_id, range: { start_ms: e, end_ms: TOTAL } }] };
@@ -106,7 +109,7 @@ async function api(req, res, url) {
     if (!KEY || !RELAY_KEY || !ACT1.song_id) return send(res, 503, { error: 'Live encores are off on this server.' });
     const ip = (req.headers['fly-client-ip'] || req.socket.remoteAddress || '').toString();
     const now = Date.now(), hits = (ipHits.get(ip) || []).filter((t) => now - t < 10 * 60e3);
-    if (hits.length >= 3) return send(res, 429, { error: 'Three encores per ten minutes, please. The orchestra needs a rest.' });
+    if (hits.length >= IP_LIMIT) return send(res, 429, { error: 'Three encores per ten minutes, please. The orchestra needs a rest.' });
     if (left() <= 0) return send(res, 429, { error: 'That was the last live encore for today. Come back tomorrow.' });
     if (busy.has(key)) return send(res, 200, await busy.get(key));
     const job = (async () => {
