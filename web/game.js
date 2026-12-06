@@ -546,7 +546,7 @@ function botPlay() {
 // test patterns (inputs test): exact tap times, judged as if pressed at that instant
 function patternPlay(p) {
   const evs = [];
-  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null || L.state === 'skip') return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); });
+  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null || L.state === 'skip') return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); if (p.syl && run.maestro) for (const n of L.syl || []) evs.push({ t: n.tau + o / 1000, lane: n.lane }); });
   if (p.type === 'mash') for (let t = p.from_s; t <= Math.min(p.to_s, run.d.duration_ms / 1000); t += p.every_ms / 1000) for (const ln of (p.lane === 'both' ? ['L', 'R'] : [run.id === 'act1' ? 'C' : p.lane])) evs.push({ t, lane: ln });
   evs.sort((a, b) => a.t - b.t); let k = 0;
   const iv = setInterval(() => {
@@ -600,6 +600,6 @@ menu();
 window.__prompter = { get run() { return run; }, startAct, songNow: () => run && songNow(), menu, show, gagReel, encore };
 if (FILM) {
   document.body.classList.add('film');
-  Promise.all([loadSfx(), ...ACTS.map((a) => loadAct(a))]).then(() => { store.set('taught', true); document.body.classList.add('film-ready'); });
+  Promise.all([loadSfx(), ...ACTS.map((a) => loadAct(a))]).then(() => { store.set('taught', true); store.set('taughtM', true); document.body.classList.add('film-ready'); });
   window.__filmMark = () => { window.__film = []; window.__filmMarkPerf = performance.now() / 1000; return window.__filmMarkPerf; };
 }
