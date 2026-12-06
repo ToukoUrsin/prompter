@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>The Prompter</title>
-<meta name="description" content="A rhythm game in the prompter's box of an opera house. Whisper each line to the singer one beat early. Late, and she sings the wrong words at full voice while the orchestra plays on.">
+<meta name="description" content="A rhythm game in the prompter's box of an opera house. Whisper each line to the singer one beat early. Late, and the singer sings the wrong words at full voice while the orchestra plays on.">
 <meta property="og:title" content="The Prompter">
 <meta property="og:description" content="Whisper the words. Save the opera. A rhythm game made with Eleven Music.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 26 Q16 2 28 26Z' fill='%238f1d26'/><circle cx='16' cy='12' r='3' fill='%23d6a640'/></svg>">
@@ -18,9 +18,9 @@
   <div class="menu-wrap">
     <div class="poster" id="poster" aria-hidden="true"></div>
     <header>
-      <p class="kicker">A rhythm game for one prompter and three operas</p>
+      <p class="kicker">A rhythm game for one prompter and six arias</p>
       <h1>The Prompter</h1>
-      <p class="lede">You sit in the little box under the stage. The singers have forgotten their words. Whisper each line <b>one beat early</b>: tap when the card reaches the candle, and your whisper lands as she starts to sing. Too late or too early, and she sings <b>something else</b> at full voice, while the orchestra plays on.</p>
+      <p class="lede">You sit in the little box under the stage. The singers have forgotten their words. Whisper each line <b>one beat early</b>: tap when the card reaches the candle, and your whisper lands as the line starts. Too late or too early, and the singer sings <b>something else</b> at full voice, while the orchestra plays on.</p>
     </header>
     <div id="level" class="level" role="group" aria-label="Level">
       <button data-level="prompter"><b>Prompter</b><span>one cue per line: whisper it one beat early</span></button>
@@ -30,14 +30,18 @@
       <li><button id="go-act1"><span class="num">Act I</span><span class="t">Dove sono</span><span class="d">The Countess · Le nozze di Figaro · one lane, gentle</span><span class="b" id="best-act1"></span></button></li>
       <li><button id="go-act2"><span class="num">Act II</span><span class="t">Là ci darem la mano</span><span class="d">Don Giovanni &amp; Zerlina · two lanes: F for him, J for her</span><span class="b" id="best-act2"></span></button></li>
       <li><button id="go-act3"><span class="num">Act III</span><span class="t">Libiamo</span><span class="d">Alfredo &amp; Violetta · La traviata · two lanes, fast</span><span class="b" id="best-act3"></span></button></li>
+      <li><button id="go-act4"><span class="num">Act IV</span><span class="t">Una furtiva lagrima</span><span class="d">Nemorino · L'elisir d'amore · one lane, slow and tender</span><span class="b" id="best-act4"></span></button></li>
+      <li><button id="go-act5"><span class="num">Act V</span><span class="t">Una voce poco fa</span><span class="d">Rosina · Il barbiere di Siviglia · one lane, quick syllables</span><span class="b" id="best-act5"></span></button></li>
+      <li><button id="go-act6"><span class="num">Act VI</span><span class="t">Il catalogo</span><span class="d">Leporello · Don Giovanni · two lanes: F for the left page, J for the right</span><span class="b" id="best-act6"></span></button></li>
     </ol>
+    <p class="season" id="season"></p>
     <nav class="more">
       <button id="go-gags">Gag reel <span id="gagcount"></span></button>
       <button id="go-encore">Encore: write the wrong line</button>
       <button id="go-check">Sound check</button>
       <button id="go-about">How it's made</button>
     </nav>
-    <footer>Made by Touko Ursin with Claude and ElevenLabs. Libretti by Lorenzo Da Ponte (1786, 1787) and Francesco Maria Piave (1853), public domain. Music and voices generated with Eleven Music.</footer>
+    <footer>Made by Touko Ursin with Claude and ElevenLabs. Libretti by Lorenzo Da Ponte (1786, 1787), Cesare Sterbini (1816), Felice Romani (1832) and Francesco Maria Piave (1853), public domain. Music and voices generated with Eleven Music.</footer>
   </div>
 </section>
 
@@ -49,7 +53,7 @@
   <div id="playfield">
     <div id="surtitle"><div id="sur-it"></div><div id="sur-en"></div></div>
     <div id="stage"></div>
-    <div id="teach" hidden><b>Tap</b> (or press Space) as the card touches the candle.<br>Your whisper flies up and lands as she starts the line.<span id="teach-maestro" hidden><br><b>Maestro:</b> the round notes are her syllables. Tap each one as it reaches the candle, on the beat she sings it.</span></div>
+    <div id="teach" hidden><b>Tap</b> (or press Space) when the gold dot on the card reaches the candle.<br>Your whisper flies up and lands as the line starts.<span id="teach-maestro" hidden><br><b>Maestro:</b> the round notes are the sung syllables. Tap each one as it reaches the candle, on its beat.</span></div>
     <div id="box">
       <div class="shell"></div>
       <div id="rails"></div>
@@ -80,7 +84,7 @@
 <section class="screen" id="encore" hidden>
   <div class="page"><button class="back" data-back>← Menu</button><h1>Encore</h1>
     <p class="lede">Write your own wrong line for the Countess. The server asks Eleven Music to re-sing just that line of Act I with your words, and keeps the orchestra around it.</p>
-    <form id="enc-form"><label>Line<select id="enc-line"></select></label><label>She sings instead<input id="enc-text" maxlength="48" placeholder="Dove sono le mie scarpe?" autocomplete="off" required></label><button id="enc-go" class="primary">Whisper it</button></form>
+    <form id="enc-form"><label>Line<select id="enc-line"></select></label><label>Sung instead<input id="enc-text" maxlength="48" placeholder="Dove sono le mie scarpe?" autocomplete="off" required></label><button id="enc-go" class="primary">Whisper it</button></form>
     <p id="enc-left" class="small"></p><p id="enc-status"></p><button id="enc-play" hidden>Play it again</button>
     <div class="enc-stage" id="enc-stage" aria-hidden="true"></div><div id="enc-sur"></div>
   </div>
@@ -97,7 +101,7 @@
 
 <section class="screen" id="about" hidden>
   <div class="page"><button class="back" data-back>← Menu</button><h1>How it's made</h1>
-    <p>Every act is one original Eleven Music recording, sung to a public-domain libretto. For each line we wrote three wrong lines (mild, silly, absurd) and Eleven Music sang them. In Acts I and II it re-sang only that line and kept the music around it (inpainting). In Act III Eleven Music refused inpainting on most lines, so most of its wrong lines are full re-renders with the same seed. When you miss, the game crossfades to that take in 40 ms on the line's downbeat and back when the line ends.</p>
+    <p>Every act is one original Eleven Music recording, sung to a public-domain libretto. For each line we wrote three wrong lines (mild, silly, absurd) and Eleven Music sang them. In five of the six acts it re-sang only that line and kept the music around it (inpainting); an act's last line is a full re-render with the same seed. In Act III Eleven Music refused inpainting on most lines, so most of its wrong lines are same-seed re-renders. Scribe listened to every take and kept it only if it could hear the wrong words. When you miss, the game crossfades to that take in 40 ms on the line's downbeat and back when the line ends.</p>
     <p>The cues come from the recording itself: ElevenLabs Forced Alignment placed every line and every syllable, and Scribe checked them. In Maestro, each syllable cue is moved to the nearest note start the vocal stem shows, when one is within 90 ms.</p>
     <ul id="about-numbers" class="nums"></ul>
     <p class="small">Measured numbers, the scripts that made them, and the code: <a href="https://github.com/ToukoUrsin/prompter">github.com/ToukoUrsin/prompter</a> (MIT). Built by AI agents (Claude) run by Touko Ursin.</p>

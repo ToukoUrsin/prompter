@@ -2,7 +2,7 @@
 ELEVENLABS_API_KEY=... python3 tools/verify_rec.py REC_DIR"""
 import os, sys, json, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import scribe, norm, recall, ACTS
+from gen import scribe, norm, recall, ACTS, lms
 D = sys.argv[1]; out = []
 for mp in sorted(glob.glob(os.path.join(D, '*.json'))):
     if mp.endswith('_scribe.json') or mp.endswith('verify.json'): continue
@@ -10,7 +10,7 @@ for mp in sorted(glob.glob(os.path.join(D, '*.json'))):
     sc = scribe(mp[:-5] + '.webm', mp[:-5] + '_scribe.json')
     words = [(w['start'] + m['offset'], norm(w['text'])) for w in sc['words'] if w.get('type', 'word') == 'word']
     for L in m['lines']:
-        i = L['i']; s = (a['intro_ms'] + i * a['line_ms']) / 1000; e = s + a['line_ms'] / 1000
+        i = L['i']; s = (a['intro_ms'] + sum(lms(a, j) for j in range(i))) / 1000; e = s + lms(a, i) / 1000
         heard = [x for t, ws in words if s - 0.25 <= t <= e + 0.25 for x in ws]
         real = a['lines'][i]['it']; sung = L['sung']
         dist_sung = [w for w in norm(sung) if w not in set(norm(real))] if L['state'] == 'miss' else norm(sung)

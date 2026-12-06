@@ -17,6 +17,24 @@
    "opera": "La traviata (1853), Act I, Scene 2",
    "url": "https://it.wikisource.org/wiki/La_traviata/Atto_primo",
    "licence": "public domain text"
+  },
+  "elisir": {
+   "librettist": "Felice Romani",
+   "opera": "L'elisir d'amore (1832), Act II, romanza of Nemorino",
+   "url": "https://en.wikipedia.org/wiki/Una_furtiva_lagrima",
+   "licence": "public domain text"
+  },
+  "barbiere": {
+   "librettist": "Cesare Sterbini",
+   "opera": "Il barbiere di Siviglia (1816), Act I, cavatina of Rosina",
+   "url": "https://www.teatrolafenice.it/wp-content/uploads/2019/03/BARBIERE-DI-SIVIGLIA-IL.pdf",
+   "licence": "public domain text"
+  },
+  "catalogo": {
+   "librettist": "Lorenzo Da Ponte",
+   "opera": "Don Giovanni (1787), Act I, Scene 5, aria of Leporello",
+   "url": "https://it.wikisource.org/wiki/Don_Giovanni/Atto_primo",
+   "licence": "public domain text (Da Ponte, 1867 edition scan)"
   }
  },
  "acts": [
@@ -851,6 +869,1055 @@
       {
        "it": "Sipario! Sipario! Basta!",
        "en": "Curtain! Curtain! Enough!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act4",
+   "title": "Act IV · Una furtiva lagrima",
+   "source": "elisir",
+   "seed": 3401,
+   "intro_ms": 6000,
+   "line_ms": 4600,
+   "outro_ms": 5000,
+   "flight_ms": 650,
+   "singers": {
+    "N": {
+     "name": "Nemorino",
+     "voice": "tenor"
+    }
+   },
+   "style": [
+    "Donizetti-era Italian romantic opera romanza",
+    "bassoon and harp with strings",
+    "Larghetto",
+    "tender, heartfelt, bittersweet",
+    "Italian village square at dusk"
+   ],
+   "lines": [
+    {
+     "it": "Una furtiva lagrima",
+     "en": "A furtive tear",
+     "who": "N",
+     "ms": 5000,
+     "wrong": [
+      {
+       "it": "Una furtiva lucciola",
+       "en": "A furtive firefly"
+      },
+      {
+       "it": "Una furtiva lumaca",
+       "en": "A furtive snail"
+      },
+      {
+       "it": "Una furtiva... che cos'era?",
+       "en": "A furtive... what was it?"
+      }
+     ]
+    },
+    {
+     "it": "negli occhi suoi spuntò:",
+     "en": "welled up in her eyes:",
+     "who": "N",
+     "ms": 5000,
+     "wrong": [
+      {
+       "it": "negli occhiali suoi spuntò",
+       "en": "welled up in her glasses"
+      },
+      {
+       "it": "nel suo cappello spuntò",
+       "en": "sprouted in her hat"
+      },
+      {
+       "it": "e poi... e poi... chi lo sa?",
+       "en": "and then... and then... who knows?"
+      }
+     ]
+    },
+    {
+     "it": "quelle festose giovani",
+     "en": "those merry girls",
+     "who": "N",
+     "wrong": [
+      {
+       "it": "quelle famose giovani",
+       "en": "those famous girls"
+      },
+      {
+       "it": "quelle festose capre",
+       "en": "those merry goats"
+      },
+      {
+       "it": "quelle... giovani... chi sono?",
+       "en": "those... girls... who are they?"
+      }
+     ]
+    },
+    {
+     "it": "invidiar sembrò.",
+     "en": "she seemed to envy.",
+     "who": "N",
+     "ms": 5000,
+     "wrong": [
+      {
+       "it": "indovinar sembrò",
+       "en": "she seemed to guess"
+      },
+      {
+       "it": "a tutti un tè offrì",
+       "en": "she offered everyone tea"
+      },
+      {
+       "it": "suggeritor, dov'è?",
+       "en": "prompter, where are you?"
+      }
+     ]
+    },
+    {
+     "it": "Che più cercando io vo?",
+     "en": "What more am I looking for?",
+     "who": "N",
+     "wrong": [
+      {
+       "it": "Che cosa cerco? Il mio cappel!",
+       "en": "What am I looking for? My hat!"
+      },
+      {
+       "it": "Che più cercando io vo? Un taxi!",
+       "en": "What more am I looking for? A taxi!"
+      },
+      {
+       "it": "Che cosa cerco? La battuta!",
+       "en": "What am I looking for? My line!"
+      }
+     ]
+    },
+    {
+     "it": "M'ama! Sì, m'ama, lo vedo, lo vedo.",
+     "en": "She loves me! Yes, she loves me, I see it, I see it.",
+     "who": "N",
+     "ms": 5400,
+     "wrong": [
+      {
+       "it": "M'ama! Non m'ama! M'ama! Non m'ama!",
+       "en": "She loves me! She loves me not! She loves me! She loves me not!"
+      },
+      {
+       "it": "M'ama la mamma, lo vedo, lo vedo",
+       "en": "My mum loves me, I see it, I see it"
+      },
+      {
+       "it": "M'ama... chi m'ama? Non vedo, non vedo",
+       "en": "Loves me... who loves me? I can't see, I can't see"
+      }
+     ]
+    },
+    {
+     "it": "Un solo istante i palpiti",
+     "en": "For a single instant, the beating",
+     "who": "N",
+     "wrong": [
+      {
+       "it": "Un solo istante, il telefono",
+       "en": "Just a moment, the telephone"
+      },
+      {
+       "it": "Un solo istante: il parcheggio!",
+       "en": "Just a moment: the parking!"
+      },
+      {
+       "it": "Un solo istante... come fa?",
+       "en": "Just a moment... how does it go?"
+      }
+     ]
+    },
+    {
+     "it": "del suo bel cor sentir!",
+     "en": "of her lovely heart, to hear it!",
+     "who": "N",
+     "wrong": [
+      {
+       "it": "del suo bel gatto sentir",
+       "en": "to hear her lovely cat"
+      },
+      {
+       "it": "del suo trombone sentir",
+       "en": "to hear her trombone"
+      },
+      {
+       "it": "del suo... bel... oh no!",
+       "en": "of her... lovely... oh no!"
+      }
+     ]
+    },
+    {
+     "it": "I miei sospir confondere",
+     "en": "To mingle my sighs",
+     "who": "N",
+     "wrong": [
+      {
+       "it": "I miei vicin confondere",
+       "en": "To confuse my neighbours"
+      },
+      {
+       "it": "I miei occhiali confondere",
+       "en": "To mix up my glasses"
+      },
+      {
+       "it": "I miei... sospir... ma che vuol dir?",
+       "en": "My... sighs... what does that mean?"
+      }
+     ]
+    },
+    {
+     "it": "per poco a' suoi sospir!",
+     "en": "for a while with her sighs!",
+     "who": "N",
+     "wrong": [
+      {
+       "it": "per poco a' suoi starnuti",
+       "en": "for a while with her sneezes"
+      },
+      {
+       "it": "e poi andare a dormir",
+       "en": "and then go to sleep"
+      },
+      {
+       "it": "per poco... per... per... per?",
+       "en": "for a while... for... for... for?"
+      }
+     ]
+    },
+    {
+     "it": "Cielo, si può morir!",
+     "en": "Heavens, one could die!",
+     "who": "N",
+     "wrong": [
+      {
+       "it": "Cielo, si può dormir!",
+       "en": "Heavens, one could sleep!"
+      },
+      {
+       "it": "Cielo, si può nuotar!",
+       "en": "Heavens, one could swim!"
+      },
+      {
+       "it": "Cielo, non so che dir!",
+       "en": "Heavens, I don't know what to say!"
+      }
+     ]
+    },
+    {
+     "it": "Di più non chiedo, non chiedo.",
+     "en": "I ask no more, I ask no more.",
+     "who": "N",
+     "ms": 5000,
+     "wrong": [
+      {
+       "it": "Di più non chiedo, un caffè",
+       "en": "I ask no more, just a coffee"
+      },
+      {
+       "it": "Di più non chiedo che una bici",
+       "en": "I ask for nothing more than a bike"
+      },
+      {
+       "it": "Di più non chiedo... il seguito?",
+       "en": "I ask no more... what comes next?"
+      }
+     ]
+    },
+    {
+     "it": "Si può morir d'amor.",
+     "en": "One could die of love.",
+     "who": "N",
+     "ms": 6000,
+     "wrong": [
+      {
+       "it": "Si può morir di sonno",
+       "en": "One could die of sleepiness"
+      },
+      {
+       "it": "Si può morir di noia",
+       "en": "One could die of boredom"
+      },
+      {
+       "it": "Si può sapere come finisce?",
+       "en": "Can someone tell me how it ends?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act5",
+   "title": "Act V · Una voce poco fa",
+   "source": "barbiere",
+   "seed": 3501,
+   "intro_ms": 5000,
+   "line_ms": 3400,
+   "outro_ms": 4500,
+   "flight_ms": 560,
+   "singers": {
+    "R": {
+     "name": "Rosina",
+     "voice": "mezzo"
+    }
+   },
+   "style": [
+    "Rossini-era Italian comic opera cavatina (opera buffa)",
+    "classical orchestra with pizzicato strings and woodwinds",
+    "Andante moderato",
+    "playful, witty, coquettish",
+    "early 19th-century Seville drawing room"
+   ],
+   "lines": [
+    {
+     "it": "Una voce poco fa",
+     "en": "A voice a little while ago",
+     "who": "R",
+     "wrong": [
+      {
+       "it": "Una mosca poco fa",
+       "en": "A fly a little while ago"
+      },
+      {
+       "it": "Un piccione poco fa",
+       "en": "A pigeon a little while ago"
+      },
+      {
+       "it": "Una voce... dove sta?",
+       "en": "A voice... where is it?"
+      }
+     ]
+    },
+    {
+     "it": "qua nel cor mi risuonò,",
+     "en": "echoed here in my heart,",
+     "who": "R",
+     "wrong": [
+      {
+       "it": "qua nel naso mi risuonò",
+       "en": "echoed here in my nose"
+      },
+      {
+       "it": "il telefono squillò",
+       "en": "the telephone rang"
+      },
+      {
+       "it": "poi la frase mi scappò",
+       "en": "then the line slipped away from me"
+      }
+     ]
+    },
+    {
+     "it": "il mio cor ferito è già",
+     "en": "my heart is already wounded",
+     "who": "R",
+     "wrong": [
+      {
+       "it": "il mio piede ferito è già",
+       "en": "my foot is already hurt"
+      },
+      {
+       "it": "il mio ombrello è rotto già",
+       "en": "my umbrella is already broken"
+      },
+      {
+       "it": "e il seguito chi lo sa?",
+       "en": "and what comes next, who knows?"
+      }
+     ]
+    },
+    {
+     "it": "e Lindor fu che il piagò.",
+     "en": "and it was Lindoro who wounded it.",
+     "who": "R",
+     "ms": 3800,
+     "wrong": [
+      {
+       "it": "e Lindor fu che il pestò",
+       "en": "and it was Lindoro who stepped on it"
+      },
+      {
+       "it": "e un cammello lo calpestò",
+       "en": "and a camel trampled it"
+      },
+      {
+       "it": "Lindor... Lindo... Linguinò?",
+       "en": "Lindor... Lindo... Linguino?"
+      }
+     ]
+    },
+    {
+     "it": "Sì, Lindoro mio sarà,",
+     "en": "Yes, Lindoro will be mine,",
+     "who": "R",
+     "wrong": [
+      {
+       "it": "Sì, il dottore mio sarà",
+       "en": "Yes, the doctor will be mine"
+      },
+      {
+       "it": "Sì, il postino mio sarà",
+       "en": "Yes, the postman will be mine"
+      },
+      {
+       "it": "Sì, Lindoro... come si fa?",
+       "en": "Yes, Lindoro... how does it go?"
+      }
+     ]
+    },
+    {
+     "it": "lo giurai, la vincerò.",
+     "en": "I swore it, I will win.",
+     "who": "R",
+     "ms": 3800,
+     "wrong": [
+      {
+       "it": "lo giurai, la perderò",
+       "en": "I swore it, I will lose"
+      },
+      {
+       "it": "lo giurai sul mio comò",
+       "en": "I swore it on my dresser"
+      },
+      {
+       "it": "lo giurai... e poi non so",
+       "en": "I swore it... and then I don't know"
+      }
+     ]
+    },
+    {
+     "it": "Il tutor ricuserà,",
+     "en": "My guardian will refuse,",
+     "who": "R",
+     "ms": 3200,
+     "wrong": [
+      {
+       "it": "Il tutor russerà",
+       "en": "My guardian will snore"
+      },
+      {
+       "it": "Il tutor il tango ballerà",
+       "en": "My guardian will dance the tango"
+      },
+      {
+       "it": "Il tutor... chi è? Chissà",
+       "en": "The guardian... who is he? Who knows"
+      }
+     ]
+    },
+    {
+     "it": "io l'ingegno aguzzerò.",
+     "en": "I will sharpen my wits.",
+     "who": "R",
+     "ms": 3600,
+     "wrong": [
+      {
+       "it": "io la matita aguzzerò",
+       "en": "I will sharpen my pencil"
+      },
+      {
+       "it": "io i baffi pettinerò",
+       "en": "I will comb my moustache"
+      },
+      {
+       "it": "suggeritor, ti licenzierò",
+       "en": "prompter, I will have you fired"
+      }
+     ]
+    },
+    {
+     "it": "Alla fin s'accheterà",
+     "en": "In the end he will give in",
+     "who": "R",
+     "wrong": [
+      {
+       "it": "Alla fin s'addormenterà",
+       "en": "In the end he will fall asleep"
+      },
+      {
+       "it": "Alla fin si squaglierà",
+       "en": "In the end he will melt"
+      },
+      {
+       "it": "Alla fin... che cosa? Ah, sì!",
+       "en": "In the end... what? Ah, yes!"
+      }
+     ]
+    },
+    {
+     "it": "e contenta io resterò.",
+     "en": "and I will be content.",
+     "who": "R",
+     "ms": 4200,
+     "wrong": [
+      {
+       "it": "e contenta io dormirò",
+       "en": "and I will sleep content"
+      },
+      {
+       "it": "e in pigiama io resterò",
+       "en": "and I will stay in my pyjamas"
+      },
+      {
+       "it": "e la battuta aspetterò",
+       "en": "and I will wait for my line"
+      }
+     ]
+    },
+    {
+     "it": "Io sono docile, son rispettosa,",
+     "en": "I am docile, I am respectful,",
+     "who": "R",
+     "ms": 4000,
+     "wrong": [
+      {
+       "it": "Io sono docile, son rumorosa",
+       "en": "I am docile, I am noisy"
+      },
+      {
+       "it": "Io sono un'anatra, son una rosa",
+       "en": "I am a duck, I am a rose"
+      },
+      {
+       "it": "Io sono... docile? Come si dice?",
+       "en": "I am... docile? How does it go?"
+      }
+     ]
+    },
+    {
+     "it": "sono ubbidiente, dolce, amorosa;",
+     "en": "I am obedient, sweet, loving;",
+     "who": "R",
+     "ms": 4000,
+     "wrong": [
+      {
+       "it": "sono ubbidiente, dolce, nervosa",
+       "en": "I am obedient, sweet, nervous"
+      },
+      {
+       "it": "sono un'aragosta molto gelosa",
+       "en": "I am a very jealous lobster"
+      },
+      {
+       "it": "sono... qualcosa... non so che cosa",
+       "en": "I am... something... I don't know what"
+      }
+     ]
+    },
+    {
+     "it": "mi lascio reggere, mi fo guidar.",
+     "en": "I let myself be ruled, I let myself be led.",
+     "who": "R",
+     "ms": 4400,
+     "wrong": [
+      {
+       "it": "mi lascio reggere, mi fo pettinar",
+       "en": "I let myself be ruled, I let them comb my hair"
+      },
+      {
+       "it": "mi lascio leggere come un giornal",
+       "en": "I let myself be read like a newspaper"
+      },
+      {
+       "it": "mi lascio... aiuto! Chi sa cantar?",
+       "en": "I let myself... help! Who can sing?"
+      }
+     ]
+    },
+    {
+     "it": "Ma se mi toccano dov'è il mio debole,",
+     "en": "But if they touch my weak spot,",
+     "who": "R",
+     "ms": 4000,
+     "wrong": [
+      {
+       "it": "Ma se mi toccano il mio telefono",
+       "en": "But if they touch my phone"
+      },
+      {
+       "it": "Ma se mi pizzica una zanzara",
+       "en": "But if a mosquito bites me"
+      },
+      {
+       "it": "Ma se mi guardano... no, non ricordo",
+       "en": "But if they look at me... no, I don't remember"
+      }
+     ]
+    },
+    {
+     "it": "sarò una vipera e cento trappole",
+     "en": "I will be a viper, and a hundred traps",
+     "who": "R",
+     "ms": 4000,
+     "wrong": [
+      {
+       "it": "sarò una vipera e cento vongole",
+       "en": "I will be a viper and a hundred clams"
+      },
+      {
+       "it": "sarò un ippopotamo in minigonna",
+       "en": "I will be a hippo in a miniskirt"
+      },
+      {
+       "it": "sarò... una vipera? Maestro, aiuto!",
+       "en": "I will be... a viper? Maestro, help!"
+      }
+     ]
+    },
+    {
+     "it": "prima di cedere farò giocar.",
+     "en": "I will spring before I give in.",
+     "who": "R",
+     "ms": 5000,
+     "wrong": [
+      {
+       "it": "prima di cedere farò il bucato",
+       "en": "before I give in, I will do the laundry"
+      },
+      {
+       "it": "prima di cedere vado a ballar",
+       "en": "before I give in, I am going dancing"
+      },
+      {
+       "it": "prima di... basta, vado a casa!",
+       "en": "before... that's it, I am going home!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act6",
+   "title": "Act VI · Il catalogo",
+   "source": "catalogo",
+   "seed": 3601,
+   "intro_ms": 4000,
+   "line_ms": 3400,
+   "outro_ms": 4500,
+   "flight_ms": 480,
+   "singers": {
+    "P": {
+     "name": "Leporello",
+     "voice": "bass"
+    }
+   },
+   "style": [
+    "Mozart-era comic opera aria (opera buffa)",
+    "classical orchestra, bustling strings",
+    "Allegro, quick syllabic patter",
+    "comic, mischievous",
+    "18th-century Spanish street at night"
+   ],
+   "lines": [
+    {
+     "it": "Madamina, il catalogo è questo",
+     "en": "My dear lady, this is the catalogue",
+     "who": "P",
+     "lane": "L",
+     "wrong": [
+      {
+       "it": "Madamina, l'elenco del telefono",
+       "en": "My dear lady, this is the phone book"
+      },
+      {
+       "it": "Madamina, la lista della spesa",
+       "en": "My dear lady, the shopping list"
+      },
+      {
+       "it": "Madamina... dov'è il catalogo?",
+       "en": "My dear lady... where is the catalogue?"
+      }
+     ]
+    },
+    {
+     "it": "delle belle che amò il padron mio;",
+     "en": "of the beauties my master has loved;",
+     "who": "P",
+     "lane": "R",
+     "wrong": [
+      {
+       "it": "delle multe che prese il padron mio",
+       "en": "of the fines my master has had"
+      },
+      {
+       "it": "delle sedie che ruppe il padron mio",
+       "en": "of the chairs my master has broken"
+      },
+      {
+       "it": "delle... cose... del padrone... boh",
+       "en": "of the... things... of the master... dunno"
+      }
+     ]
+    },
+    {
+     "it": "un catalogo egli è che ho fatt'io:",
+     "en": "it is a catalogue I made myself:",
+     "who": "P",
+     "lane": "L",
+     "wrong": [
+      {
+       "it": "un catalogo egli è che ho perso io",
+       "en": "it is a catalogue that I have lost"
+      },
+      {
+       "it": "un catalogo scritto dal mio gatto",
+       "en": "a catalogue written by my cat"
+      },
+      {
+       "it": "un catalogo... l'ho scritto io?",
+       "en": "a catalogue... did I write it?"
+      }
+     ]
+    },
+    {
+     "it": "osservate, leggete con me.",
+     "en": "look, read along with me.",
+     "who": "P",
+     "lane": "R",
+     "wrong": [
+      {
+       "it": "osservate, cantate con me",
+       "en": "look, sing along with me"
+      },
+      {
+       "it": "osservate, nuotate con me",
+       "en": "look, swim with me"
+      },
+      {
+       "it": "suggeritore, leggete con me!",
+       "en": "prompter, read along with me!"
+      }
+     ]
+    },
+    {
+     "it": "In Italia seicento e quaranta;",
+     "en": "In Italy, six hundred and forty;",
+     "who": "P",
+     "lane": "L",
+     "wrong": [
+      {
+       "it": "In Italia seicento ombrelli",
+       "en": "In Italy, six hundred umbrellas"
+      },
+      {
+       "it": "In Italia seicento galline",
+       "en": "In Italy, six hundred hens"
+      },
+      {
+       "it": "In Italia... seicento... e... e...?",
+       "en": "In Italy... six hundred... and... and...?"
+      }
+     ]
+    },
+    {
+     "it": "in Germania duecento e trentuna;",
+     "en": "in Germany, two hundred and thirty-one;",
+     "who": "P",
+     "lane": "R",
+     "wrong": [
+      {
+       "it": "in Germania duecento salsicce",
+       "en": "in Germany, two hundred sausages"
+      },
+      {
+       "it": "in Germania duecento cucù",
+       "en": "in Germany, two hundred cuckoo clocks"
+      },
+      {
+       "it": "in Germania... ho perso il conto",
+       "en": "in Germany... I have lost count"
+      }
+     ]
+    },
+    {
+     "it": "cento in Francia, in Turchia novantuna;",
+     "en": "a hundred in France, ninety-one in Turkey;",
+     "who": "P",
+     "lane": "L",
+     "wrong": [
+      {
+       "it": "cento in Francia, in Turchia nessuna",
+       "en": "a hundred in France, none in Turkey"
+      },
+      {
+       "it": "cento in Francia, e sulla luna una",
+       "en": "a hundred in France, and one on the moon"
+      },
+      {
+       "it": "cento in... dove? Non ricordo più",
+       "en": "a hundred in... where? I don't remember"
+      }
+     ]
+    },
+    {
+     "it": "ma in Ispagna son già mille e tre.",
+     "en": "but in Spain, already a thousand and three.",
+     "who": "P",
+     "lane": "R",
+     "wrong": [
+      {
+       "it": "ma in Ispagna son già mille e tre tori",
+       "en": "but in Spain, already a thousand and three bulls"
+      },
+      {
+       "it": "ma in Ispagna ha ballato il flamenco",
+       "en": "but in Spain he danced the flamenco"
+      },
+      {
+       "it": "ma in Ispagna... chiedetelo a lui!",
+       "en": "but in Spain... ask him!"
+      }
+     ]
+    },
+    {
+     "it": "V'han fra queste contadine,",
+     "en": "Among them are country girls,",
+     "who": "P",
+     "lane": "L",
+     "ms": 3000,
+     "wrong": [
+      {
+       "it": "V'han fra queste ballerine",
+       "en": "Among them are ballerinas"
+      },
+      {
+       "it": "V'han fra queste due balene",
+       "en": "Among them are two whales"
+      },
+      {
+       "it": "V'han fra queste... chi lo sa?",
+       "en": "Among them are... who knows?"
+      }
+     ]
+    },
+    {
+     "it": "cameriere, cittadine,",
+     "en": "maids, city girls,",
+     "who": "P",
+     "lane": "R",
+     "ms": 3000,
+     "wrong": [
+      {
+       "it": "cameriere, ciabattine",
+       "en": "maids, slippers"
+      },
+      {
+       "it": "caffettiere, lavatrici",
+       "en": "coffee pots, washing machines"
+      },
+      {
+       "it": "cameriere, e poi... non so",
+       "en": "maids, and then... I don't know"
+      }
+     ]
+    },
+    {
+     "it": "v'han contesse, baronesse,",
+     "en": "there are countesses, baronesses,",
+     "who": "P",
+     "lane": "L",
+     "ms": 3000,
+     "wrong": [
+      {
+       "it": "contesse e professoresse",
+       "en": "countesses and schoolteachers"
+      },
+      {
+       "it": "v'han giraffe e dinosauri",
+       "en": "there are giraffes and dinosaurs"
+      },
+      {
+       "it": "v'han contesse... Contessa! Sei tu?",
+       "en": "there are countesses... Countess! Is that you?"
+      }
+     ]
+    },
+    {
+     "it": "marchesine, principesse,",
+     "en": "marchionesses, princesses,",
+     "who": "P",
+     "lane": "R",
+     "ms": 3000,
+     "wrong": [
+      {
+       "it": "marchesine, poetesse",
+       "en": "marchionesses, poetesses"
+      },
+      {
+       "it": "lampadine, biciclette",
+       "en": "light bulbs, bicycles"
+      },
+      {
+       "it": "marche... mar... marmellata?",
+       "en": "march... mar... marmalade?"
+      }
+     ]
+    },
+    {
+     "it": "e v'han donne d'ogni grado,",
+     "en": "and there are women of every rank,",
+     "who": "P",
+     "lane": "L",
+     "ms": 3000,
+     "wrong": [
+      {
+       "it": "e cugine d'ogni grado",
+       "en": "and cousins of every rank"
+      },
+      {
+       "it": "e pinguini d'ogni grado",
+       "en": "and penguins of every rank"
+      },
+      {
+       "it": "e poi... donne... aiutatemi!",
+       "en": "and then... women... help me!"
+      }
+     ]
+    },
+    {
+     "it": "d'ogni forma, d'ogni età.",
+     "en": "of every shape, of every age.",
+     "who": "P",
+     "lane": "R",
+     "ms": 3000,
+     "wrong": [
+      {
+       "it": "d'ogni forma, d'ogni città",
+       "en": "of every shape, from every city"
+      },
+      {
+       "it": "quadrate, tonde, a righe",
+       "en": "square, round, striped"
+      },
+      {
+       "it": "d'ogni forma... e d'ogni... boh!",
+       "en": "of every shape... and every... dunno!"
+      }
+     ]
+    },
+    {
+     "it": "Nella bionda egli ha l'usanza",
+     "en": "In a blonde, his habit is",
+     "who": "P",
+     "lane": "L",
+     "wrong": [
+      {
+       "it": "Nella birra egli ha l'usanza",
+       "en": "In beer, his habit is"
+      },
+      {
+       "it": "Nella doccia egli ha l'usanza",
+       "en": "In the shower, his habit is"
+      },
+      {
+       "it": "Nella... bionda... o era bruna?",
+       "en": "In the... blonde... or was it the brunette?"
+      }
+     ]
+    },
+    {
+     "it": "di lodar la gentilezza;",
+     "en": "to praise her kindness;",
+     "who": "P",
+     "lane": "R",
+     "wrong": [
+      {
+       "it": "di lodar la sua pigrizia",
+       "en": "to praise her laziness"
+      },
+      {
+       "it": "di lodar la lavastoviglie",
+       "en": "to praise the dishwasher"
+      },
+      {
+       "it": "di lodar... lodar... che cosa?",
+       "en": "to praise... praise... what?"
+      }
+     ]
+    },
+    {
+     "it": "nella bruna, la costanza;",
+     "en": "in a brunette, her constancy;",
+     "who": "P",
+     "lane": "L",
+     "wrong": [
+      {
+       "it": "nella bruna, la sua stanza",
+       "en": "in a brunette, her room"
+      },
+      {
+       "it": "sulla luna, la sua danza",
+       "en": "on the moon, his dance"
+      },
+      {
+       "it": "nella bruna... non ricordo",
+       "en": "in a brunette... I don't remember"
+      }
+     ]
+    },
+    {
+     "it": "nella bianca, la dolcezza.",
+     "en": "in a pale one, her sweetness.",
+     "who": "P",
+     "lane": "R",
+     "wrong": [
+      {
+       "it": "nella bianca, la tristezza",
+       "en": "in a pale one, her sadness"
+      },
+      {
+       "it": "nella banca, la ricchezza",
+       "en": "in the bank, the riches"
+      },
+      {
+       "it": "nella bianca... ehm... mamma mia",
+       "en": "in a pale one... um... mamma mia"
+      }
+     ]
+    },
+    {
+     "it": "Purché porti la gonnella,",
+     "en": "As long as she wears a skirt,",
+     "who": "P",
+     "lane": "L",
+     "wrong": [
+      {
+       "it": "Purché porti la padella",
+       "en": "As long as she brings the frying pan"
+      },
+      {
+       "it": "Purché porti una giraffa",
+       "en": "As long as she brings a giraffe"
+      },
+      {
+       "it": "Purché... porti... il copione!",
+       "en": "As long as... someone brings... the script!"
+      }
+     ]
+    },
+    {
+     "it": "ogni donna per lui fa.",
+     "en": "any woman will do for him.",
+     "who": "P",
+     "lane": "R",
+     "wrong": [
+      {
+       "it": "ogni sedia per lui fa",
+       "en": "any chair will do for him"
+      },
+      {
+       "it": "ogni gatto per lui fa",
+       "en": "any cat will do for him"
+      },
+      {
+       "it": "suggeritore, tocca a te!",
+       "en": "prompter, your turn!"
       }
      ]
     }

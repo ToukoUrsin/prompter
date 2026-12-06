@@ -27,17 +27,20 @@ BASE_NEG = ['pop', 'drums', 'synth', 'rap', 'electronic', 'musical theatre belti
 VOICE = {
  'soprano': (['solo operatic soprano', 'female voice', 'bel canto', 'Italian diction', 'classical orchestra accompaniment'], ['male voice', 'choir']),
  'baritone': (['solo operatic baritone', 'male voice', 'bel canto', 'Italian diction', 'classical orchestra accompaniment'], ['female voice', 'soprano', 'choir']),
+ 'mezzo': (['solo operatic mezzo-soprano', 'female voice', 'bel canto coloratura', 'Italian diction', 'classical orchestra accompaniment'], ['male voice', 'choir']),
+ 'bass': (['solo operatic bass-baritone', 'male voice', 'basso buffo, quick comic patter', 'Italian diction', 'classical orchestra accompaniment'], ['female voice', 'soprano', 'choir']),
  'tenor': (['solo operatic tenor', 'male voice', 'bel canto', 'Italian diction', 'classical orchestra accompaniment'], ['female voice', 'soprano', 'choir']),
  'duet': (['baritone and soprano singing together', 'opera duet in harmony', 'Italian diction', 'classical orchestra accompaniment'], ['choir']),
  'tutti': (['tenor and soprano with opera chorus singing together', 'festive ensemble', 'Italian diction', 'full orchestra'], []),
 }
 def act(aid): return next(a for a in ACTS['acts'] if a['id'] == aid)
-def total(a): return a['intro_ms'] + len(a['lines']) * a['line_ms'] + a['outro_ms']
-def rng(a, i): s = a['intro_ms'] + i * a['line_ms']; return s, s + a['line_ms']
+def lms(a, i): return a['lines'][i].get('ms', a['line_ms'])
+def total(a): return a['intro_ms'] + sum(lms(a, j) for j in range(len(a['lines']))) + a['outro_ms']
+def rng(a, i): s = a['intro_ms'] + sum(lms(a, j) for j in range(i)); return s, s + lms(a, i)
 def line_chunk(a, i, text, improvised=False):
     L = a['lines'][i]; sg = a['singers'][L['who']]; pos, neg = VOICE[sg['voice']]
     hdr = f"[Line {i+1}, {sg['name']}{', forgetting the words' if improvised else ''}]"
-    return {'text': f'{hdr}\n{text}', 'duration_ms': a['line_ms'], 'positive_styles': pos + a['style'][:2],
+    return {'text': f'{hdr}\n{text}', 'duration_ms': lms(a, i), 'positive_styles': pos + a['style'][:2],
             'negative_styles': BASE_NEG + neg, 'context_adherence': 'high'}
 def plan(a, lines):
     ch = [{'text': '[Instrumental Intro]\n{orchestra only, nobody sings}', 'duration_ms': a['intro_ms'],
@@ -150,9 +153,9 @@ if __name__ == '__main__':
     elif step == 'align': align(R, a, args[0])
     elif step == 'wrong':
         name = args[0]; take = int(args[1]) if len(args) > 1 else 1
-        only = [int(x) for x in args[2:]]
+        only = args[2:]  # line numbers (all three tiers) or line:tier pairs, 0-based line, 1-based tier
         om = json.load(open(os.path.join(R, name + '.json'))); src = om['song_id']; T = total(a); n = len(a['lines'])
-        jobs = [(i, t) for i in range(n) for t in range(3) if not only or i in only]
+        jobs = [(i, t) for i in range(n) for t in range(3) if not only or str(i) in only or f'{i}:{t+1}' in only]
         def go(job):
             i, t = job; L = a['lines'][i]; wl = L['wrong'][t]['it']; s, e = rng(a, i); nm = f'w{i:02d}_t{t+1}_k{take}'
             if (i == n - 1 and take == 1) or os.environ.get('RR'):

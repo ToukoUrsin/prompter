@@ -1,4 +1,3 @@
 .git
 .shots
-tools/*.py
-proof
+**/__pycache__

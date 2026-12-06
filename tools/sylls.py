@@ -11,6 +11,7 @@ Writes "sylls" into every line of web/data/actN.json and the stats to numbers_ou
 import json, sys, os, re
 import numpy as np, librosa
 RAW, DATA, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+ACTS = sys.argv[4:] or ['act1', 'act2', 'act3', 'act4', 'act5', 'act6']
 GAP_MS, SNAP_MS, SHIFT_MS = 180, 90, 300
 V = set('aeiouàèéìíòóùú')
 CL = {'pr','tr','br','cr','gr','fr','dr','pl','cl','bl','gl','fl','ch','gh','gn','sc','sp','st','sm','sq','qu','gu','str','spr','scr'}
@@ -33,7 +34,7 @@ def syl_starts(w):
             else: starts.append(b0 - 1)
     return starts
 stats = {}
-for act in ('act1', 'act2', 'act3'):
+for act in ACTS:
     p = os.path.join(DATA, act + '.json'); d = json.load(open(p))
     fa = json.load(open(os.path.join(RAW, act, 'orig_%d_fa.json' % d['seed'])))
     y, sr = librosa.load(os.path.join(RAW, act, 'orig_%d_vocals.mp3' % d['seed']), sr=22050, mono=True)
@@ -81,4 +82,5 @@ for act in ('act1', 'act2', 'act3'):
                   'align_vs_vocal_onset_median_ms': round(float(np.median(errs)), 1)}
     json.dump(d, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(act, stats[act])
-json.dump(stats, open(OUT, 'w'), indent=1)
+old = json.load(open(OUT)) if os.path.exists(OUT) else {}; old.update(stats)
+json.dump(old, open(OUT, 'w'), indent=1)

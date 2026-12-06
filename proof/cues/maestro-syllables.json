@@ -25,5 +25,32 @@
   "snapped_to_vocal_onset": 101,
   "snappable": 108,
   "align_vs_vocal_onset_median_ms": 42.6
+ },
+ "act4": {
+  "syllable_cues": 86,
+  "line_cues": 13,
+  "maestro_cues_per_s": 1.56,
+  "lines_shifted_to_onset": 0,
+  "snapped_to_vocal_onset": 64,
+  "snappable": 87,
+  "align_vs_vocal_onset_median_ms": 59.7
+ },
+ "act5": {
+  "syllable_cues": 118,
+  "line_cues": 16,
+  "maestro_cues_per_s": 2.2,
+  "lines_shifted_to_onset": 0,
+  "snapped_to_vocal_onset": 121,
+  "snappable": 129,
+  "align_vs_vocal_onset_median_ms": 39.9
+ },
+ "act6": {
+  "syllable_cues": 133,
+  "line_cues": 20,
+  "maestro_cues_per_s": 2.33,
+  "lines_shifted_to_onset": 1,
+  "snapped_to_vocal_onset": 150,
+  "snappable": 173,
+  "align_vs_vocal_onset_median_ms": 42.0
  }
 }

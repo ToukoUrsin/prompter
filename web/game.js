@@ -1,8 +1,8 @@
 // The Prompter: whisper the line one beat early; late or early and the singer sings a wrong line (Eleven Music inpainting).
 import { backdrop, figure, CAST } from './art.js';
 const $ = (s, el = document) => el.querySelector(s);
-const ACTS = ['act1', 'act2', 'act3'];
-const ROMAN = { act1: 'I', act2: 'II', act3: 'III' };
+const ACTS = ['act1', 'act2', 'act3', 'act4', 'act5', 'act6'];
+const ROMAN = { act1: 'I', act2: 'II', act3: 'III', act4: 'IV', act5: 'V', act6: 'VI' };
 const store = {
   get(k, d) { try { const v = localStorage.getItem('prompter.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('prompter.' + k, JSON.stringify(v)); } catch {} },
@@ -12,8 +12,15 @@ const LEVELS = { prompter: { name: 'Prompter', every: 4 }, maestro: { name: 'Mae
 const WINDOWS = { normal: [0.045, 0.09, 0.14], relaxed: [0.062, 0.122, 0.185] };
 const GRADE = [['perfetto', 'Perfetto!', 'perfect', 100], ['bene', 'Bene!', 'good', 70], ['cosi', 'Così così', 'ok', 40]];
 const MARK = { C: 0.4, L: 0.88, R: 0.12 };
-const LEAD = { act1: 2.6, act2: 2.2, act3: 1.9 };
-const LANES = { act1: { S: ['C'] }, act2: { G: ['L'], Z: ['R'], A: ['L', 'R'] }, act3: { A: ['L'], V: ['R'], T: ['L', 'R'] } };
+const LEAD = { act1: 2.6, act2: 2.2, act3: 1.9, act4: 2.6, act5: 2.2, act6: 1.9 };
+// lanes per singer; Act VI (Leporello's catalogue) alternates pages: each line in its data carries its own lane
+const LANES = { act1: { S: ['C'] }, act2: { G: ['L'], Z: ['R'], A: ['L', 'R'] }, act3: { A: ['L'], V: ['R'], T: ['L', 'R'] }, act4: { N: ['C'] }, act5: { R: ['C'] }, act6: { P: ['L', 'R'] } };
+const lanesOf = (id, l) => l.lane ? [l.lane] : LANES[id][l.who];
+const actLanes = (id) => [...new Set(Object.values(LANES[id]).flat())];
+const single = (id) => actLanes(id).length === 1;
+// roses per act: on-time share (lines and, on Maestro, syllables)
+const roses = (acc) => acc >= 0.95 ? 3 : acc >= 0.8 ? 2 : acc >= 0.6 ? 1 : 0;
+const roseRow = (n) => '<span class="roses" aria-label="' + n + ' of 3 roses">' + [0, 1, 2].map((i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
 const params = new URLSearchParams(location.search);
 // film mode (?film=1): the real game on the capture's virtual clock, silent; every sound is logged and tools/filmaudio.py rebuilds the mix
 const FILM = !!params.get('film');
@@ -79,10 +86,12 @@ async function menu() {
   show('menu'); stopRun();
   const best = store.get('best', {});
   for (const b of document.querySelectorAll('#level button')) b.setAttribute('aria-pressed', String(b.dataset.level === settings.level));
+  let season = 0;
   for (const id of ACTS) {
-    const b = best[bestKey(id)]; const el = $('#best-' + id);
-    if (el) el.textContent = b ? Math.round(b.acc * 100) + '% on time · ' + b.score.toLocaleString('en') : 'not played yet';
+    const b = best[bestKey(id)]; const el = $('#best-' + id); const n = b ? roses(b.acc) : 0; season += n;
+    if (el) el.innerHTML = b ? roseRow(n) + ' ' + Math.round(b.acc * 100) + '% on time · ' + b.score.toLocaleString('en') : 'not played yet';
   }
+  const se = $('#season'); if (se) se.innerHTML = roseRow(Math.min(3, Math.round(season / 6))) + ' <b>' + season + '</b> of ' + ACTS.length * 3 + ' roses this season on ' + LEVELS[settings.level].name + '. 60% on time earns a rose, 80% two, 95% three.';
   $('#gagcount').textContent = gags().size + ' / ' + (totalGags || '…');
 }
 const bestKey = (id) => settings.level === 'maestro' ? id + ':maestro' : id;
@@ -112,9 +121,9 @@ function buildStage(id) {
   st.innerHTML = backdrop(id) + CAST[id].map((c) => '<div class="fig" data-who="' + c.key + '" style="left:' + c.x + '%">' + figure(c.kind) + '</div>').join('') +
     '<div class="footlights">' + Array.from({ length: 14 }, () => '<i></i>').join('') + '</div>';
   const box = $('#rails'); box.dataset.act = id;
-  const lanes = id === 'act1' ? ['C'] : ['L', 'R'];
+  const lanes = actLanes(id); box.dataset.lanes = String(lanes.length);
   box.innerHTML = lanes.map((l) => '<div class="rail" data-lane="' + l + '"><div class="mark"><div class="flame"></div><div class="wick"></div></div><div class="judge"></div></div>').join('') +
-    (id === 'act1' ? '' : '<div class="keys"><span>F</span><span>J</span></div>');
+    (lanes.length === 1 ? '' : '<div class="keys"><span>F</span><span>J</span></div>');
 }
 
 async function startAct(id, opts = {}) {
@@ -127,7 +136,7 @@ async function startAct(id, opts = {}) {
   const W = WINDOWS[settings.windows] || WINDOWS.normal;
   const maestro = settings.level === 'maestro';
   const notes = [], lines = d.lines.map((l) => {
-    const lanes = LANES[id][l.who];
+    const lanes = lanesOf(id, l);
     const tau = (l.onset_ms - d.flight_ms) / 1000;
     const L = { ...l, lanes, tau, notes: [], syl: [], state: 'pending', s: l.s_ms / 1000, e: l.e_ms / 1000, on: l.onset_ms / 1000 };
     for (const lane of lanes) { const n = { line: L, lane, tau, kind: 'line', state: 'pending', el: null }; L.notes.push(n); notes.push(n); }
@@ -174,7 +183,7 @@ async function startAct(id, opts = {}) {
 
 function laneOf(code) {
   if (!run) return null;
-  if (run.id === 'act1') return 'C';
+  if (single(run.id)) return 'C';
   if (code === 'KeyF' || code === 'KeyD' || code === 'KeyS' || code === 'ArrowLeft') return 'L';
   if (code === 'KeyJ' || code === 'KeyK' || code === 'KeyL' || code === 'ArrowRight') return 'R';
   return null;
@@ -236,12 +245,13 @@ function flash(lane, small) {
   const r = $('.rail[data-lane="' + lane + '"]'); if (!r) return;
   const c = small ? 'hit-s' : 'hit'; r.classList.remove('hit', 'hit-s'); void r.offsetWidth; r.classList.add(c);
 }
-function singersOf(L) { return [...document.querySelectorAll('#stage .fig')].filter((f) => LANES[run.id][L.who].length > 1 || f.dataset.who === L.who); }
+function singersOf(L) { return [...document.querySelectorAll('#stage .fig')].filter((f) => L.lanes.length > 1 || f.dataset.who === L.who); }
 // a missed syllable: the singer glances down at the prompter's box
 function glance(L) { for (const f of singersOf(L)) { f.classList.remove('glance'); void f.offsetWidth; f.classList.add('glance'); clearTimeout(f._g); f._g = setTimeout(() => f.classList.remove('glance'), 700); } }
 // a long run: the house calls bravo and throws roses
 function ovation() {
   playSfx('applause_polite', 0, 0.45); const st = $('#stage'); if (!st) return;
+  for (const f of st.querySelectorAll('.fig')) { f.classList.remove('cheer'); void f.offsetWidth; f.classList.add('cheer'); setTimeout(() => f.classList.remove('cheer'), 1300); }
   const b = document.createElement('div'); b.className = 'bravo'; b.textContent = run.combo >= run.every * 6 ? 'Bravissimi!' : 'Bravi!'; st.appendChild(b); setTimeout(() => b.remove(), 1600);
   for (let i = 0; i < Math.min(9, 2 + run.combo / run.every); i++) {
     const r = document.createElement('i'); r.className = 'rose'; r.style.left = (14 + Math.random() * 72) + '%'; r.style.animationDelay = (Math.random() * 0.4).toFixed(2) + 's';
@@ -305,7 +315,7 @@ function scheduleWrong(L, take) {
 function whisper(n, perf) {
   const rail = $('.rail[data-lane="' + n.lane + '"] .mark'); if (!rail) return;
   const who = n.line.who; const figs = [...document.querySelectorAll('.fig')];
-  const target = LANES[run.id][who].length > 1 ? (n.lane === 'L' ? figs[0] : figs[figs.length - 1]) : figs.find((f) => f.dataset.who === who) || figs[0];
+  const target = n.line.lanes.length > 1 && LANES[run.id][who].length > 1 && figs.length > 1 ? (n.lane === 'L' ? figs[0] : figs[figs.length - 1]) : figs.find((f) => f.dataset.who === who) || figs[0];
   const a = rail.getBoundingClientRect(), b = target.getBoundingClientRect();
   const el = document.createElement('div'); el.className = 'bubble'; el.textContent = n.line.it.split(' ').slice(0, 3).join(' ') + '…';
   const x0 = a.left + a.width / 2, y0 = a.top, x1 = b.left + b.width * 0.5, y1 = b.top + b.height * 0.2;
@@ -327,21 +337,24 @@ function update() {
       $('#sur-it').textContent = wrong ? L.take.it : L.it; $('#sur-en').textContent = wrong ? L.take.en : L.en;
       $('#surtitle').className = wrong ? 'wrong tier' + L.tier : 'right';
       for (const f of document.querySelectorAll('.fig')) {
-        const sings = LANES[run.id][L.who].length > 1 || f.dataset.who === L.who;
+        const sings = L.lanes.length > 1 || f.dataset.who === L.who;
         f.classList.toggle('singing', sings);
         if (sings && L.state === 'miss') { f.classList.add('lost'); setTimeout(() => f.classList.remove('lost'), 1400); }
+        // a third slip in a row: the singer leans down to the prompter's box and pleads for the words
+        f.classList.toggle('plead', sings && L.state === 'miss' && L.tier >= 3);
       }
       if (wrong) {
         const k = run.id + ':' + L.i + ':' + L.takes.indexOf(L.take);
         const isNew = addGag(k); if (isNew) run.newGags++;
         run.heard.push({ it: L.take.it, en: L.take.en, isNew });
         const laugh = L.tier >= 3 ? 'laugh_big' : 'laugh_small';
-        playSfx(laugh, run.T0 + L.on + 1.1, L.tier >= 2 ? 0.9 : 0.6);
+        // the house laughs after the wrong line, not over it, so the wrong words stay clear
+        playSfx(laugh, run.T0 + L.e - 0.1, L.tier >= 2 ? 0.9 : 0.6);
       }
-      if (run.teach && L.i >= 2) { $('#teach').hidden = true; run.teach = false; store.set('taught', true); if (run.maestro) store.set('taughtM', true); }
+      if (run.teach && L.i >= 1) { $('#teach').hidden = true; run.teach = false; store.set('taught', true); if (run.maestro) store.set('taughtM', true); }
     }
     if (L.shown && !L.cleared && t >= L.e - 0.25) {
-      L.cleared = true; for (const f of document.querySelectorAll('.fig')) f.classList.remove('singing');
+      L.cleared = true; for (const f of document.querySelectorAll('.fig')) f.classList.remove('singing', 'plead');
       const clean = L.state === 'hit' && (!run.maestro || (L.syl.length && L.syl.every((n) => n.state === 'hit')));
       if (clean && (run.maestro || run.combo >= 3)) for (const f of singersOf(L)) { f.classList.add('bow'); setTimeout(() => f.classList.remove('bow'), 900); }
     }
@@ -359,13 +372,15 @@ function draw() {
     if (!n.el && vis) {
       const el = document.createElement('div');
       if (n.kind === 'syl') { el.className = 'note who-' + n.line.who; el.innerHTML = '<span>' + n.x + '</span>'; }
-      else { el.className = 'card who-' + n.line.who + (run.maestro ? ' short' : ''); el.innerHTML = '<span class="ital">' + (run.maestro ? n.line.it.split(' ')[0].replace(/[,.;:!?]+$/, '') + '…' : n.line.it) + '</span>'; }
+      else { el.className = 'card who-' + n.line.who + (run.maestro ? ' short' : ''); el.innerHTML = '<i class="head"></i><span class="ital">' + (run.maestro ? n.line.it.split(' ')[0].replace(/[,.;:!?]+$/, '') + '…' : n.line.it) + '</span>'; }
       rails[n.lane].appendChild(el); n.el = el;
     }
     if (n.el) {
       if (n.state !== 'pending') { n.el.classList.add(n.state === 'hit' ? 'gone' : 'dropped'); const e = n.el; n.el = null; setTimeout(() => e.remove(), 450); continue; }
       const p = Math.max(-0.3, dt / run.lead), r = rails[n.lane], w = r.clientWidth, mk = r.querySelector('.mark'), m = mk ? mk.offsetLeft + 2 : w * MARK[n.lane], cw = n.el.offsetWidth;
-      const half = n.kind === 'syl' ? cw / 2 : 0;
+      // syllable notes are judged at their centre, line cards at the centre of the gold dot on their leading edge
+      if (n.kind !== 'syl' && n.hoff == null) { const h = n.el.querySelector('.head'); n.hoff = h ? (n.lane === 'L' ? cw - h.offsetLeft - h.offsetWidth / 2 : h.offsetLeft + h.offsetWidth / 2) : 0; }
+      const half = n.kind === 'syl' ? cw / 2 : n.hoff;
       const x = n.lane === 'L' ? m - p * m - cw + half : m + p * (w - m) - half;
       n.el.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
       n.el.classList.toggle('near', Math.abs(dt) < 0.25);
@@ -401,17 +416,17 @@ function curtain() {
   }
   const n = run.lines.filter((l) => l.state !== 'skip').length, ontime = run.lines.filter((l) => l.state === 'hit').length;
   const sylN = run.notes.filter((x) => x.kind === 'syl' && x.state !== 'skip').length, sylOk = run.counts.sylHit;
-  const acc = (ontime + sylOk) / (n + sylN);
+  const acc = (ontime + sylOk) / (n + sylN), lineAcc = n ? ontime / n : 0;
   const fullCombo = run.best >= n + sylN && n + sylN > 0;
   window.__lastResult.syllables = sylN; window.__lastResult.syllables_hit = sylOk; window.__lastResult.level = run.maestro ? 'maestro' : 'prompter';
   const verdict = fullCombo ? ['Bravissimo!', 'A standing ovation. Every cue, every word, on the beat.', 'applause']
-    : acc >= 0.9 ? ['Bravissimo!', run.maestro ? 'The house is on its feet.' : 'The house is on its feet. Not one wrong word.', 'applause']
-    : acc >= 0.6 ? ['Bravi!', 'A few creative lyrics. The audience is being kind.', 'applause_polite']
+    : acc >= 0.9 && lineAcc >= 0.9 ? ['Bravissimo!', ontime === n ? 'The house is on its feet. Not one wrong word.' : 'The house is on its feet.', 'applause']
+    : Math.min(acc, lineAcc) >= 0.6 ? ['Bravi!', 'A few creative lyrics. The audience is being kind.', 'applause_polite']
       : ['What a comedy!', 'The audience loved it. The maestro did not.', 'laugh_big'];
   playSfx(verdict[2], 0, 0.9);
   const best = store.get('best', {}); const bk = bestKey(run.id); const prev = best[bk];
   if (!prev || run.score > prev.score) { best[bk] = { score: run.score, acc }; store.set('best', best); }
-  $('#cc-kicker').textContent = 'Curtain call · ' + (run.maestro ? 'Maestro' : 'Prompter') + (prev && run.score > prev.score ? ' · new best' : '');
+  $('#cc-kicker').innerHTML = 'Curtain call · ' + (run.maestro ? 'Maestro' : 'Prompter') + (prev && run.score > prev.score ? ' · new best' : '') + ' ' + roseRow(roses(acc));
   const nextId = ACTS[ACTS.indexOf(run.id) + 1];
   $('#cc-verdict').textContent = verdict[0]; $('#cc-line').textContent = verdict[1];
   $('#cc-stats').innerHTML = '<div><b>' + ontime + '/' + n + '</b><span>lines on time</span></div><div><b>' + run.score.toLocaleString('en') + '</b><span>score</span></div><div><b>' + run.best + '</b><span>best run</span></div>' +
@@ -419,8 +434,7 @@ function curtain() {
   $('#cc-grades').innerHTML = 'Perfetto <b>' + run.counts.perfetto + '</b> · Bene <b>' + run.counts.bene + '</b> · Così così <b>' + run.counts.cosi + '</b>';
   $('#cc-stage').innerHTML = backdrop(run.id) + CAST[run.id].map((c) => '<div class="fig" style="left:' + c.x + '%">' + figure(c.kind) + '</div>').join('') +
     (acc >= 0.9 ? Array.from({ length: fullCombo ? 14 : 7 }, (_, i) => '<i class="rose" style="left:' + (8 + i * (84 / (fullCombo ? 14 : 7))).toFixed(1) + '%;animation-delay:' + (i * 0.13).toFixed(2) + 's;--rx:' + (i * 47 % 360) + 'deg"></i>').join('') : '');
-  $('#cc-heard').innerHTML = run.heard.length ? '<h3>What she sang instead</h3>' + run.heard.map((h) => '<p><i>' + h.it + '</i> <span>' + h.en + '</span>' + (h.isNew ? ' <em>new</em>' : '') + '</p>').join('') : '<p class="clean">Every line as Da Ponte wrote it.</p>';
-  if (run.id === 'act3') $('#cc-heard').querySelector('.clean') && ($('#cc-heard').querySelector('.clean').textContent = 'Every line as Piave wrote it.');
+  $('#cc-heard').innerHTML = run.heard.length ? '<h3>What was sung instead</h3>' + run.heard.map((h) => '<p><i>' + h.it + '</i> <span>' + h.en + '</span>' + (h.isNew ? ' <em>new</em>' : '') + '</p>').join('') : '<p class="clean">Every line as ' + (/Da Ponte/.test(run.d.source_ref.librettist) ? 'Da Ponte' : run.d.source_ref.librettist.split(' ').pop()) + ' wrote it.</p>';
   $('#cc-next').hidden = !nextId; $('#cc-next').onclick = () => startAct(nextId);
   $('#cc-again').onclick = () => startAct(run.id);
   $('#curtain').hidden = false; document.body.classList.add('curtain-down');
@@ -476,16 +490,19 @@ async function encoreGo(ev) {
   ev.preventDefault(); audio();
   const line = +$('#enc-line').value, text = $('#enc-text').value.trim();
   const st = $('#enc-status');
-  if (!text) { st.className = 'err'; st.textContent = 'Write the words she should sing first.'; return; }
+  if (!text) { st.className = 'err'; st.textContent = 'Write the words to sing first.'; return; }
   if (encBusy) return; encBusy = true;
   $('#enc-go').disabled = true; $('#enc-play').hidden = true;
-  st.className = ''; st.textContent = 'The prompter whispers your line… Eleven Music is re-singing line ' + (line + 1) + ' with the orchestra kept.';
+  st.className = ''; st.textContent = 'The prompter whispers your line… Eleven Music is re-singing line ' + (line + 1) + ' with the orchestra kept, then Scribe listens back to check the words.';
+  const mineKey = line + '|' + text.toLowerCase(); const mine = new Set(store.get('mine', []));
   const t0 = performance.now();
   try {
     const r = await fetch('api/encore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ line, text }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'failed');
-    st.textContent = j.cached ? 'Somebody wrote this one before you. Here it is again.' : 'Eleven Music sang it in ' + (j.ms ? j.ms / 1000 : (performance.now() - t0) / 1000).toFixed(1) + ' s.';
+    const heard = j.heard != null ? ' Scribe heard: “' + (j.heard || '…') + '”' + (j.recall != null ? ' (' + Math.round(j.recall * 100) + '% of your words' + (j.tries > 1 ? ', after a second take' : '') + ').' : '.') : '';
+    st.textContent = (j.cached ? (mine.has(mineKey) ? 'You wrote this one before. Here it is again.' : 'Somebody wrote this one before you. Here it is again.') : 'Eleven Music sang it in ' + ((j.sung_ms || j.ms) / 1000).toFixed(1) + ' s.') + heard;
+    mine.add(mineKey); store.set('mine', [...mine].slice(-50));
     const b = await loadBuf(j.url);
     const L = data.act1.lines[line];
     const play = () => {
@@ -563,7 +580,7 @@ addEventListener('keydown', (e) => {
     if (e.code === 'Escape' || e.code === 'KeyP') { run && (run.paused ? resume() : pause()); return; }
     if (e.code === 'BracketLeft') { nudge(-5); return; } if (e.code === 'BracketRight') { nudge(5); return; }
     if (e.repeat || down.has(e.code)) return; down.add(e.code);
-    const lane = run && run.id === 'act1' ? (/^(Space|Key[A-Z]|Enter|Arrow)/.test(e.code) ? 'C' : null) : laneOf(e.code);
+    const lane = run && single(run.id) ? (/^(Space|Key[A-Z]|Enter|Arrow)/.test(e.code) ? 'C' : null) : laneOf(e.code);
     if (lane) { e.preventDefault(); tap(lane, e.timeStamp); }
     else if (e.code === 'Space') e.preventDefault();
   } else if (document.body.dataset.screen === 'check') {
@@ -576,7 +593,12 @@ addEventListener('keyup', (e) => down.delete(e.code));
 $('#playfield').addEventListener('pointerdown', (e) => {
   if (!run || e.target.closest('button')) return;
   e.preventDefault();
-  const lane = run.id === 'act1' ? 'C' : (e.clientX < innerWidth / 2 ? 'L' : 'R');
+  // two lanes: side by side they split the screen left and right; stacked (phones) the upper half is the top lane
+  let lane = 'C';
+  if (!single(run.id)) {
+    const rl = $('.rail[data-lane="L"]').getBoundingClientRect(), rr = $('.rail[data-lane="R"]').getBoundingClientRect();
+    lane = rl.bottom <= rr.top + 1 ? (e.clientY < (rl.bottom + rr.top) / 2 ? 'L' : 'R') : (e.clientX < innerWidth / 2 ? 'L' : 'R');
+  }
   tap(lane, e.timeStamp);
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
