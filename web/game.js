@@ -53,7 +53,7 @@ const UP = CURVE(true), DOWN = CURVE(false), XF = 0.04;
 
 // ---------- screens ----------
 const app = $('#app');
-function show(id) { for (const s of app.querySelectorAll('.screen')) s.hidden = s.id !== id; document.body.dataset.screen = id; }
+function show(id) { for (const s of app.querySelectorAll('.screen')) s.hidden = s.id !== id; document.body.dataset.screen = id; if (id !== 'play') document.querySelectorAll('.bubble').forEach((e) => e.remove()); }
 
 function gags() { return new Set(store.get('gags', [])); }
 function addGag(k) { const g = gags(); const isNew = !g.has(k); g.add(k); store.set('gags', [...g]); return isNew; }
@@ -74,6 +74,7 @@ let run = null;
 function stopRun() {
   if (!run) return;
   run.stopped = true; clearInterval(run.tick); cancelAnimationFrame(run.raf);
+  document.querySelectorAll('.bubble').forEach((e) => e.remove());
   for (const s of run.sources) { try { s.stop(); } catch {} }
   run = null;
 }

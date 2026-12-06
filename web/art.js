@@ -7,6 +7,9 @@ export const DEFS = '<defs>' +
   '<radialGradient id="glow" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>' +
   '</defs>';
 
+// One shared <defs> in a visible zero-size SVG. Copies inside hidden screens break url(#id) in Chrome: an element whose filter points at a display:none <defs> is not drawn.
+if (typeof document !== 'undefined') document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + DEFS + '</svg>');
+
 function floor(c1, c2, y = 690) {
   let s = '<rect x="0" y="' + y + '" width="1600" height="' + (900 - y) + '" fill="' + c1 + '"/>';
   for (let i = -12; i <= 12; i++) s += '<line x1="' + (800 + i * 70) + '" y1="' + y + '" x2="' + (800 + i * 200) + '" y2="900" stroke="' + c2 + '" stroke-width="3"/>';
@@ -50,7 +53,7 @@ const BACKDROPS = {
     floor('#7a4a2c', '#5f3920') + chandelier(560, 30, .8) + chandelier(1040, 30, .8),
 };
 export function backdrop(id) {
-  return '<svg class="backdrop" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + DEFS + BACKDROPS[id]() +
+  return '<svg class="backdrop" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + BACKDROPS[id]() +
     '<rect width="1600" height="900" filter="url(#paper)" opacity=".9"/><rect y="560" width="1600" height="340" fill="url(#glow)"/></svg>';
 }
 
@@ -99,7 +102,7 @@ const FIG = {
     '<circle cx="136" cy="70" r="8" fill="#ffffff" stroke="' + INK + '" stroke-width="2"/>',
 };
 export function figure(kind) {
-  return '<svg class="fig-svg" viewBox="0 0 220 520" aria-hidden="true">' + DEFS +
+  return '<svg class="fig-svg" viewBox="0 0 220 520" aria-hidden="true">' +
     '<rect x="104" y="420" width="12" height="100" fill="#6b4a2e" stroke="' + INK + '" stroke-width="2"/>' +
     '<g class="body" ' + shadow + '>' + FIG[kind] + '</g>' +
     '<g class="huh" opacity="0"><circle cx="176" cy="38" r="26" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="3"/><text x="176" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="700" fill="' + INK + '">?</text></g></svg>';
