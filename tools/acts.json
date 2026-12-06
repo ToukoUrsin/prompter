@@ -1,0 +1,860 @@
+{
+ "sources": {
+  "figaro": {
+   "librettist": "Lorenzo Da Ponte",
+   "opera": "Le nozze di Figaro (1786), Act III, Scene 8",
+   "url": "https://it.wikisource.org/wiki/Le_nozze_di_Figaro/Atto_Terzo/Scena_ottava",
+   "licence": "public domain text"
+  },
+  "giovanni": {
+   "librettist": "Lorenzo Da Ponte",
+   "opera": "Don Giovanni (1787), Act I, Scene 9",
+   "url": "https://it.wikisource.org/wiki/Don_Giovanni/Atto_primo",
+   "licence": "public domain text (Da Ponte, 1867 edition scan)"
+  },
+  "traviata": {
+   "librettist": "Francesco Maria Piave",
+   "opera": "La traviata (1853), Act I, Scene 2",
+   "url": "https://it.wikisource.org/wiki/La_traviata/Atto_primo",
+   "licence": "public domain text"
+  }
+ },
+ "acts": [
+  {
+   "id": "act1",
+   "title": "Act I · Dove sono",
+   "source": "figaro",
+   "seed": 3101,
+   "intro_ms": 6000,
+   "line_ms": 5000,
+   "outro_ms": 5000,
+   "flight_ms": 650,
+   "singers": {
+    "S": {
+     "name": "The Countess",
+     "voice": "soprano"
+    }
+   },
+   "style": [
+    "Mozart-era classical opera aria",
+    "chamber orchestra",
+    "strings and woodwinds",
+    "Andante",
+    "expressive, longing",
+    "elegant 18th-century court"
+   ],
+   "lines": [
+    {
+     "it": "Dove sono i bei momenti",
+     "en": "Where are the lovely moments",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "Dove sono i miei calzini",
+       "en": "Where are my socks"
+      },
+      {
+       "it": "Dove sono i maccheroni",
+       "en": "Where is the macaroni"
+      },
+      {
+       "it": "Dove sei, suggeritore?",
+       "en": "Prompter, where are you?"
+      }
+     ]
+    },
+    {
+     "it": "di dolcezza e di piacer?",
+     "en": "of sweetness and of pleasure?",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "di dolcezza e di caffè?",
+       "en": "of sweetness and of coffee?"
+      },
+      {
+       "it": "di salame e di formaggio?",
+       "en": "of salami and of cheese?"
+      },
+      {
+       "it": "Chi mi aiuta? Per pietà!",
+       "en": "Who will help me? For pity's sake!"
+      }
+     ]
+    },
+    {
+     "it": "Dove andaro i giuramenti",
+     "en": "Where did the vows go",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "Dove andaro i miei occhiali",
+       "en": "Where did my glasses go"
+      },
+      {
+       "it": "Dove andò la mia gallina",
+       "en": "Where did my hen go"
+      },
+      {
+       "it": "Le parole? Non le so!",
+       "en": "The words? I do not know them!"
+      }
+     ]
+    },
+    {
+     "it": "di quel labbro menzogner?",
+     "en": "of those lying lips?",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "di quel labbro... come fa?",
+       "en": "of those lips... how does it go?"
+      },
+      {
+       "it": "di quel gatto del vicin?",
+       "en": "of the neighbour's cat?"
+      },
+      {
+       "it": "Maestro, non guardarmi così!",
+       "en": "Maestro, stop looking at me like that!"
+      }
+     ]
+    },
+    {
+     "it": "Perché mai, se in pianti e in pene",
+     "en": "Why, if in tears and in pain",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "Perché mai, se in pianti e in... cosa?",
+       "en": "Why, if in tears and in... what?"
+      },
+      {
+       "it": "Perché mai la pastasciutta",
+       "en": "Why ever the pasta"
+      },
+      {
+       "it": "Perché nessuno mi suggerisce?",
+       "en": "Why is nobody prompting me?"
+      }
+     ]
+    },
+    {
+     "it": "per me tutto si cangiò,",
+     "en": "everything changed for me,",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "per me tutto si scordò,",
+       "en": "everything was forgotten for me,"
+      },
+      {
+       "it": "per me tutto si bruciò,",
+       "en": "everything got burnt for me,"
+      },
+      {
+       "it": "il pubblico ride di me!",
+       "en": "the audience is laughing at me!"
+      }
+     ]
+    },
+    {
+     "it": "la memoria di quel bene",
+     "en": "the memory of that happiness",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "la memoria... la memoria...",
+       "en": "the memory... the memory..."
+      },
+      {
+       "it": "la merenda di quel bene",
+       "en": "the snack of that happiness"
+      },
+      {
+       "it": "la memoria? Non ce l'ho!",
+       "en": "memory? I haven't got one!"
+      }
+     ]
+    },
+    {
+     "it": "dal mio sen non trapassò?",
+     "en": "has not left my heart?",
+     "who": "S",
+     "wrong": [
+      {
+       "it": "dal mio sen... la la la là",
+       "en": "from my heart... la la la la"
+      },
+      {
+       "it": "dal mio sen un raviolò",
+       "en": "from my heart a ravioli"
+      },
+      {
+       "it": "Bravi, grazie, buonanotte!",
+       "en": "Bravo, thank you, good night!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act2",
+   "title": "Act II · Là ci darem la mano",
+   "source": "giovanni",
+   "seed": 3202,
+   "intro_ms": 4000,
+   "line_ms": 3600,
+   "outro_ms": 4500,
+   "flight_ms": 550,
+   "singers": {
+    "G": {
+     "name": "Don Giovanni",
+     "voice": "baritone"
+    },
+    "Z": {
+     "name": "Zerlina",
+     "voice": "soprano"
+    },
+    "A": {
+     "name": "Both",
+     "voice": "duet"
+    }
+   },
+   "style": [
+    "Mozart-era classical opera duet",
+    "chamber orchestra",
+    "strings and woodwinds",
+    "Andante",
+    "flirtatious, tender",
+    "18th-century"
+   ],
+   "lines": [
+    {
+     "it": "Là ci darem la mano,",
+     "en": "There we will join hands,",
+     "who": "G",
+     "wrong": [
+      {
+       "it": "Là ci darem la... cosa?",
+       "en": "There we will join... what?"
+      },
+      {
+       "it": "Là ci darem la pizza,",
+       "en": "There we will share a pizza,"
+      },
+      {
+       "it": "Chi mi suggerisce? Aiuto!",
+       "en": "Who is prompting me? Help!"
+      }
+     ]
+    },
+    {
+     "it": "là mi dirai di sì.",
+     "en": "there you will tell me yes.",
+     "who": "G",
+     "wrong": [
+      {
+       "it": "là mi dirai di no.",
+       "en": "there you will tell me no."
+      },
+      {
+       "it": "là mi darai il ragù.",
+       "en": "there you will give me the ragù."
+      },
+      {
+       "it": "Suggeritore, sei lì?",
+       "en": "Prompter, are you there?"
+      }
+     ]
+    },
+    {
+     "it": "Vedi, non è lontano:",
+     "en": "See, it is not far:",
+     "who": "G",
+     "wrong": [
+      {
+       "it": "Vedi, è molto lontano:",
+       "en": "See, it is very far:"
+      },
+      {
+       "it": "Vedi, c'è un pomodoro:",
+       "en": "Look, there is a tomato:"
+      },
+      {
+       "it": "Vedi, mi sono perso:",
+       "en": "See, I am lost:"
+      }
+     ]
+    },
+    {
+     "it": "partiam, ben mio, di qui.",
+     "en": "let us leave here, my love.",
+     "who": "G",
+     "wrong": [
+      {
+       "it": "partiam... ma dove? Qui?",
+       "en": "let us leave... but where? Here?"
+      },
+      {
+       "it": "partiam col treno, sì.",
+       "en": "let us go by train, yes."
+      },
+      {
+       "it": "Il copione dov'è?",
+       "en": "Where is the script?"
+      }
+     ]
+    },
+    {
+     "it": "Vorrei, e non vorrei...",
+     "en": "I would, and I would not...",
+     "who": "Z",
+     "wrong": [
+      {
+       "it": "Vorrei... e poi... non so...",
+       "en": "I would... and then... I don't know..."
+      },
+      {
+       "it": "Vorrei un gelato...",
+       "en": "I would like an ice cream..."
+      },
+      {
+       "it": "Vorrei un suggeritore!",
+       "en": "I would like a prompter!"
+      }
+     ]
+    },
+    {
+     "it": "mi trema un poco il cor...",
+     "en": "my heart trembles a little...",
+     "who": "Z",
+     "wrong": [
+      {
+       "it": "mi trema un poco il piè...",
+       "en": "my foot trembles a little..."
+      },
+      {
+       "it": "mi trema il budino...",
+       "en": "my pudding is trembling..."
+      },
+      {
+       "it": "mi tremano le parole...",
+       "en": "my words are trembling..."
+      }
+     ]
+    },
+    {
+     "it": "Felice, è ver, sarei;",
+     "en": "Happy, it is true, I would be;",
+     "who": "Z",
+     "wrong": [
+      {
+       "it": "Felice, forse, sarei;",
+       "en": "Happy, maybe, I would be;"
+      },
+      {
+       "it": "Felice con le lasagne;",
+       "en": "Happy with lasagne;"
+      },
+      {
+       "it": "Felice? Sono in panne!",
+       "en": "Happy? I have broken down!"
+      }
+     ]
+    },
+    {
+     "it": "ma può burlarmi ancor.",
+     "en": "but he may still deceive me.",
+     "who": "Z",
+     "wrong": [
+      {
+       "it": "ma può... ma può... ancor.",
+       "en": "but he may... he may... still."
+      },
+      {
+       "it": "ma può mangiarmi ancor.",
+       "en": "but he may still eat me."
+      },
+      {
+       "it": "ma chi mi aiuta, ancor?",
+       "en": "but who will help me now?"
+      }
+     ]
+    },
+    {
+     "it": "Vieni, mio bel diletto!",
+     "en": "Come, my lovely delight!",
+     "who": "G",
+     "wrong": [
+      {
+       "it": "Vieni, mio bel... coso!",
+       "en": "Come, my lovely... thingy!"
+      },
+      {
+       "it": "Vieni, mio bel risotto!",
+       "en": "Come, my lovely risotto!"
+      },
+      {
+       "it": "Vieni, suggeritore!",
+       "en": "Come here, prompter!"
+      }
+     ]
+    },
+    {
+     "it": "Mi fa pietà Masetto.",
+     "en": "I feel sorry for Masetto.",
+     "who": "Z",
+     "wrong": [
+      {
+       "it": "Mi fa pietà... chi era?",
+       "en": "I feel sorry for... who was it?"
+      },
+      {
+       "it": "Mi fa pietà il panino.",
+       "en": "I feel sorry for the sandwich."
+      },
+      {
+       "it": "Mi fa pietà il maestro.",
+       "en": "I feel sorry for the conductor."
+      }
+     ]
+    },
+    {
+     "it": "Io cangerò tua sorte.",
+     "en": "I will change your fate.",
+     "who": "G",
+     "wrong": [
+      {
+       "it": "Io cangerò... la porta.",
+       "en": "I will change... the door."
+      },
+      {
+       "it": "Io cucinerò la torta.",
+       "en": "I will bake the cake."
+      },
+      {
+       "it": "Io cambierò mestiere.",
+       "en": "I will change jobs."
+      }
+     ]
+    },
+    {
+     "it": "Presto... non son più forte.",
+     "en": "Quickly... I am not strong any more.",
+     "who": "Z",
+     "wrong": [
+      {
+       "it": "Presto... non so più niente.",
+       "en": "Quickly... I know nothing any more."
+      },
+      {
+       "it": "Presto, la pasta è pronta.",
+       "en": "Quickly, the pasta is ready."
+      },
+      {
+       "it": "Presto, chiamate il medico!",
+       "en": "Quickly, call a doctor!"
+      }
+     ]
+    },
+    {
+     "it": "Andiam, andiam, mio bene,",
+     "en": "Let us go, let us go, my love,",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "Andiam, andiam... ma dove?",
+       "en": "Let us go, let us go... but where?"
+      },
+      {
+       "it": "Andiamo a mangiar bene,",
+       "en": "Let us go and eat well,"
+      },
+      {
+       "it": "Andiamo tutti a casa,",
+       "en": "Let us all go home,"
+      }
+     ]
+    },
+    {
+     "it": "a ristorar le pene",
+     "en": "to soothe the pains",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "a ristorar... le cene",
+       "en": "to soothe... the dinners"
+      },
+      {
+       "it": "al ristorante, bene!",
+       "en": "to the restaurant, good!"
+      },
+      {
+       "it": "il sipario, per pietà!",
+       "en": "the curtain, for pity's sake!"
+      }
+     ]
+    },
+    {
+     "it": "d'un innocente amor!",
+     "en": "of an innocent love!",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "d'un innocente... ehm...",
+       "en": "of an innocent... um..."
+      },
+      {
+       "it": "d'un innocente pomodor!",
+       "en": "of an innocent tomato!"
+      },
+      {
+       "it": "Suggeritore, addio!",
+       "en": "Prompter, farewell!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act3",
+   "title": "Act III · Libiamo",
+   "source": "traviata",
+   "seed": 3303,
+   "intro_ms": 4000,
+   "line_ms": 3000,
+   "outro_ms": 4500,
+   "flight_ms": 480,
+   "singers": {
+    "A": {
+     "name": "Alfredo",
+     "voice": "tenor"
+    },
+    "V": {
+     "name": "Violetta",
+     "voice": "soprano"
+    },
+    "T": {
+     "name": "Everyone",
+     "voice": "tutti"
+    }
+   },
+   "style": [
+    "Verdi-era Italian opera brindisi",
+    "drinking song",
+    "festive party in a Paris salon",
+    "waltz in 3/8",
+    "Allegretto",
+    "full opera orchestra",
+    "bright, joyful"
+   ],
+   "lines": [
+    {
+     "it": "Libiamo, ne' lieti calici",
+     "en": "Let us drink from the joyful cups",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "Libiamo, ne' lieti... bicchieri",
+       "en": "Let us drink from the joyful... glasses"
+      },
+      {
+       "it": "Mangiamo i lieti spaghetti",
+       "en": "Let us eat the joyful spaghetti"
+      },
+      {
+       "it": "Libiamo? Ma io sono astemio!",
+       "en": "Drink? But I do not drink!"
+      }
+     ]
+    },
+    {
+     "it": "che la bellezza infiora,",
+     "en": "that beauty decks with flowers,",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "che la bellezza... ancora,",
+       "en": "that beauty... again,"
+      },
+      {
+       "it": "che la nonna cucina,",
+       "en": "that grandma cooks,"
+      },
+      {
+       "it": "Aiuto, maestro, ora!",
+       "en": "Help, maestro, now!"
+      }
+     ]
+    },
+    {
+     "it": "e la fuggevol ora",
+     "en": "and let the fleeting hour",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "e la fuggevol... ora?",
+       "en": "and the fleeting... hour?"
+      },
+      {
+       "it": "e la fuggevol suocera",
+       "en": "and the fleeting mother-in-law"
+      },
+      {
+       "it": "e l'orchestra va ancora",
+       "en": "and the orchestra keeps going"
+      }
+     ]
+    },
+    {
+     "it": "s'inebrii a voluttà.",
+     "en": "be drunk with delight.",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "s'inebrii... di che cosa?",
+       "en": "be drunk... on what?"
+      },
+      {
+       "it": "s'inebrii di baccalà.",
+       "en": "be drunk on salt cod."
+      },
+      {
+       "it": "non so cosa viene qua.",
+       "en": "I do not know what comes next."
+      }
+     ]
+    },
+    {
+     "it": "Libiam ne' dolci fremiti",
+     "en": "Let us drink to the sweet thrills",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "Libiam ne' dolci... dolci...",
+       "en": "Let us drink to the sweet... sweet..."
+      },
+      {
+       "it": "Libiam nei dolci cannoli",
+       "en": "Let us drink to the sweet cannoli"
+      },
+      {
+       "it": "Libiam? Ho perso il libretto!",
+       "en": "Drink? I have lost the libretto!"
+      }
+     ]
+    },
+    {
+     "it": "che suscita l'amore,",
+     "en": "that love awakens,",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "che suscita il... rumore,",
+       "en": "that the... noise awakens,"
+      },
+      {
+       "it": "che suscita il liquore,",
+       "en": "that the liqueur awakens,"
+      },
+      {
+       "it": "che suscita il terrore,",
+       "en": "that terror awakens,"
+      }
+     ]
+    },
+    {
+     "it": "poiché quell'occhio al core",
+     "en": "for that eye goes to the heart",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "poiché quell'occhio... dove?",
+       "en": "for that eye... where?"
+      },
+      {
+       "it": "poiché quel polpo al core",
+       "en": "for that octopus to the heart"
+      },
+      {
+       "it": "poiché il maestro urla",
+       "en": "for the conductor is shouting"
+      }
+     ]
+    },
+    {
+     "it": "onnipotente va.",
+     "en": "all-powerful.",
+     "who": "A",
+     "wrong": [
+      {
+       "it": "onnipotente... va?",
+       "en": "all-powerful... goes?"
+      },
+      {
+       "it": "onnipotente baccalà.",
+       "en": "all-powerful salt cod."
+      },
+      {
+       "it": "il suggeritor dov'è?",
+       "en": "where is the prompter?"
+      }
+     ]
+    },
+    {
+     "it": "Libiamo, amor fra i calici",
+     "en": "Let us drink; love among the cups",
+     "who": "T",
+     "wrong": [
+      {
+       "it": "Libiamo, amor fra i... piatti",
+       "en": "Let us drink; love among the... plates"
+      },
+      {
+       "it": "Libiamo, amor fra i cannoli",
+       "en": "Let us drink; love among the cannoli"
+      },
+      {
+       "it": "Libiamo, è tutto un disastro",
+       "en": "Let us drink, it is all a disaster"
+      }
+     ]
+    },
+    {
+     "it": "più caldi baci avrà.",
+     "en": "will have warmer kisses.",
+     "who": "T",
+     "wrong": [
+      {
+       "it": "più caldi... ehm... avrà.",
+       "en": "will have warmer... um..."
+      },
+      {
+       "it": "più calde patate avrà.",
+       "en": "will have hotter potatoes."
+      },
+      {
+       "it": "chi canta adesso? Chi?",
+       "en": "who sings now? Who?"
+      }
+     ]
+    },
+    {
+     "it": "Tra voi saprò dividere",
+     "en": "With you I will share",
+     "who": "V",
+     "wrong": [
+      {
+       "it": "Tra voi saprò... scordare",
+       "en": "With you I will... forget"
+      },
+      {
+       "it": "Tra voi saprò dividere la torta",
+       "en": "With you I will share the cake"
+      },
+      {
+       "it": "Tra voi c'è un suggeritore?",
+       "en": "Is there a prompter among you?"
+      }
+     ]
+    },
+    {
+     "it": "il tempo mio giocondo;",
+     "en": "my happy time;",
+     "who": "V",
+     "wrong": [
+      {
+       "it": "il tempo mio... rotondo;",
+       "en": "my time... round;"
+      },
+      {
+       "it": "il pollo mio giocondo;",
+       "en": "my cheerful chicken;"
+      },
+      {
+       "it": "il tempo? È finito il mondo!",
+       "en": "time? The world has ended!"
+      }
+     ]
+    },
+    {
+     "it": "tutto è follia nel mondo",
+     "en": "all is folly in the world",
+     "who": "V",
+     "wrong": [
+      {
+       "it": "tutto è follia... nel forno",
+       "en": "all is folly... in the oven"
+      },
+      {
+       "it": "tutto è lasagna nel mondo",
+       "en": "all the world is lasagne"
+      },
+      {
+       "it": "tutto è follia qui sotto",
+       "en": "all is folly down here"
+      }
+     ]
+    },
+    {
+     "it": "ciò che non è piacer.",
+     "en": "that is not pleasure.",
+     "who": "V",
+     "wrong": [
+      {
+       "it": "ciò che non è... non è.",
+       "en": "that is not... is not."
+      },
+      {
+       "it": "ciò che non è gruviera.",
+       "en": "that is not gruyère."
+      },
+      {
+       "it": "Suggeritore, perché?",
+       "en": "Prompter, why?"
+      }
+     ]
+    },
+    {
+     "it": "Godiam, c'invita un fervido",
+     "en": "Let us enjoy; a fervent",
+     "who": "T",
+     "wrong": [
+      {
+       "it": "Godiam, c'invita un... qualcosa",
+       "en": "Let us enjoy; a... something"
+      },
+      {
+       "it": "Godiam, c'invita un fritto",
+       "en": "Let us enjoy; a fried dish invites us"
+      },
+      {
+       "it": "Godiam, ci fischiano tutti",
+       "en": "Let us enjoy, everyone is booing us"
+      }
+     ]
+    },
+    {
+     "it": "accento lusinghier.",
+     "en": "flattering voice invites us.",
+     "who": "T",
+     "wrong": [
+      {
+       "it": "accento... lusinghier?",
+       "en": "flattering... voice?"
+      },
+      {
+       "it": "accento di mozzarella.",
+       "en": "a voice of mozzarella."
+      },
+      {
+       "it": "Sipario! Sipario! Basta!",
+       "en": "Curtain! Curtain! Enough!"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

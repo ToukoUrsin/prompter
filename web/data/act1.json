@@ -1,0 +1,411 @@
+{
+ "id": "act1",
+ "title": "Act I · Dove sono",
+ "source": "figaro",
+ "intro_ms": 6000,
+ "line_ms": 5000,
+ "outro_ms": 5000,
+ "flight_ms": 650,
+ "singers": {
+  "S": {
+   "name": "The Countess",
+   "voice": "soprano"
+  }
+ },
+ "source_ref": {
+  "librettist": "Lorenzo Da Ponte",
+  "opera": "Le nozze di Figaro (1786), Act III, Scene 8",
+  "url": "https://it.wikisource.org/wiki/Le_nozze_di_Figaro/Atto_Terzo/Scena_ottava",
+  "licence": "public domain text"
+ },
+ "duration_ms": 51043,
+ "orig": "orig.mp3",
+ "lines": [
+  {
+   "i": 0,
+   "it": "Dove sono i bei momenti",
+   "en": "Where are the lovely moments",
+   "who": "S",
+   "s_ms": 6000,
+   "e_ms": 11000,
+   "onset_ms": 6460,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w00_t1.mp3",
+     "it": "Dove sono i miei calzini",
+     "en": "Where are my socks",
+     "start_ms": 5800,
+     "end_ms": 11200,
+     "to_end": false,
+     "gain_db": 0.07,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "dove sono i miei calzini"
+    },
+    {
+     "file": "w00_t2.mp3",
+     "it": "Dove sono i maccheroni",
+     "en": "Where is the macaroni",
+     "start_ms": 5800,
+     "end_ms": 11200,
+     "to_end": false,
+     "gain_db": 0.04,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "dove sono i maccheroni"
+    },
+    {
+     "file": "w00_t3.mp3",
+     "it": "Dove sei, suggeritore?",
+     "en": "Prompter, where are you?",
+     "start_ms": 5800,
+     "end_ms": 11200,
+     "to_end": false,
+     "gain_db": 0.08,
+     "kind": "inpaint",
+     "scribe_recall": 0.67,
+     "scribe_heard": "dove sei sacchettore"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "it": "di dolcezza e di piacer?",
+   "en": "of sweetness and of pleasure?",
+   "who": "S",
+   "s_ms": 11000,
+   "e_ms": 16000,
+   "onset_ms": 11440,
+   "onset_src": "scribe",
+   "takes": [
+    {
+     "file": "w01_t1.mp3",
+     "it": "di dolcezza e di caffè?",
+     "en": "of sweetness and of coffee?",
+     "start_ms": 10800,
+     "end_ms": 16200,
+     "to_end": false,
+     "gain_db": 0.35,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "di dolcezza e di caffe"
+    },
+    {
+     "file": "w01_t2.mp3",
+     "it": "di salame e di formaggio?",
+     "en": "of salami and of cheese?",
+     "start_ms": 10800,
+     "end_ms": 16200,
+     "to_end": false,
+     "gain_db": 0.19,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "di salame e di formaggio"
+    },
+    {
+     "file": "w01_t3.mp3",
+     "it": "Chi mi aiuta? Per pietà!",
+     "en": "Who will help me? For pity's sake!",
+     "start_ms": 10800,
+     "end_ms": 16200,
+     "to_end": false,
+     "gain_db": 0.21,
+     "kind": "inpaint",
+     "scribe_recall": 0.6,
+     "scribe_heard": "chi mi aiuta a perdiere"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "it": "Dove andaro i giuramenti",
+   "en": "Where did the vows go",
+   "who": "S",
+   "s_ms": 16000,
+   "e_ms": 21000,
+   "onset_ms": 16520,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w02_t1.mp3",
+     "it": "Dove andaro i miei occhiali",
+     "en": "Where did my glasses go",
+     "start_ms": 15800,
+     "end_ms": 21200,
+     "to_end": false,
+     "gain_db": -0.1,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "dove andarono i miei occhiali"
+    },
+    {
+     "file": "w02_t2.mp3",
+     "it": "Dove andò la mia gallina",
+     "en": "Where did my hen go",
+     "start_ms": 15800,
+     "end_ms": 21200,
+     "to_end": false,
+     "gain_db": -0.15,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "dove ando la mia gallina"
+    },
+    {
+     "file": "w02_t3.mp3",
+     "it": "Le parole? Non le so!",
+     "en": "The words? I do not know them!",
+     "start_ms": 15800,
+     "end_ms": 21200,
+     "to_end": false,
+     "gain_db": -0.04,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "le parole non le so"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "it": "di quel labbro menzogner?",
+   "en": "of those lying lips?",
+   "who": "S",
+   "s_ms": 21000,
+   "e_ms": 26000,
+   "onset_ms": 22260,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w03_t1.mp3",
+     "it": "di quel labbro... come fa?",
+     "en": "of those lips... how does it go?",
+     "start_ms": 20800,
+     "end_ms": 26200,
+     "to_end": false,
+     "gain_db": -0.08,
+     "kind": "inpaint",
+     "scribe_recall": 0.6,
+     "scribe_heard": "di quella bruna come fa perche"
+    },
+    {
+     "file": "w03_t2.mp3",
+     "it": "di quel gatto del vicin?",
+     "en": "of the neighbour's cat?",
+     "start_ms": 20800,
+     "end_ms": 26200,
+     "to_end": false,
+     "gain_db": 0.11,
+     "kind": "inpaint",
+     "scribe_recall": 0.6,
+     "scribe_heard": "di quel patto del vici perche"
+    },
+    {
+     "file": "w03_t3.mp3",
+     "it": "Maestro, non guardarmi così!",
+     "en": "Maestro, stop looking at me like that!",
+     "start_ms": 20800,
+     "end_ms": 26200,
+     "to_end": false,
+     "gain_db": 0.09,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "maestro non guardarmi cosi perche"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "it": "Perché mai, se in pianti e in pene",
+   "en": "Why, if in tears and in pain",
+   "who": "S",
+   "s_ms": 26000,
+   "e_ms": 31000,
+   "onset_ms": 26240,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w04_t1.mp3",
+     "it": "Perché mai, se in pianti e in... cosa?",
+     "en": "Why, if in tears and in... what?",
+     "start_ms": 25800,
+     "end_ms": 31200,
+     "to_end": false,
+     "gain_db": -0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "perche mai se in pianti e in cosa"
+    },
+    {
+     "file": "w04_t2.mp3",
+     "it": "Perché mai la pastasciutta",
+     "en": "Why ever the pasta",
+     "start_ms": 25800,
+     "end_ms": 31200,
+     "to_end": false,
+     "gain_db": 0.22,
+     "kind": "inpaint",
+     "scribe_recall": 0.75,
+     "scribe_heard": "perche mai la pasta asciutta"
+    },
+    {
+     "file": "w04_t3.mp3",
+     "it": "Perché nessuno mi suggerisce?",
+     "en": "Why is nobody prompting me?",
+     "start_ms": 25800,
+     "end_ms": 31200,
+     "to_end": false,
+     "gain_db": -0.06,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "perche nessuno mi suggerisce"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "it": "per me tutto si cangiò,",
+   "en": "everything changed for me,",
+   "who": "S",
+   "s_ms": 31000,
+   "e_ms": 36000,
+   "onset_ms": 32380,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w05_t1.mp3",
+     "it": "per me tutto si scordò,",
+     "en": "everything was forgotten for me,",
+     "start_ms": 30800,
+     "end_ms": 36200,
+     "to_end": false,
+     "gain_db": 0.13,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "per me tutto si sperdo"
+    },
+    {
+     "file": "w05_t2.mp3",
+     "it": "per me tutto si bruciò,",
+     "en": "everything got burnt for me,",
+     "start_ms": 30800,
+     "end_ms": 36200,
+     "to_end": false,
+     "gain_db": -0.31,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "per me tutto si brucio"
+    },
+    {
+     "file": "w05_t3.mp3",
+     "it": "il pubblico ride di me!",
+     "en": "the audience is laughing at me!",
+     "start_ms": 30800,
+     "end_ms": 36200,
+     "to_end": false,
+     "gain_db": -0.11,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "il pubblico ride di me"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "it": "la memoria di quel bene",
+   "en": "the memory of that happiness",
+   "who": "S",
+   "s_ms": 36000,
+   "e_ms": 41000,
+   "onset_ms": 36580,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w06_t1.mp3",
+     "it": "la memoria... la memoria...",
+     "en": "the memory... the memory...",
+     "start_ms": 35800,
+     "end_ms": 41200,
+     "to_end": false,
+     "gain_db": -0.1,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "la memoria la memoria"
+    },
+    {
+     "file": "w06_t2.mp3",
+     "it": "la merenda di quel bene",
+     "en": "the snack of that happiness",
+     "start_ms": 35800,
+     "end_ms": 41200,
+     "to_end": false,
+     "gain_db": 0.01,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "la merenda di quel bene"
+    },
+    {
+     "file": "w06_t3.mp3",
+     "it": "la memoria? Non ce l'ho!",
+     "en": "memory? I haven't got one!",
+     "start_ms": 35800,
+     "end_ms": 41200,
+     "to_end": false,
+     "gain_db": -0.14,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "la memoria non ce l ho"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "it": "dal mio sen non trapassò?",
+   "en": "has not left my heart?",
+   "who": "S",
+   "s_ms": 41000,
+   "e_ms": 46000,
+   "onset_ms": 41380,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w07_t1.mp3",
+     "it": "dal mio sen... la la la là",
+     "en": "from my heart... la la la la",
+     "start_ms": 40800,
+     "end_ms": 51043,
+     "to_end": true,
+     "gain_db": -0.14,
+     "kind": "inpaint",
+     "scribe_recall": 0.86,
+     "scribe_heard": "dal mio si la la la la"
+    },
+    {
+     "file": "w07_t2.mp3",
+     "it": "dal mio sen un raviolò",
+     "en": "from my heart a ravioli",
+     "start_ms": 40800,
+     "end_ms": 51043,
+     "to_end": true,
+     "gain_db": 0.07,
+     "kind": "inpaint",
+     "scribe_recall": 0.6,
+     "scribe_heard": "ahime al mio sen un aviolo"
+    },
+    {
+     "file": "w07_t3.mp3",
+     "it": "Bravi, grazie, buonanotte!",
+     "en": "Bravo, thank you, good night!",
+     "start_ms": 40800,
+     "end_ms": 51043,
+     "to_end": true,
+     "gain_db": 0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "bravi grazie buonanotte"
+    }
+   ]
+  }
+ ],
+ "seed": 3102,
+ "song_id": "V9fkttA2FKOQfXKN17c9"
+}

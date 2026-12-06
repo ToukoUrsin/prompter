@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>The Prompter</title>
+<meta name="description" content="A rhythm game in the prompter's box of an opera house. Whisper each line to the singer one beat early. Late, and she sings the wrong words at full voice while the orchestra plays on.">
+<meta property="og:title" content="The Prompter">
+<meta property="og:description" content="Whisper the words. Save the opera. A rhythm game made with Eleven Music.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 26 Q16 2 28 26Z' fill='%238f1d26'/><circle cx='16' cy='12' r='3' fill='%23d6a640'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="menu">
+<div id="app">
+
+<section class="screen" id="menu">
+  <div class="menu-wrap">
+    <header>
+      <p class="kicker">A rhythm game for one prompter and three operas</p>
+      <h1>The Prompter</h1>
+      <p class="lede">You sit in the little box under the stage. The singers have forgotten their words. Whisper each line <b>one beat early</b>: tap when the card reaches the candle, and your whisper lands as she starts to sing. Too late or too early, and she sings <b>something else</b> at full voice, while the orchestra plays on.</p>
+    </header>
+    <ol class="acts">
+      <li><button id="go-act1"><span class="num">Act I</span><span class="t">Dove sono</span><span class="d">The Countess · Le nozze di Figaro · one lane, gentle</span><span class="b" id="best-act1"></span></button></li>
+      <li><button id="go-act2"><span class="num">Act II</span><span class="t">Là ci darem la mano</span><span class="d">Don Giovanni &amp; Zerlina · two lanes: F for him, J for her</span><span class="b" id="best-act2"></span></button></li>
+      <li><button id="go-act3"><span class="num">Act III</span><span class="t">Libiamo</span><span class="d">Alfredo &amp; Violetta · La traviata · two lanes, fast</span><span class="b" id="best-act3"></span></button></li>
+    </ol>
+    <nav class="more">
+      <button id="go-gags">Gag reel <span id="gagcount"></span></button>
+      <button id="go-encore">Encore: write the wrong line</button>
+      <button id="go-check">Sound check</button>
+      <button id="go-about">How it's made</button>
+    </nav>
+    <footer>Made by Touko Ursin with Claude and ElevenLabs. Libretti by Lorenzo Da Ponte (1786, 1787) and Francesco Maria Piave (1853), public domain. Music and voices generated with Eleven Music.</footer>
+  </div>
+</section>
+
+<section class="screen" id="loading" hidden>
+  <div class="loading"><p id="loadtitle">Act I</p><div class="bar"><div id="loadbar"></div></div><p class="small">Tuning the orchestra and every wrong take</p></div>
+</section>
+
+<section class="screen" id="play" hidden>
+  <div id="playfield">
+    <div id="surtitle"><div id="sur-it"></div><div id="sur-en"></div></div>
+    <div id="stage"></div>
+    <div id="box">
+      <div class="shell"></div>
+      <div id="rails"></div>
+      <div id="teach" hidden><b>Tap</b> (or press Space) as the card touches the candle.<br>Your whisper flies up and lands as she starts the line.</div>
+    </div>
+    <div id="hud"><div class="actinfo"><b id="acttitle"></b><span id="actsource"></span></div><div class="sc"><b id="score">0</b><span id="combo"></span></div><button id="pausebtn" aria-label="Pause">II</button></div>
+    <div id="progressbar"><div id="progress"></div></div>
+  </div>
+  <div id="pause" class="overlay" hidden><div class="panel"><h2>Paused</h2><button id="resume" class="primary">Resume</button><button id="quit">Leave the theatre</button><p class="small">Audio a little late? Press [ or ] in play to nudge by 5 ms.</p></div></div>
+</section>
+
+<div id="curtain" hidden><div class="l"></div><div class="r"></div></div>
+
+<section class="screen" id="results" hidden>
+  <div class="page">
+    <p class="kicker">Curtain call</p>
+    <h1 id="cc-verdict"></h1><p class="lede" id="cc-line"></p>
+    <div id="cc-stats" class="stats"></div>
+    <div id="cc-heard" class="heard"></div>
+    <div class="row"><button id="cc-next" class="primary">Next act</button><button id="cc-again">Play again</button><button id="cc-gags">Gag reel</button><button id="cc-menu">Menu</button></div>
+  </div>
+</section>
+
+<section class="screen" id="gags" hidden>
+  <div class="page"><button class="back" data-back>← Menu</button><h1>Gag reel</h1><p class="lede">Every wrong line you have heard. Slip once, twice and three times in a row to unlock them all.</p><div id="gaglist"></div></div>
+</section>
+
+<section class="screen" id="encore" hidden>
+  <div class="page"><button class="back" data-back>← Menu</button><h1>Encore</h1>
+    <p class="lede">Write your own wrong line for the Countess. The server asks Eleven Music to re-sing just that line of Act I with your words, and keeps the orchestra around it.</p>
+    <form id="enc-form"><label>Line<select id="enc-line"></select></label><label>She sings instead<input id="enc-text" maxlength="48" placeholder="Dove sono le mie scarpe?" autocomplete="off" required></label><button id="enc-go" class="primary">Whisper it</button></form>
+    <p id="enc-left" class="small"></p><p id="enc-status"></p><button id="enc-play" hidden>Play it again</button><div id="enc-sur"></div>
+  </div>
+</section>
+
+<section class="screen" id="check" hidden>
+  <div class="page"><button class="back" data-back>← Menu</button><h1>Sound check</h1>
+    <p class="lede">Move the dot until it lands in the ring exactly when you hear the click. Arrow keys or the buttons; up and down for 1 ms.</p>
+    <div class="chk"><div id="chk-ring"></div><div id="chk-dot"></div></div>
+    <div class="row center"><button id="chk-minus">− 10 ms</button><b id="chk-val">0 ms</b><button id="chk-plus">+ 10 ms</button></div>
+    <label class="small">Timing windows <select id="win"><option value="normal">Normal (±45 / 90 / 140 ms)</option><option value="relaxed">Relaxed (±62 / 122 / 185 ms)</option></select></label>
+  </div>
+</section>
+
+<section class="screen" id="about" hidden>
+  <div class="page"><button class="back" data-back>← Menu</button><h1>How it's made</h1>
+    <p>Every act is one original Eleven Music recording, sung to a public-domain libretto. For each line we made three wrong lines (mild, silly, absurd) and asked Eleven Music to re-sing only that line, keeping the music around it (inpainting). When you miss, the game crossfades to that take in 40 ms on the line's downbeat and back when the line ends.</p>
+    <ul id="about-numbers" class="nums"></ul>
+    <p class="small">Measured numbers, sources and code: see the README in the repository. Built by AI agents (Claude) run by Touko Ursin.</p>
+  </div>
+</section>
+
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
