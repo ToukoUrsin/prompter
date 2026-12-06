@@ -2,7 +2,7 @@
 
 **Play:** https://hk-season-2.fly.dev
 
-**Trailer** (26 s): https://youtu.be/Vw9NUT3xj-8
+**Trailer** (28 s): https://youtu.be/YKasZHjUfHc
 
 **Gameplay video** (real play, the game's own sound): https://hk-season-2.fly.dev/video/gameplay.mp4
 
