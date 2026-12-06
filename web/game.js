@@ -14,6 +14,9 @@ const MARK = { C: 0.4, L: 0.88, R: 0.12 };
 const LEAD = { act1: 2.6, act2: 2.2, act3: 1.9 };
 const LANES = { act1: { S: ['C'] }, act2: { G: ['L'], Z: ['R'], A: ['L', 'R'] }, act3: { A: ['L'], V: ['R'], T: ['L', 'R'] } };
 const params = new URLSearchParams(location.search);
+// film mode (?film=1): the real game on the capture's virtual clock, silent; every sound is logged and tools/filmaudio.py rebuilds the mix
+const FILM = !!params.get('film');
+const flog = (e) => { if (FILM) (window.__film = window.__film || []).push({ perf: performance.now() / 1000, ...e }); };
 
 let ctx = null, sfx = {}, data = {}, buffers = {};
 function audio() {
@@ -21,6 +24,7 @@ function audio() {
     ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination); ctx.master = master;
     const fx = ctx.createGain(); fx.gain.value = 0.55; fx.connect(master); ctx.fx = fx;
+    if (FILM) master.gain.value = 0;
   }
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
@@ -37,6 +41,7 @@ async function loadSfx() {
 }
 function playSfx(name, when = 0, gain = 1, rate = 1) {
   const b = sfx[name]; if (!b || !ctx) return null;
+  if (FILM) flog({ kind: 'sfx', name, at: when ? (run ? run.filmT0 + (when - run.T0) : performance.now() / 1000 + (when - ctx.currentTime)) : performance.now() / 1000, gain, rate });
   const s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = rate;
   const g = ctx.createGain(); g.gain.value = gain; s.connect(g).connect(ctx.fx); s.start(Math.max(ctx.currentTime, when)); return s;
 }
@@ -74,6 +79,7 @@ let run = null;
 function stopRun() {
   if (!run) return;
   run.stopped = true; clearInterval(run.tick); cancelAnimationFrame(run.raf);
+  flog({ kind: 'stop', act: run.id });
   document.querySelectorAll('.bubble').forEach((e) => e.remove());
   for (const s of run.sources) { try { s.stop(); } catch {} }
   run = null;
@@ -83,6 +89,7 @@ function songAtPerf(p) {
   const ts = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null;
   if (ts && ts.contextTime > 0 && ts.performanceTime > 0) t = ts.contextTime + (p - ts.performanceTime) / 1000;
   else t = ctx.currentTime - (ctx.outputLatency || ctx.baseLatency || 0) - (performance.now() - p) / 1000;
+  if (FILM) return p / 1000 - run.filmT0;
   return t - run.T0 - settings.offset / 1000;
 }
 const songNow = () => songAtPerf(performance.now());
@@ -114,10 +121,14 @@ async function startAct(id, opts = {}) {
   });
   run = { id, d, W, lines, notes, sources: [], score: 0, combo: 0, best: 0, counts: { perfetto: 0, bene: 0, cosi: 0, miss: 0, shh: 0 },
     missStreak: 0, heard: [], newGags: 0, route: null, T0: 0, done: false, lead: LEAD[id], bot: params.get('bot') };
-  const c = ctx, T0 = c.currentTime + 1.9; run.T0 = T0;
+  const from = opts.from || 0;
+  const c = ctx, T0 = c.currentTime + 1.9 - from; run.T0 = T0;
+  run.filmT0 = performance.now() / 1000 + 1.9 - from;
+  if (from) for (const L of lines) if (L.tau < from + 0.1) { L.state = 'skip'; L.shown = L.on < from; L.cleared = L.e < from; for (const n of L.notes) n.state = 'skip'; }
+  flog({ kind: 'act', act: id, at: run.filmT0, from, file: 'audio/' + id + '/' + d.orig });
   playSfx('baton', c.currentTime + 0.15, 0.9);
   const og = c.createGain(); og.gain.value = 1; og.connect(c.master);
-  const src = c.createBufferSource(); src.buffer = buffers['audio/' + id + '/' + d.orig]; src.connect(og); src.start(T0);
+  const src = c.createBufferSource(); src.buffer = buffers['audio/' + id + '/' + d.orig]; src.connect(og); if (from) src.start(c.currentTime + 1.9, from); else src.start(T0);
   run.orig = { gain: og }; run.sources.push(src);
   if (params.get('rec')) {
     const dest = c.createMediaStreamDestination(); c.master.connect(dest);
@@ -204,7 +215,8 @@ function settle(L) {
 function curve(g, arr, t) { try { g.gain.setValueCurveAtTime(arr, t, XF); } catch (e) { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(arr[arr.length - 1], t + XF); } }
 function scheduleWrong(L, take) {
   const c = ctx, now = c.currentTime;
-  const sw = Math.max(L.s, songNow() + 0.04, (now + 0.03) - run.T0);
+  const sw = FILM ? Math.max(L.s, songNow() + 0.04) : Math.max(L.s, songNow() + 0.04, (now + 0.03) - run.T0);
+  flog({ kind: 'take', act: run.id, line: L.i, sw: run.filmT0 + sw, back: take.to_end ? null : run.filmT0 + L.e, start: run.filmT0 + take.start_ms / 1000, file: 'audio/' + run.id + '/' + take.file });
   const at = run.T0 + sw;
   const buf = buffers['audio/' + run.id + '/' + take.file];
   const g = c.createGain(); g.gain.value = 0; g.connect(c.master);
@@ -391,7 +403,7 @@ async function encoreGo(ev) {
     const r = await fetch('api/encore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ line, text }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'failed');
-    st.textContent = j.cached ? 'Somebody wrote this one before you. Here it is again.' : 'Sung in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s.';
+    st.textContent = j.cached ? 'Somebody wrote this one before you. Here it is again.' : 'Eleven Music sang it in ' + (j.ms ? j.ms / 1000 : (performance.now() - t0) / 1000).toFixed(1) + ' s.';
     const b = await loadBuf(j.url);
     const L = data.act1.lines[line];
     const play = () => {
@@ -399,6 +411,7 @@ async function encoreGo(ev) {
       const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.master);
       const from = Math.max(0, L.s_ms / 1000 - 3), to = L.e_ms / 1000 + 1;
       s.start(0, from, to - from); gagSrc = s;
+      flog({ kind: 'clip', file: j.url, at: performance.now() / 1000, from, dur: to - from });
       $('#enc-sur').innerHTML = '<i>' + j.text + '</i>' + (j.en ? '<span>' + j.en + '</span>' : '');
       $('#enc-sur').classList.remove('on'); const fig = $('#enc-stage .fig'); fig.classList.remove('singing');
       clearTimeout(window.__encT1); clearTimeout(window.__encT2);
@@ -450,7 +463,7 @@ function botPlay() {
 // test patterns (inputs test): exact tap times, judged as if pressed at that instant
 function patternPlay(p) {
   const evs = [];
-  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null) return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); });
+  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null || L.state === 'skip') return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); });
   if (p.type === 'mash') for (let t = p.from_s; t <= Math.min(p.to_s, run.d.duration_ms / 1000); t += p.every_ms / 1000) for (const ln of (p.lane === 'both' ? ['L', 'R'] : [run.id === 'act1' ? 'C' : p.lane])) evs.push({ t, lane: ln });
   evs.sort((a, b) => a.t - b.t); let k = 0;
   const iv = setInterval(() => {
@@ -499,4 +512,9 @@ if (params.get('act') && ACTS.includes(params.get('act'))) { const go = () => { 
 $('#poster').innerHTML = backdrop('act1') + '<div class="fig singing" style="left:50%">' + figure('countess') + '</div><div class="poster-card">Dove sono i bei momenti</div>';
 $('#enc-stage').innerHTML = backdrop('act1') + '<div class="fig" style="left:50%">' + figure('countess') + '</div>';
 menu();
-window.__prompter = { get run() { return run; }, startAct, songNow: () => run && songNow() };
+window.__prompter = { get run() { return run; }, startAct, songNow: () => run && songNow(), menu, show, gagReel, encore };
+if (FILM) {
+  document.body.classList.add('film');
+  Promise.all([loadSfx(), ...ACTS.map((a) => loadAct(a))]).then(() => { store.set('taught', true); document.body.classList.add('film-ready'); });
+  window.__filmMark = () => { window.__film = []; window.__filmMarkPerf = performance.now() / 1000; return window.__filmMarkPerf; };
+}

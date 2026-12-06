@@ -116,9 +116,10 @@ async function api(req, res, url) {
       const m = await moderate(text);
       if (!m.ok) { const e = new Error('The prompter will not whisper that one' + (m.reason ? ': ' + m.reason : '.')); e.code = 422; throw e; }
       hits.push(now); ipHits.set(ip, hits); made++;
+      const t0 = Date.now();
       const audio = await inpaint(line, m.text);
       writeFileSync(f, audio);
-      const out = { line, text: m.text, en: m.en };
+      const out = { line, text: m.text, en: m.en, ms: Date.now() - t0 };
       writeFileSync(meta, JSON.stringify(out));
       return { ...out, url: 'encore/' + key + '.mp3', cached: false };
     })();
