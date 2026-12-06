@@ -118,6 +118,11 @@ async function startAct(id, opts = {}) {
   const og = c.createGain(); og.gain.value = 1; og.connect(c.master);
   const src = c.createBufferSource(); src.buffer = buffers['audio/' + id + '/' + d.orig]; src.connect(og); src.start(T0);
   run.orig = { gain: og }; run.sources.push(src);
+  if (params.get('rec')) {
+    const dest = c.createMediaStreamDestination(); c.master.connect(dest);
+    const rec = new MediaRecorder(dest.stream, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 128000 }); const chunks = [];
+    rec.ondataavailable = (e) => chunks.push(e.data); rec.start(); run.rec = { rec, chunks, offset: c.currentTime - T0 };
+  }
   $('#score').textContent = '0'; $('#combo').textContent = '';
   const first = !store.get('taught', false) && id === 'act1';
   $('#teach').hidden = !first; run.teach = first;
@@ -304,6 +309,10 @@ function resume() { if (!run) return; $('#pause').hidden = true; ctx.resume().th
 
 function curtain() {
   run.done = true; clearInterval(run.tick);
+  if (run.rec) {
+    const R = run.rec, meta = { act: run.id, offset: R.offset, lines: run.lines.map((l) => ({ i: l.i, state: l.state, tier: l.tier || 0, take: l.take ? l.take.file : null, sung: l.take ? l.take.it : l.it, err: l.notes.map((n) => n.err == null ? null : Math.round(n.err * 1000)) })) };
+    setTimeout(() => { R.rec.onstop = () => { const fd = new FormData(); fd.append('meta', JSON.stringify(meta)); fd.append('audio', new Blob(R.chunks, { type: 'audio/webm' }), 'rec.webm'); fetch('api/rec', { method: 'POST', body: fd }).then(() => { window.__recDone = true; }); }; R.rec.stop(); }, 600);
+  }
   const n = run.lines.length, ontime = run.lines.filter((l) => l.state === 'hit').length, acc = ontime / n;
   const verdict = acc >= 0.9 ? ['Bravissimo!', 'The house is on its feet. Not one wrong word.', 'applause']
     : acc >= 0.6 ? ['Bravi!', 'A few creative lyrics. The audience is being kind.', 'applause_polite']

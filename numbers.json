@@ -1,0 +1,202 @@
+{
+ "project": "The Prompter",
+ "version": "0.1.0",
+ "updated": "2026-12-06T20:42:28.264Z",
+ "headline": [
+  {
+   "value": "0.9745 vs 0.9595",
+   "label": "how closely the kept music matches the original (log-mel correlation): Eleven Music inpainting of one line vs a same-seed full re-render with that line changed; +0.0150, 95% CI [0.0061, 0.0242], inpainting closer in 21 of 30 test lines"
+  },
+  {
+   "value": "27 / 30",
+   "label": "test lines where inpainting kept the music after the edited line closer to the original (0.974 vs 0.919)"
+  },
+  {
+   "value": "115 / 117",
+   "label": "wrong-line takes in the game; each kept only if Scribe (speech-to-text) heard at least 60% of the wrong line's words (mean 0.909)"
+  },
+  {
+   "value": "23 / 23 and 15 / 16",
+   "label": "in a recording of the game's own output, on-time lines matched the original take and missed lines matched the wrong take"
+  },
+  {
+   "value": "33 / 39",
+   "label": "line onsets where ElevenLabs Forced Alignment and Scribe agree within 40 ms (the cue times are the measured sung onsets)"
+  }
+ ],
+ "with_without": {
+  "question": "Does Eleven Music inpainting keep the orchestra around a re-sung line better than simply re-rendering the whole song with the same seed?",
+  "with": "inpainting (store_for_inpainting original, re-sing one line range)",
+  "without": "same plan, same seed, full re-render with only that lyric changed",
+  "n": 30,
+  "kept_region_logmel_corr": {
+   "with": 0.9745,
+   "without": 0.9595,
+   "diff": 0.015,
+   "ci95": [
+    0.0061,
+    0.0242
+   ],
+   "wins_with": 21
+  },
+  "before_line": {
+   "with": 0.9755,
+   "without": 0.996,
+   "wins_with": 0
+  },
+  "after_line": {
+   "with": 0.9743,
+   "without": 0.9187,
+   "wins_with": 27
+  },
+  "near_switch_1s": {
+   "with": 0.9694,
+   "without": 0.9488,
+   "ci95": [
+    0.0115,
+    0.0299
+   ],
+   "wins_with": 22
+  },
+  "mean_abs_logmel_db": {
+   "with": 3.704,
+   "without": 3.565,
+   "ci95_diff": [
+    -0.505,
+    0.774
+   ],
+   "note": "no significant difference on this metric"
+  },
+  "level_step_switch_in_db": {
+   "with": 1.78,
+   "without": 0.59,
+   "note": "worse for inpainting"
+  },
+  "level_step_switch_out_db": {
+   "with": 1.61,
+   "without": 2.77
+  },
+  "wrong_line_fully_heard_by_scribe": {
+   "with": "7/30",
+   "without": "7/30"
+  },
+  "consequence": "The game inpaints every line except an act's last line (re-rendered with the same seed, where the re-render matched better), screens 1-5 takes per wrong line by Scribe readback, and loudness-matches each take on the second before the switch.",
+  "data": "idea/baseline in the build log; cases fixed and committed before any render (seed 20261206)"
+ },
+ "content": {
+  "originals": {
+   "act1": {
+    "tried": 3,
+    "chosen_seed": 3102,
+    "scribe_readback": 0.929
+   },
+   "act2": {
+    "tried": 3,
+    "chosen_seed": 3202,
+    "scribe_readback": 0.907
+   },
+   "act3": {
+    "tried": 6,
+    "chosen_seed": 3306,
+    "scribe_readback": 0.863
+   }
+  },
+  "takes": {
+   "act1": {
+    "lines": 8,
+    "takes": 24,
+    "inpaint": 24,
+    "rerender": 0,
+    "renders": 63,
+    "recall_mean": 0.887,
+    "gain_abs_max": 0.35,
+    "inp_secs_median": 3.8,
+    "inp_n": 60
+   },
+   "act2": {
+    "lines": 15,
+    "takes": 44,
+    "inpaint": 41,
+    "rerender": 3,
+    "renders": 72,
+    "recall_mean": 0.939,
+    "gain_abs_max": 0.35,
+    "inp_secs_median": 4.5,
+    "inp_n": 69
+   },
+   "act3": {
+    "lines": 16,
+    "takes": 47,
+    "inpaint": 8,
+    "rerender": 39,
+    "renders": 123,
+    "recall_mean": 0.902,
+    "gain_abs_max": 0.33,
+    "inp_secs_median": 4.4,
+    "inp_n": 21
+   }
+  },
+  "act3_note": "Eleven Music refused most inpainting requests on the Act III recording (reason: copyrighted_material_detected; the libretto and melody are 1853 and public domain). Those lines use same-seed full re-renders instead, switched in and out the same way.",
+  "refused_requests": 54,
+  "missing_takes": [
+   [
+    "act2",
+    5,
+    1
+   ],
+   [
+    "act3",
+    10,
+    2
+   ]
+  ]
+ },
+ "path_check": {
+  "method": "Chrome played each act with a scripted mix of on-time, late, early and missing taps; the game recorded its own output; log-mel correlation of each line (from the sung onset to the line end) against the original and against the chosen wrong take. Laughter and whisper sound effects were in the mix.",
+  "hit_lines": {
+   "n": 23,
+   "matched_original": 23,
+   "corr_original": 0.931
+  },
+  "missed_lines": {
+   "n": 16,
+   "matched_take": 15,
+   "corr_take": 0.759,
+   "corr_original": 0.67
+  }
+ },
+ "timing": {
+  "windows_ms": {
+   "perfetto": 45,
+   "bene": 90,
+   "cosi": 140
+  },
+  "crossfade_ms": 40,
+  "whisper_flight_ms": {
+   "act1": 650,
+   "act2": 550,
+   "act3": 480
+  }
+ },
+ "credits": {
+  "elevenlabs_used_for_content": 587318,
+  "note": "character_count delta on a shared account (upper bound), originals + stems + alignment + Scribe + wrong takes"
+ },
+ "sources": [
+  {
+   "what": "Dove sono (Le nozze di Figaro, Act III)",
+   "who": "Lorenzo Da Ponte, 1786",
+   "url": "https://it.wikisource.org/wiki/Le_nozze_di_Figaro/Atto_Terzo/Scena_ottava"
+  },
+  {
+   "what": "Là ci darem la mano (Don Giovanni, Act I)",
+   "who": "Lorenzo Da Ponte, 1787",
+   "url": "https://it.wikisource.org/wiki/Don_Giovanni/Atto_primo"
+  },
+  {
+   "what": "Libiamo ne' lieti calici (La traviata, Act I)",
+   "who": "Francesco Maria Piave, 1853",
+   "url": "https://it.wikisource.org/wiki/La_traviata/Atto_primo"
+  }
+ ]
+}

@@ -83,6 +83,16 @@ const ipHits = new Map(), busy = new Map();
 function left() { const d = new Date().toISOString().slice(0, 10); if (d !== day) { day = d; made = 0; } return Math.max(0, DAILY - made); }
 async function api(req, res, url) {
   if (url.pathname === '/api/health') return send(res, 200, { ok: true });
+  if (url.pathname === '/api/rec' && req.method === 'POST' && process.env.REC_DIR) {
+    // test-only: the game posts a recording of its own output (enabled only when REC_DIR is set, never on the live server)
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const buf = Buffer.concat(chunks), ct = req.headers['content-type'] || '';
+    const parts = multipart(buf, ct); const meta = parts.find((p) => /name="meta"/.test(p.head)), aud = parts.find((p) => /name="audio"/.test(p.head));
+    const m = JSON.parse(meta.body.toString()); const stamp = m.act + '_' + Date.now();
+    mkdirSync(process.env.REC_DIR, { recursive: true });
+    writeFileSync(join(process.env.REC_DIR, stamp + '.webm'), aud.body); writeFileSync(join(process.env.REC_DIR, stamp + '.json'), JSON.stringify(m));
+    return send(res, 200, { ok: true, stamp });
+  }
   if (url.pathname === '/api/encore/status') return send(res, 200, { enabled: !!(KEY && RELAY_KEY && ACT1.song_id), left: left() });
   if (url.pathname === '/api/encore' && req.method === 'POST') {
     let body = ''; for await (const c of req) { body += c; if (body.length > 2000) break; }
