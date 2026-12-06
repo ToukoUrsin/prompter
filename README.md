@@ -2,6 +2,8 @@
 
 **Play:** https://hk-season-2.fly.dev
 
+**Trailer** (30 s): https://youtu.be/Vw9NUT3xj-8
+
 **Gameplay video** (2 min of real play, Act I and Act III, the game's own sound): https://hk-season-2.fly.dev/video/gameplay.mp4
 
 A rhythm game set in the prompter's box of an opera house. The singers have forgotten their words. Tap when each line card reaches the candle, one beat before the entrance: your whisper flies up to the singer and has to land as she starts the line. Late, early or silent, and she sings a wrong line at full voice while the orchestra plays on. Miss twice in a row and the wrong lines get sillier; three times and she starts asking for you.
