@@ -1,1 +1,1243 @@
-{"id":"act2","title":"Act II · Là ci darem la mano","source":"giovanni","intro_ms":4000,"line_ms":3600,"outro_ms":4500,"flight_ms":550,"singers":{"G":{"name":"Don Giovanni","voice":"baritone"},"Z":{"name":"Zerlina","voice":"soprano"},"A":{"name":"Both","voice":"duet"}},"source_ref":{"librettist":"Lorenzo Da Ponte","opera":"Don Giovanni (1787), Act I, Scene 9","url":"https://it.wikisource.org/wiki/Don_Giovanni/Atto_primo","licence":"public domain text (Da Ponte, 1867 edition scan)"},"duration_ms":62511,"orig":"orig.mp3","lines":[{"i":0,"it":"Là ci darem la mano,","en":"There we will join hands,","who":"G","s_ms":4000,"e_ms":7600,"onset_ms":4340,"onset_src":"fa","takes":[{"file":"w00_t1.mp3","it":"Là ci darem la... cosa?","en":"There we will join... what?","start_ms":3800,"end_ms":7800,"to_end":false,"gain_db":0.03,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"la ci darem la cosa"},{"file":"w00_t2.mp3","it":"Là ci darem la pizza,","en":"There we will share a pizza,","start_ms":3800,"end_ms":7800,"to_end":false,"gain_db":-0.09,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"la ci darem la pizza"},{"file":"w00_t3.mp3","it":"Chi mi suggerisce? Aiuto!","en":"Who is prompting me? Help!","start_ms":3800,"end_ms":7800,"to_end":false,"gain_db":-0.03,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"chi mi suggerisce aiuto"}],"sylls":[{"t_ms":4340,"x":"Là","w":0},{"t_ms":4772,"x":"ci","w":1},{"t_ms":5027,"x":"da","w":2},{"t_ms":5220,"x":"rem","w":2},{"t_ms":5680,"x":"la","w":3},{"t_ms":6000,"x":"ma","w":4},{"t_ms":6989,"x":"no","w":4}]},{"i":1,"it":"là mi dirai di sì.","en":"there you will tell me yes.","who":"G","s_ms":7600,"e_ms":11200,"onset_ms":7960,"onset_src":"fa","takes":[{"file":"w01_t1.mp3","it":"là mi dirai di no.","en":"there you will tell me no.","start_ms":7400,"end_ms":11400,"to_end":false,"gain_db":0.02,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"la mi dirai di no"},{"file":"w01_t2.mp3","it":"là mi darai il ragù.","en":"there you will give me the ragù.","start_ms":7400,"end_ms":11400,"to_end":false,"gain_db":0.03,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"la mi darai il rogo"},{"file":"w01_t3.mp3","it":"Suggeritore, sei lì?","en":"Prompter, are you there?","start_ms":7400,"end_ms":11400,"to_end":false,"gain_db":-0.04,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"suggeritore sei li"}],"sylls":[{"t_ms":7960,"x":"là","w":0},{"t_ms":8440,"x":"mi","w":1},{"t_ms":8720,"x":"rai","w":2},{"t_ms":9392,"x":"di","w":3},{"t_ms":9600,"x":"sì","w":4}]},{"i":2,"it":"Vedi, non è lontano:","en":"See, it is not far:","who":"G","s_ms":11200,"e_ms":14800,"onset_ms":11500,"onset_src":"fa","takes":[{"file":"w02_t1.mp3","it":"Vedi, è molto lontano:","en":"See, it is very far:","start_ms":11000,"end_ms":15000,"to_end":false,"gain_db":0.01,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"vedi e molto lontano"},{"file":"w02_t2.mp3","it":"Vedi, c'è un pomodoro:","en":"Look, there is a tomato:","start_ms":11000,"end_ms":15000,"to_end":false,"gain_db":0.1,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"vedi c e un comodo d oro"},{"file":"w02_t3.mp3","it":"Vedi, mi sono perso:","en":"See, I am lost:","start_ms":11000,"end_ms":15000,"to_end":false,"gain_db":0.1,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"vedi mi sono perso"}],"sylls":[{"t_ms":11500,"x":"Ve","w":0},{"t_ms":11958,"x":"di","w":0},{"t_ms":12225,"x":"non","w":1},{"t_ms":12516,"x":"è","w":2},{"t_ms":12800,"x":"lon","w":3},{"t_ms":13386,"x":"ta","w":3},{"t_ms":14200,"x":"no","w":3}]},{"i":3,"it":"partiam, ben mio, di qui.","en":"let us leave here, my love.","who":"G","s_ms":14800,"e_ms":18400,"onset_ms":15100,"onset_src":"fa","takes":[{"file":"w03_t1.mp3","it":"partiam... ma dove? Qui?","en":"let us leave... but where? Here?","start_ms":14600,"end_ms":18600,"to_end":false,"gain_db":-0.35,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"partiam ma dove qui"},{"file":"w03_t2.mp3","it":"partiam col treno, sì.","en":"let us go by train, yes.","start_ms":14600,"end_ms":18600,"to_end":false,"gain_db":-0.28,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"partiam col treno si vorrei"},{"file":"w03_t3.mp3","it":"Il copione dov'è?","en":"Where is the script?","start_ms":14600,"end_ms":18600,"to_end":false,"gain_db":-0.13,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"il copione dov e vorrei"}],"sylls":[{"t_ms":15100,"x":"par","w":0},{"t_ms":15732,"x":"tiam","w":0},{"t_ms":16475,"x":"ben","w":1},{"t_ms":16881,"x":"mio","w":2},{"t_ms":17229,"x":"di","w":3},{"t_ms":17560,"x":"qui","w":4}]},{"i":4,"it":"Vorrei, e non vorrei...","en":"I would, and I would not...","who":"Z","s_ms":18400,"e_ms":22000,"onset_ms":18680,"onset_src":"fa","takes":[null,{"file":"w04_t2.mp3","it":"Vorrei un gelato...","en":"I would like an ice cream...","start_ms":18200,"end_ms":22200,"to_end":false,"gain_db":-0.25,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"vorrei un gelato e"},{"file":"w04_t3.mp3","it":"Vorrei un suggeritore!","en":"I would like a prompter!","start_ms":18200,"end_ms":22200,"to_end":false,"gain_db":-0.21,"kind":"inpaint","scribe_recall":0.67,"scribe_heard":"vorrei un dolce ricorre"}],"sylls":[{"t_ms":18680,"x":"Vor","w":0},{"t_ms":19520,"x":"rei","w":0},{"t_ms":20400,"x":"e","w":1},{"t_ms":20793,"x":"vor","w":3},{"t_ms":21300,"x":"rei","w":3}]},{"i":5,"it":"mi trema un poco il cor...","en":"my heart trembles a little...","who":"Z","s_ms":22000,"e_ms":25600,"onset_ms":22280,"onset_src":"fa","takes":[{"file":"w05_t1.mp3","it":"mi trema un poco il piè...","en":"my foot trembles a little...","start_ms":21800,"end_ms":25800,"to_end":false,"gain_db":0.08,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"mi trema un poco il pie felice"},{"file":"w05_t2.mp3","it":"mi trema il budino...","en":"my pudding is trembling...","start_ms":21800,"end_ms":25800,"to_end":false,"gain_db":0.17,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"mi trema il budino felice"},{"file":"w05_t3.mp3","it":"mi tremano le parole...","en":"my words are trembling...","start_ms":21800,"end_ms":25800,"to_end":false,"gain_db":0.09,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"mi tremano le parole felice"}],"sylls":[{"t_ms":22280,"x":"mi","w":0},{"t_ms":22802,"x":"tre","w":1},{"t_ms":23406,"x":"ma","w":1},{"t_ms":23615,"x":"un","w":2},{"t_ms":23900,"x":"po","w":3},{"t_ms":24369,"x":"co","w":3},{"t_ms":24857,"x":"cor","w":5}]},{"i":6,"it":"Felice, è ver, sarei;","en":"Happy, it is true, I would be;","who":"Z","s_ms":25600,"e_ms":29200,"onset_ms":25740,"onset_src":"fa","takes":[{"file":"w06_t1.mp3","it":"Felice, forse, sarei;","en":"Happy, maybe, I would be;","start_ms":25400,"end_ms":29400,"to_end":false,"gain_db":-0.04,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"felice forse sarei"},{"file":"w06_t2.mp3","it":"Felice con le lasagne;","en":"Happy with lasagne;","start_ms":25400,"end_ms":29400,"to_end":false,"gain_db":0.16,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"felice con le lasagne"},{"file":"w06_t3.mp3","it":"Felice? Sono in panne!","en":"Happy? I have broken down!","start_ms":25400,"end_ms":29400,"to_end":false,"gain_db":0.15,"kind":"inpaint","scribe_recall":0.75,"scribe_heard":"felice sono in vanne"}],"sylls":[{"t_ms":25740,"x":"Fe","w":0},{"t_ms":26355,"x":"li","w":0},{"t_ms":26982,"x":"ce","w":0},{"t_ms":27365,"x":"è","w":1},{"t_ms":28073,"x":"sa","w":3}]},{"i":7,"it":"ma può burlarmi ancor.","en":"but he may still deceive me.","who":"Z","s_ms":29200,"e_ms":32800,"onset_ms":29640,"onset_src":"fa","takes":[{"file":"w07_t1.mp3","it":"ma può... ma può... ancor.","en":"but he may... he may... still.","start_ms":29000,"end_ms":33000,"to_end":false,"gain_db":0.26,"kind":"inpaint","scribe_recall":0.6,"scribe_heard":"ma qua ma qua ancor vieni"},{"file":"w07_t2.mp3","it":"ma può mangiarmi ancor.","en":"but he may still eat me.","start_ms":29000,"end_ms":33000,"to_end":false,"gain_db":0.06,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"ma puo mangiarmi ancor vieni"},{"file":"w07_t3.mp3","it":"ma chi mi aiuta, ancor?","en":"but who will help me now?","start_ms":29000,"end_ms":33000,"to_end":false,"gain_db":0.1,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"ma chi mi aiuta ancor vieni"}],"sylls":[{"t_ms":29640,"x":"ma","w":0},{"t_ms":29965,"x":"può","w":1},{"t_ms":30662,"x":"bur","w":2},{"t_ms":31080,"x":"lar","w":2},{"t_ms":31498,"x":"mi","w":2},{"t_ms":31962,"x":"cor","w":3}]},{"i":8,"it":"Vieni, mio bel diletto!","en":"Come, my lovely delight!","who":"G","s_ms":32800,"e_ms":36400,"onset_ms":32860,"onset_src":"fa","takes":[{"file":"w08_t1.mp3","it":"Vieni, mio bel... coso!","en":"Come, my lovely... thingy!","start_ms":32600,"end_ms":36600,"to_end":false,"gain_db":-0.16,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"vieni mio bel coso"},{"file":"w08_t2.mp3","it":"Vieni, mio bel risotto!","en":"Come, my lovely risotto!","start_ms":32600,"end_ms":36600,"to_end":false,"gain_db":-0.17,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"vieni mio bel risotto"},{"file":"w08_t3.mp3","it":"Vieni, suggeritore!","en":"Come here, prompter!","start_ms":32600,"end_ms":36600,"to_end":false,"gain_db":0.0,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"vieni suggeritore"}],"sylls":[{"t_ms":32860,"x":"Vie","w":0},{"t_ms":33437,"x":"ni","w":0},{"t_ms":33866,"x":"mio","w":1},{"t_ms":34772,"x":"bel","w":2},{"t_ms":35190,"x":"di","w":3},{"t_ms":35460,"x":"let","w":3},{"t_ms":36061,"x":"to","w":3}]},{"i":9,"it":"Mi fa pietà Masetto.","en":"I feel sorry for Masetto.","who":"Z","s_ms":36400,"e_ms":40000,"onset_ms":37020,"onset_src":"fa","takes":[{"file":"w09_t1.mp3","it":"Mi fa pietà... chi era?","en":"I feel sorry for... who was it?","start_ms":36200,"end_ms":40200,"to_end":false,"gain_db":-0.13,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"mi fa pieta chi era"},{"file":"w09_t2.mp3","it":"Mi fa pietà il panino.","en":"I feel sorry for the sandwich.","start_ms":36200,"end_ms":40200,"to_end":false,"gain_db":-0.07,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"mi fa quieto il panino"},{"file":"w09_t3.mp3","it":"Mi fa pietà il maestro.","en":"I feel sorry for the conductor.","start_ms":36200,"end_ms":40200,"to_end":false,"gain_db":-0.21,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"mi fa pieta il maestro"}],"sylls":[{"t_ms":37020,"x":"Mi","w":0},{"t_ms":37419,"x":"fa","w":1},{"t_ms":37825,"x":"pie","w":2},{"t_ms":38266,"x":"tà","w":2},{"t_ms":38740,"x":"Ma","w":3},{"t_ms":38986,"x":"set","w":3},{"t_ms":39555,"x":"to","w":3}]},{"i":10,"it":"Io cangerò tua sorte.","en":"I will change your fate.","who":"G","s_ms":40000,"e_ms":43600,"onset_ms":40540,"onset_src":"fa","takes":[{"file":"w10_t1.mp3","it":"Io cangerò... la porta.","en":"I will change... the door.","start_ms":39800,"end_ms":43800,"to_end":false,"gain_db":0.08,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"io cangero la porta resto"},{"file":"w10_t2.mp3","it":"Io cucinerò la torta.","en":"I will bake the cake.","start_ms":39800,"end_ms":43800,"to_end":false,"gain_db":0.04,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"io cucinero la torta presto"},{"file":"w10_t3.mp3","it":"Io cambierò mestiere.","en":"I will change jobs.","start_ms":39800,"end_ms":43800,"to_end":false,"gain_db":-0.09,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"io cambiero mestiere presto"}],"sylls":[{"t_ms":40540,"x":"Io","w":0},{"t_ms":40856,"x":"can","w":1},{"t_ms":41332,"x":"ge","w":1},{"t_ms":41780,"x":"rò","w":1},{"t_ms":42237,"x":"tua","w":2},{"t_ms":42620,"x":"sor","w":3}]},{"i":11,"it":"Presto... non son più forte.","en":"Quickly... I am not strong any more.","who":"Z","s_ms":43600,"e_ms":47200,"onset_ms":43720,"onset_src":"fa","takes":[{"file":"w11_t1.mp3","it":"Presto... non so più niente.","en":"Quickly... I know nothing any more.","start_ms":43400,"end_ms":47400,"to_end":false,"gain_db":-0.0,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"piesco non so piu niente"},{"file":"w11_t2.mp3","it":"Presto, la pasta è pronta.","en":"Quickly, the pasta is ready.","start_ms":43400,"end_ms":47400,"to_end":false,"gain_db":-0.11,"kind":"inpaint","scribe_recall":0.6,"scribe_heard":"desco la caspa e pronta"},{"file":"w11_t3.mp3","it":"Presto, chiamate il medico!","en":"Quickly, call a doctor!","start_ms":43400,"end_ms":47400,"to_end":false,"gain_db":0.02,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"presto chiamate il medico"}],"sylls":[{"t_ms":43720,"x":"Pre","w":0},{"t_ms":43967,"x":"sto","w":0},{"t_ms":45012,"x":"non","w":1},{"t_ms":45430,"x":"son","w":2},{"t_ms":45883,"x":"più","w":3},{"t_ms":46347,"x":"for","w":4},{"t_ms":46823,"x":"te","w":4}]},{"i":12,"it":"Andiam, andiam, mio bene,","en":"Let us go, let us go, my love,","who":"A","s_ms":47200,"e_ms":50800,"onset_ms":47660,"onset_src":"fa","takes":[{"file":"w12_t1.mp3","it":"Andiam, andiam... ma dove?","en":"Let us go, let us go... but where?","start_ms":47000,"end_ms":51000,"to_end":false,"gain_db":0.03,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"andiam andiam ma dove a"},{"file":"w12_t2.mp3","it":"Andiamo a mangiar bene,","en":"Let us go and eat well,","start_ms":47000,"end_ms":51000,"to_end":false,"gain_db":0.06,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"andiamo a mangiar bene a"},{"file":"w12_t3.mp3","it":"Andiamo tutti a casa,","en":"Let us all go home,","start_ms":47000,"end_ms":51000,"to_end":false,"gain_db":0.06,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"andiamo tutti a casa a"}],"sylls":[{"t_ms":47660,"x":"An","w":0},{"t_ms":48030,"x":"diam","w":0},{"t_ms":48740,"x":"an","w":1},{"t_ms":48924,"x":"diam","w":1},{"t_ms":49470,"x":"mio","w":2},{"t_ms":49900,"x":"be","w":3}]},{"i":13,"it":"a ristorar le pene","en":"to soothe the pains","who":"A","s_ms":50800,"e_ms":54400,"onset_ms":50900,"onset_src":"fa","takes":[{"file":"w13_t1.mp3","it":"a ristorar... le cene","en":"to soothe... the dinners","start_ms":50600,"end_ms":54600,"to_end":false,"gain_db":0.14,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"a ristorar le cene"},{"file":"w13_t2.mp3","it":"al ristorante, bene!","en":"to the restaurant, good!","start_ms":50600,"end_ms":54600,"to_end":false,"gain_db":-0.02,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"al ristorante bene"},{"file":"w13_t3.mp3","it":"il sipario, per pietà!","en":"the curtain, for pity's sake!","start_ms":50600,"end_ms":54600,"to_end":false,"gain_db":0.11,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"il sipario per pieta"}],"sylls":[{"t_ms":50900,"x":"a","w":0},{"t_ms":51540,"x":"ri","w":1},{"t_ms":51792,"x":"sto","w":1},{"t_ms":52400,"x":"rar","w":1},{"t_ms":53092,"x":"le","w":2},{"t_ms":53290,"x":"pe","w":3},{"t_ms":53859,"x":"ne","w":3}]},{"i":14,"it":"d'un innocente amor!","en":"of an innocent love!","who":"A","s_ms":54400,"e_ms":58000,"onset_ms":54740,"onset_src":"fa","takes":[{"file":"w14_t1.mp3","it":"d'un innocente... ehm...","en":"of an innocent... um...","start_ms":54200,"end_ms":62511,"to_end":true,"gain_db":-0.06,"kind":"rerender","scribe_recall":0.75,"scribe_heard":"d un innocente"},{"file":"w14_t2.mp3","it":"d'un innocente pomodor!","en":"of an innocent tomato!","start_ms":54200,"end_ms":62511,"to_end":true,"gain_db":-0.03,"kind":"rerender","scribe_recall":0.75,"scribe_heard":"d un innocente amor"},{"file":"w14_t3.mp3","it":"Suggeritore, addio!","en":"Prompter, farewell!","start_ms":54200,"end_ms":62511,"to_end":true,"gain_db":0.04,"kind":"rerender","scribe_recall":1.0,"scribe_heard":"suggeritore addio"}],"sylls":[{"t_ms":54740,"x":"d","w":0},{"t_ms":55031,"x":"un","w":1},{"t_ms":55322,"x":"in","w":2},{"t_ms":55589,"x":"no","w":2},{"t_ms":55937,"x":"cen","w":2},{"t_ms":56424,"x":"te","w":2},{"t_ms":56645,"x":"a","w":3},{"t_ms":56900,"x":"mor","w":3}]}],"seed":3202,"song_id":"s5r8W40omkxYzIGt37Mv"}
+{
+ "id": "act2",
+ "title": "Act II · Là ci darem la mano",
+ "source": "giovanni",
+ "intro_ms": 4000,
+ "line_ms": 3600,
+ "outro_ms": 4500,
+ "flight_ms": 550,
+ "singers": {
+  "G": {
+   "name": "Don Giovanni",
+   "voice": "baritone"
+  },
+  "Z": {
+   "name": "Zerlina",
+   "voice": "soprano"
+  },
+  "A": {
+   "name": "Both",
+   "voice": "duet"
+  }
+ },
+ "source_ref": {
+  "librettist": "Lorenzo Da Ponte",
+  "opera": "Don Giovanni (1787), Act I, Scene 9",
+  "url": "https://it.wikisource.org/wiki/Don_Giovanni/Atto_primo",
+  "licence": "public domain text (Da Ponte, 1867 edition scan)"
+ },
+ "duration_ms": 62511,
+ "orig": "orig.mp3",
+ "lines": [
+  {
+   "i": 0,
+   "it": "Là ci darem la mano,",
+   "en": "There we will join hands,",
+   "who": "G",
+   "s_ms": 4000,
+   "e_ms": 7600,
+   "onset_ms": 4340,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w00_t1.mp3",
+     "it": "Là ci darem la... cosa?",
+     "en": "There we will join... what?",
+     "start_ms": 3800,
+     "end_ms": 7800,
+     "to_end": false,
+     "gain_db": 0.03,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "la ci darem la cosa"
+    },
+    {
+     "file": "w00_t2.mp3",
+     "it": "Là ci darem la pizza,",
+     "en": "There we will share a pizza,",
+     "start_ms": 3800,
+     "end_ms": 7800,
+     "to_end": false,
+     "gain_db": -0.09,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "la ci darem la pizza"
+    },
+    {
+     "file": "w00_t3.mp3",
+     "it": "Chi mi suggerisce? Aiuto!",
+     "en": "Who is prompting me? Help!",
+     "start_ms": 3800,
+     "end_ms": 7800,
+     "to_end": false,
+     "gain_db": -0.03,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "chi mi suggerisce aiuto"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 4340,
+     "x": "Là",
+     "w": 0
+    },
+    {
+     "t_ms": 4772,
+     "x": "ci",
+     "w": 1
+    },
+    {
+     "t_ms": 5027,
+     "x": "da",
+     "w": 2
+    },
+    {
+     "t_ms": 5220,
+     "x": "rem",
+     "w": 2
+    },
+    {
+     "t_ms": 5680,
+     "x": "la",
+     "w": 3
+    },
+    {
+     "t_ms": 6000,
+     "x": "ma",
+     "w": 4
+    },
+    {
+     "t_ms": 6989,
+     "x": "no",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "it": "là mi dirai di sì.",
+   "en": "there you will tell me yes.",
+   "who": "G",
+   "s_ms": 7600,
+   "e_ms": 11200,
+   "onset_ms": 7960,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w01_t1.mp3",
+     "it": "là mi dirai di no.",
+     "en": "there you will tell me no.",
+     "start_ms": 7400,
+     "end_ms": 11400,
+     "to_end": false,
+     "gain_db": 0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "la mi dirai di no"
+    },
+    {
+     "file": "w01_t2.mp3",
+     "it": "là mi darai il ragù.",
+     "en": "there you will give me the ragù.",
+     "start_ms": 7400,
+     "end_ms": 11400,
+     "to_end": false,
+     "gain_db": 0.03,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "la mi darai il rogo"
+    },
+    {
+     "file": "w01_t3.mp3",
+     "it": "Suggeritore, sei lì?",
+     "en": "Prompter, are you there?",
+     "start_ms": 7400,
+     "end_ms": 11400,
+     "to_end": false,
+     "gain_db": -0.04,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "suggeritore sei li"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 7960,
+     "x": "là",
+     "w": 0
+    },
+    {
+     "t_ms": 8440,
+     "x": "mi",
+     "w": 1
+    },
+    {
+     "t_ms": 8720,
+     "x": "rai",
+     "w": 2
+    },
+    {
+     "t_ms": 9392,
+     "x": "di",
+     "w": 3
+    },
+    {
+     "t_ms": 9600,
+     "x": "sì",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "it": "Vedi, non è lontano:",
+   "en": "See, it is not far:",
+   "who": "G",
+   "s_ms": 11200,
+   "e_ms": 14800,
+   "onset_ms": 11500,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w02_t1.mp3",
+     "it": "Vedi, è molto lontano:",
+     "en": "See, it is very far:",
+     "start_ms": 11000,
+     "end_ms": 15000,
+     "to_end": false,
+     "gain_db": 0.01,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "vedi e molto lontano"
+    },
+    {
+     "file": "w02_t2.mp3",
+     "it": "Vedi, c'è un pomodoro:",
+     "en": "Look, there is a tomato:",
+     "start_ms": 11000,
+     "end_ms": 15000,
+     "to_end": false,
+     "gain_db": 0.1,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "vedi c e un comodo d oro"
+    },
+    {
+     "file": "w02_t3.mp3",
+     "it": "Vedi, mi sono perso:",
+     "en": "See, I am lost:",
+     "start_ms": 11000,
+     "end_ms": 15000,
+     "to_end": false,
+     "gain_db": 0.1,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "vedi mi sono perso"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 11500,
+     "x": "Ve",
+     "w": 0
+    },
+    {
+     "t_ms": 11958,
+     "x": "di",
+     "w": 0
+    },
+    {
+     "t_ms": 12225,
+     "x": "non",
+     "w": 1
+    },
+    {
+     "t_ms": 12516,
+     "x": "è",
+     "w": 2
+    },
+    {
+     "t_ms": 12800,
+     "x": "lon",
+     "w": 3
+    },
+    {
+     "t_ms": 13386,
+     "x": "ta",
+     "w": 3
+    },
+    {
+     "t_ms": 14200,
+     "x": "no",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "it": "partiam, ben mio, di qui.",
+   "en": "let us leave here, my love.",
+   "who": "G",
+   "s_ms": 14800,
+   "e_ms": 18400,
+   "onset_ms": 15100,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w03_t1.mp3",
+     "it": "partiam... ma dove? Qui?",
+     "en": "let us leave... but where? Here?",
+     "start_ms": 14600,
+     "end_ms": 18600,
+     "to_end": false,
+     "gain_db": -0.35,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "partiam ma dove qui"
+    },
+    {
+     "file": "w03_t2.mp3",
+     "it": "partiam col treno, sì.",
+     "en": "let us go by train, yes.",
+     "start_ms": 14600,
+     "end_ms": 18600,
+     "to_end": false,
+     "gain_db": -0.28,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "partiam col treno si vorrei"
+    },
+    {
+     "file": "w03_t3.mp3",
+     "it": "Il copione dov'è?",
+     "en": "Where is the script?",
+     "start_ms": 14600,
+     "end_ms": 18600,
+     "to_end": false,
+     "gain_db": -0.13,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "il copione dov e vorrei"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 15100,
+     "x": "par",
+     "w": 0
+    },
+    {
+     "t_ms": 15732,
+     "x": "tiam",
+     "w": 0
+    },
+    {
+     "t_ms": 16475,
+     "x": "ben",
+     "w": 1
+    },
+    {
+     "t_ms": 16881,
+     "x": "mio",
+     "w": 2
+    },
+    {
+     "t_ms": 17229,
+     "x": "di",
+     "w": 3
+    },
+    {
+     "t_ms": 17560,
+     "x": "qui",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "it": "Vorrei, e non vorrei...",
+   "en": "I would, and I would not...",
+   "who": "Z",
+   "s_ms": 18400,
+   "e_ms": 22000,
+   "onset_ms": 18680,
+   "onset_src": "fa",
+   "takes": [
+    null,
+    {
+     "file": "w04_t2.mp3",
+     "it": "Vorrei un gelato...",
+     "en": "I would like an ice cream...",
+     "start_ms": 18200,
+     "end_ms": 22200,
+     "to_end": false,
+     "gain_db": -0.25,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "vorrei un gelato e"
+    },
+    {
+     "file": "w04_t3.mp3",
+     "it": "Vorrei un suggeritore!",
+     "en": "I would like a prompter!",
+     "start_ms": 18200,
+     "end_ms": 22200,
+     "to_end": false,
+     "gain_db": -0.21,
+     "kind": "inpaint",
+     "scribe_recall": 0.67,
+     "scribe_heard": "vorrei un dolce ricorre"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 18680,
+     "x": "Vor",
+     "w": 0
+    },
+    {
+     "t_ms": 19520,
+     "x": "rei",
+     "w": 0
+    },
+    {
+     "t_ms": 20400,
+     "x": "e",
+     "w": 1
+    },
+    {
+     "t_ms": 20793,
+     "x": "vor",
+     "w": 3
+    },
+    {
+     "t_ms": 21300,
+     "x": "rei",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "it": "mi trema un poco il cor...",
+   "en": "my heart trembles a little...",
+   "who": "Z",
+   "s_ms": 22000,
+   "e_ms": 25600,
+   "onset_ms": 22280,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w05_t1.mp3",
+     "it": "mi trema un poco il piè...",
+     "en": "my foot trembles a little...",
+     "start_ms": 21800,
+     "end_ms": 25800,
+     "to_end": false,
+     "gain_db": 0.08,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "mi trema un poco il pie felice"
+    },
+    {
+     "file": "w05_t2.mp3",
+     "it": "mi trema il budino...",
+     "en": "my pudding is trembling...",
+     "start_ms": 21800,
+     "end_ms": 25800,
+     "to_end": false,
+     "gain_db": 0.17,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "mi trema il budino felice"
+    },
+    {
+     "file": "w05_t3.mp3",
+     "it": "mi tremano le parole...",
+     "en": "my words are trembling...",
+     "start_ms": 21800,
+     "end_ms": 25800,
+     "to_end": false,
+     "gain_db": 0.09,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "mi tremano le parole felice"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 22280,
+     "x": "mi",
+     "w": 0
+    },
+    {
+     "t_ms": 22802,
+     "x": "tre",
+     "w": 1
+    },
+    {
+     "t_ms": 23406,
+     "x": "ma",
+     "w": 1
+    },
+    {
+     "t_ms": 23615,
+     "x": "un",
+     "w": 2
+    },
+    {
+     "t_ms": 23900,
+     "x": "po",
+     "w": 3
+    },
+    {
+     "t_ms": 24369,
+     "x": "co",
+     "w": 3
+    },
+    {
+     "t_ms": 24857,
+     "x": "cor",
+     "w": 5
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "it": "Felice, è ver, sarei;",
+   "en": "Happy, it is true, I would be;",
+   "who": "Z",
+   "s_ms": 25600,
+   "e_ms": 29200,
+   "onset_ms": 25740,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w06_t1.mp3",
+     "it": "Felice, forse, sarei;",
+     "en": "Happy, maybe, I would be;",
+     "start_ms": 25400,
+     "end_ms": 29400,
+     "to_end": false,
+     "gain_db": -0.04,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "felice forse sarei"
+    },
+    {
+     "file": "w06_t2.mp3",
+     "it": "Felice con le lasagne;",
+     "en": "Happy with lasagne;",
+     "start_ms": 25400,
+     "end_ms": 29400,
+     "to_end": false,
+     "gain_db": 0.16,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "felice con le lasagne"
+    },
+    {
+     "file": "w06_t3.mp3",
+     "it": "Felice? Sono in panne!",
+     "en": "Happy? I have broken down!",
+     "start_ms": 25400,
+     "end_ms": 29400,
+     "to_end": false,
+     "gain_db": 0.15,
+     "kind": "inpaint",
+     "scribe_recall": 0.75,
+     "scribe_heard": "felice sono in vanne"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 25740,
+     "x": "Fe",
+     "w": 0
+    },
+    {
+     "t_ms": 26355,
+     "x": "li",
+     "w": 0
+    },
+    {
+     "t_ms": 26982,
+     "x": "ce",
+     "w": 0
+    },
+    {
+     "t_ms": 27365,
+     "x": "è",
+     "w": 1
+    },
+    {
+     "t_ms": 28073,
+     "x": "sa",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "it": "ma può burlarmi ancor.",
+   "en": "but he may still deceive me.",
+   "who": "Z",
+   "s_ms": 29200,
+   "e_ms": 32800,
+   "onset_ms": 29640,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w07_t1.mp3",
+     "it": "ma può... ma può... ancor.",
+     "en": "but he may... he may... still.",
+     "start_ms": 29000,
+     "end_ms": 33000,
+     "to_end": false,
+     "gain_db": 0.26,
+     "kind": "inpaint",
+     "scribe_recall": 0.6,
+     "scribe_heard": "ma qua ma qua ancor vieni"
+    },
+    {
+     "file": "w07_t2.mp3",
+     "it": "ma può mangiarmi ancor.",
+     "en": "but he may still eat me.",
+     "start_ms": 29000,
+     "end_ms": 33000,
+     "to_end": false,
+     "gain_db": 0.06,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "ma puo mangiarmi ancor vieni"
+    },
+    {
+     "file": "w07_t3.mp3",
+     "it": "ma chi mi aiuta, ancor?",
+     "en": "but who will help me now?",
+     "start_ms": 29000,
+     "end_ms": 33000,
+     "to_end": false,
+     "gain_db": 0.1,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "ma chi mi aiuta ancor vieni"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 29640,
+     "x": "ma",
+     "w": 0
+    },
+    {
+     "t_ms": 29965,
+     "x": "può",
+     "w": 1
+    },
+    {
+     "t_ms": 30662,
+     "x": "bur",
+     "w": 2
+    },
+    {
+     "t_ms": 31080,
+     "x": "lar",
+     "w": 2
+    },
+    {
+     "t_ms": 31498,
+     "x": "mi",
+     "w": 2
+    },
+    {
+     "t_ms": 31962,
+     "x": "cor",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "it": "Vieni, mio bel diletto!",
+   "en": "Come, my lovely delight!",
+   "who": "G",
+   "s_ms": 32800,
+   "e_ms": 36400,
+   "onset_ms": 32860,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w08_t1.mp3",
+     "it": "Vieni, mio bel... coso!",
+     "en": "Come, my lovely... thingy!",
+     "start_ms": 32600,
+     "end_ms": 36600,
+     "to_end": false,
+     "gain_db": -0.16,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "vieni mio bel coso"
+    },
+    {
+     "file": "w08_t2.mp3",
+     "it": "Vieni, mio bel risotto!",
+     "en": "Come, my lovely risotto!",
+     "start_ms": 32600,
+     "end_ms": 36600,
+     "to_end": false,
+     "gain_db": -0.17,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "vieni mio bel risotto"
+    },
+    {
+     "file": "w08_t3.mp3",
+     "it": "Vieni, suggeritore!",
+     "en": "Come here, prompter!",
+     "start_ms": 32600,
+     "end_ms": 36600,
+     "to_end": false,
+     "gain_db": 0.0,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "vieni suggeritore"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 32860,
+     "x": "Vie",
+     "w": 0
+    },
+    {
+     "t_ms": 33437,
+     "x": "ni",
+     "w": 0
+    },
+    {
+     "t_ms": 33866,
+     "x": "mio",
+     "w": 1
+    },
+    {
+     "t_ms": 34772,
+     "x": "bel",
+     "w": 2
+    },
+    {
+     "t_ms": 35190,
+     "x": "di",
+     "w": 3
+    },
+    {
+     "t_ms": 35460,
+     "x": "let",
+     "w": 3
+    },
+    {
+     "t_ms": 36061,
+     "x": "to",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "it": "Mi fa pietà Masetto.",
+   "en": "I feel sorry for Masetto.",
+   "who": "Z",
+   "s_ms": 36400,
+   "e_ms": 40000,
+   "onset_ms": 37020,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w09_t1.mp3",
+     "it": "Mi fa pietà... chi era?",
+     "en": "I feel sorry for... who was it?",
+     "start_ms": 36200,
+     "end_ms": 40200,
+     "to_end": false,
+     "gain_db": -0.13,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "mi fa pieta chi era"
+    },
+    {
+     "file": "w09_t2.mp3",
+     "it": "Mi fa pietà il panino.",
+     "en": "I feel sorry for the sandwich.",
+     "start_ms": 36200,
+     "end_ms": 40200,
+     "to_end": false,
+     "gain_db": -0.07,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "mi fa quieto il panino"
+    },
+    {
+     "file": "w09_t3.mp3",
+     "it": "Mi fa pietà il maestro.",
+     "en": "I feel sorry for the conductor.",
+     "start_ms": 36200,
+     "end_ms": 40200,
+     "to_end": false,
+     "gain_db": -0.21,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "mi fa pieta il maestro"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 37020,
+     "x": "Mi",
+     "w": 0
+    },
+    {
+     "t_ms": 37419,
+     "x": "fa",
+     "w": 1
+    },
+    {
+     "t_ms": 37825,
+     "x": "pie",
+     "w": 2
+    },
+    {
+     "t_ms": 38266,
+     "x": "tà",
+     "w": 2
+    },
+    {
+     "t_ms": 38740,
+     "x": "Ma",
+     "w": 3
+    },
+    {
+     "t_ms": 38986,
+     "x": "set",
+     "w": 3
+    },
+    {
+     "t_ms": 39555,
+     "x": "to",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "it": "Io cangerò tua sorte.",
+   "en": "I will change your fate.",
+   "who": "G",
+   "s_ms": 40000,
+   "e_ms": 43600,
+   "onset_ms": 40540,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w10_t1.mp3",
+     "it": "Io cangerò... la porta.",
+     "en": "I will change... the door.",
+     "start_ms": 39800,
+     "end_ms": 43800,
+     "to_end": false,
+     "gain_db": 0.08,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "io cangero la porta resto"
+    },
+    {
+     "file": "w10_t2.mp3",
+     "it": "Io cucinerò la torta.",
+     "en": "I will bake the cake.",
+     "start_ms": 39800,
+     "end_ms": 43800,
+     "to_end": false,
+     "gain_db": 0.04,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "io cucinero la torta presto"
+    },
+    {
+     "file": "w10_t3.mp3",
+     "it": "Io cambierò mestiere.",
+     "en": "I will change jobs.",
+     "start_ms": 39800,
+     "end_ms": 43800,
+     "to_end": false,
+     "gain_db": -0.09,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "io cambiero mestiere presto"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 40540,
+     "x": "Io",
+     "w": 0
+    },
+    {
+     "t_ms": 40856,
+     "x": "can",
+     "w": 1
+    },
+    {
+     "t_ms": 41332,
+     "x": "ge",
+     "w": 1
+    },
+    {
+     "t_ms": 41780,
+     "x": "rò",
+     "w": 1
+    },
+    {
+     "t_ms": 42237,
+     "x": "tua",
+     "w": 2
+    },
+    {
+     "t_ms": 42620,
+     "x": "sor",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "it": "Presto... non son più forte.",
+   "en": "Quickly... I am not strong any more.",
+   "who": "Z",
+   "s_ms": 43600,
+   "e_ms": 47200,
+   "onset_ms": 43720,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w11_t1.mp3",
+     "it": "Presto... non so più niente.",
+     "en": "Quickly... I know nothing any more.",
+     "start_ms": 43400,
+     "end_ms": 47400,
+     "to_end": false,
+     "gain_db": -0.0,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "piesco non so piu niente"
+    },
+    {
+     "file": "w11_t2.mp3",
+     "it": "Presto, la pasta è pronta.",
+     "en": "Quickly, the pasta is ready.",
+     "start_ms": 43400,
+     "end_ms": 47400,
+     "to_end": false,
+     "gain_db": -0.11,
+     "kind": "inpaint",
+     "scribe_recall": 0.6,
+     "scribe_heard": "desco la caspa e pronta"
+    },
+    {
+     "file": "w11_t3.mp3",
+     "it": "Presto, chiamate il medico!",
+     "en": "Quickly, call a doctor!",
+     "start_ms": 43400,
+     "end_ms": 47400,
+     "to_end": false,
+     "gain_db": 0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "presto chiamate il medico"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 43720,
+     "x": "Pre",
+     "w": 0
+    },
+    {
+     "t_ms": 43967,
+     "x": "sto",
+     "w": 0
+    },
+    {
+     "t_ms": 45012,
+     "x": "non",
+     "w": 1
+    },
+    {
+     "t_ms": 45430,
+     "x": "son",
+     "w": 2
+    },
+    {
+     "t_ms": 45883,
+     "x": "più",
+     "w": 3
+    },
+    {
+     "t_ms": 46347,
+     "x": "for",
+     "w": 4
+    },
+    {
+     "t_ms": 46823,
+     "x": "te",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "it": "Andiam, andiam, mio bene,",
+   "en": "Let us go, let us go, my love,",
+   "who": "A",
+   "s_ms": 47200,
+   "e_ms": 50800,
+   "onset_ms": 47660,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w12_t1.mp3",
+     "it": "Andiam, andiam... ma dove?",
+     "en": "Let us go, let us go... but where?",
+     "start_ms": 47000,
+     "end_ms": 51000,
+     "to_end": false,
+     "gain_db": 0.03,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "andiam andiam ma dove a"
+    },
+    {
+     "file": "w12_t2.mp3",
+     "it": "Andiamo a mangiar bene,",
+     "en": "Let us go and eat well,",
+     "start_ms": 47000,
+     "end_ms": 51000,
+     "to_end": false,
+     "gain_db": 0.06,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "andiamo a mangiar bene a"
+    },
+    {
+     "file": "w12_t3.mp3",
+     "it": "Andiamo tutti a casa,",
+     "en": "Let us all go home,",
+     "start_ms": 47000,
+     "end_ms": 51000,
+     "to_end": false,
+     "gain_db": 0.06,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "andiamo tutti a casa a"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 47660,
+     "x": "An",
+     "w": 0
+    },
+    {
+     "t_ms": 48030,
+     "x": "diam",
+     "w": 0
+    },
+    {
+     "t_ms": 48740,
+     "x": "an",
+     "w": 1
+    },
+    {
+     "t_ms": 48924,
+     "x": "diam",
+     "w": 1
+    },
+    {
+     "t_ms": 49470,
+     "x": "mio",
+     "w": 2
+    },
+    {
+     "t_ms": 49900,
+     "x": "be",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "it": "a ristorar le pene",
+   "en": "to soothe the pains",
+   "who": "A",
+   "s_ms": 50800,
+   "e_ms": 54400,
+   "onset_ms": 50900,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w13_t1.mp3",
+     "it": "a ristorar... le cene",
+     "en": "to soothe... the dinners",
+     "start_ms": 50600,
+     "end_ms": 54600,
+     "to_end": false,
+     "gain_db": 0.14,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "a ristorar le cene"
+    },
+    {
+     "file": "w13_t2.mp3",
+     "it": "al ristorante, bene!",
+     "en": "to the restaurant, good!",
+     "start_ms": 50600,
+     "end_ms": 54600,
+     "to_end": false,
+     "gain_db": -0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "al ristorante bene"
+    },
+    {
+     "file": "w13_t3.mp3",
+     "it": "il sipario, per pietà!",
+     "en": "the curtain, for pity's sake!",
+     "start_ms": 50600,
+     "end_ms": 54600,
+     "to_end": false,
+     "gain_db": 0.11,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "il sipario per pieta"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 50900,
+     "x": "a",
+     "w": 0
+    },
+    {
+     "t_ms": 51540,
+     "x": "ri",
+     "w": 1
+    },
+    {
+     "t_ms": 51792,
+     "x": "sto",
+     "w": 1
+    },
+    {
+     "t_ms": 52400,
+     "x": "rar",
+     "w": 1
+    },
+    {
+     "t_ms": 53092,
+     "x": "le",
+     "w": 2
+    },
+    {
+     "t_ms": 53290,
+     "x": "pe",
+     "w": 3
+    },
+    {
+     "t_ms": 53859,
+     "x": "ne",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "it": "d'un innocente amor!",
+   "en": "of an innocent love!",
+   "who": "A",
+   "s_ms": 54400,
+   "e_ms": 58000,
+   "onset_ms": 54740,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w14_t1.mp3",
+     "it": "d'un innocente... ehm...",
+     "en": "of an innocent... um...",
+     "start_ms": 54200,
+     "end_ms": 62511,
+     "to_end": true,
+     "gain_db": -0.06,
+     "kind": "rerender",
+     "scribe_recall": 0.75,
+     "scribe_heard": "d un innocente"
+    },
+    null,
+    {
+     "file": "w14_t3.mp3",
+     "it": "Suggeritore, addio!",
+     "en": "Prompter, farewell!",
+     "start_ms": 54200,
+     "end_ms": 62511,
+     "to_end": true,
+     "gain_db": 0.04,
+     "kind": "rerender",
+     "scribe_recall": 1.0,
+     "scribe_heard": "suggeritore addio"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 54740,
+     "x": "d",
+     "w": 0
+    },
+    {
+     "t_ms": 55031,
+     "x": "un",
+     "w": 1
+    },
+    {
+     "t_ms": 55322,
+     "x": "in",
+     "w": 2
+    },
+    {
+     "t_ms": 55589,
+     "x": "no",
+     "w": 2
+    },
+    {
+     "t_ms": 55937,
+     "x": "cen",
+     "w": 2
+    },
+    {
+     "t_ms": 56424,
+     "x": "te",
+     "w": 2
+    },
+    {
+     "t_ms": 56645,
+     "x": "a",
+     "w": 3
+    },
+    {
+     "t_ms": 56900,
+     "x": "mor",
+     "w": 3
+    }
+   ]
+  }
+ ],
+ "seed": 3202,
+ "song_id": "s5r8W40omkxYzIGt37Mv"
+}

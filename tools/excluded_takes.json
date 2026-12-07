@@ -1,0 +1,33 @@
+{
+ "note": "Wrong takes dropped after a changed-word check: Scribe heard the original word where the wrong word should be, so the take is not a wrong line. No other take of that line and tier passed, so the game falls back to another tier there. Check: tools/changed_words.py",
+ "takes": [
+  {
+   "act": "act2",
+   "line": 14,
+   "tier": 2,
+   "wrong": "d'un innocente pomodor!",
+   "heard": "d un innocente amor"
+  },
+  {
+   "act": "act3",
+   "line": 8,
+   "tier": 2,
+   "wrong": "Libiamo, amor fra i cannoli",
+   "heard": "libiamo amor fra i calici chi"
+  },
+  {
+   "act": "act4",
+   "line": 0,
+   "tier": 2,
+   "wrong": "Una furtiva lumaca",
+   "heard": "una furtiva lacrima"
+  },
+  {
+   "act": "act4",
+   "line": 10,
+   "tier": 1,
+   "wrong": "Cielo, si può dormir!",
+   "heard": "cielo si puo morir di"
+  }
+ ]
+}

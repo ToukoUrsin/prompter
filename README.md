@@ -2,7 +2,7 @@
 
 **Play:** https://hk-season-2.fly.dev
 
-**Trailer** (28 s): https://youtu.be/1li08MXot4M
+**Trailer** (28 s): https://youtu.be/3yI9y0tkOHc
 
 **Gameplay video** (real play, the game's own sound): https://hk-season-2.fly.dev/video/gameplay.mp4
 
@@ -16,7 +16,7 @@ A rhythm game set in the prompter's box of an opera house. The singers have forg
 - **Act VI, Il catalogo** (Don Giovanni): Leporello reads his list; F for the left page, J for the right.
 - **Season:** each act earns up to three roses (60%, 80% or 95% of lines on time), 18 in all.
 - **Encore:** write your own wrong line; the server asks Eleven Music to re-sing that one line of Act I live, keeping the orchestra around it, and Scribe reads back what it heard (a second take if it heard under half the words).
-- **Gag reel:** every wrong line you have heard, 261 in all.
+- **Gag reel:** every wrong line you have heard, 257 in all.
 
 Two levels. **Prompter** has one cue per line. **Maestro** (the default) adds a cue on every sung syllable, 591 in all (1.56 to 2.4 cues a second): only the line cue decides whether the right line is sung, but a missed syllable breaks your combo, dulls the music for a moment and makes the singer glance down at the box. The singers move on every sung syllable and the footlights flare on each hit. Each act opens with a count-in on the conductor’s baton, and the timing windows can be Normal, Relaxed or Strict. Every 20 cues in a row (8 on Prompter) the house applauds and throws roses.
 
@@ -34,7 +34,7 @@ Why inpainting and not just generating the song again with the changed lyric? We
 | after the edited line | **0.9743** | 0.9187 (27/30) |
 | before the edited line | 0.9755 | **0.9960** (0/30) |
 
-So the game inpaints every line except the last line of an act, where the same-seed re-render matched better. Before the edited line the re-render is closer, so the win is in what follows the change. Inpainting did not make the wrong line easier to hear (Scribe heard the full wrong line in 7/30 takes either way), so the pipeline screens 1 to 5 takes per wrong line with ElevenLabs Scribe and keeps a take only if Scribe hears at least 60% of its words: 261 of 264 wrong lines made it (eight lines in Acts V and VI were rewritten once after failing five takes). Eleven Music refused most inpainting requests on the Act III recording as "copyrighted material" (the Verdi melody and Piave text are public domain); those lines use same-seed re-renders, switched the same way.
+So the game inpaints every line except the last line of an act, where the same-seed re-render matched better. Before the edited line the re-render is closer, so the win is in what follows the change. Inpainting did not make the wrong line easier to hear (Scribe heard the full wrong line in 7/30 takes either way), so the pipeline screens 1 to 5 takes per wrong line with ElevenLabs Scribe and keeps a take only if Scribe hears at least 60% of its words: 261 of 264 wrong lines passed (eight lines in Acts V and VI were rewritten once after failing five takes). A later check on the changed words alone dropped 4 more, where Scribe heard the original word instead (tools/excluded_takes.json), so 257 of 264 are in the game. Eleven Music refused most inpainting requests on the Act III recording as "copyrighted material" (the Verdi melody and Piave text are public domain); those lines use same-seed re-renders, switched the same way.
 
 The cue times are the measured sung onsets: ElevenLabs Forced Alignment on the separated vocal stem, checked against Scribe (agree within 40 ms on 73 of 88 lines; Scribe's time is used on the 2 lines where the two disagreed by more than a second). Recordings of the game's own output with scripted taps, one per act, matched the original on 52/52 on-time lines and the wrong take on 35/36 missed lines.
 

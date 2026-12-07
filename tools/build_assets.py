@@ -6,6 +6,7 @@ RAW = os.environ.get('PROMPTER_RAW', 'content-raw')
 ACTS = json.load(open(os.path.join(D, 'acts.json'))); ON = json.load(open(os.path.join(RAW, 'onsets.json')))
 OUT = os.path.join(ROOT, 'web', 'audio'); DATA = os.path.join(ROOT, 'web', 'data'); os.makedirs(DATA, exist_ok=True)
 PAD = 0.2; MINREC = 0.6
+EXC = {(x['act'], x['line'], x['tier']) for x in json.load(open(os.path.join(D, 'excluded_takes.json')))['takes']}
 def wr(path, y, sr):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     sf.write(path, y, sr, format='MP3', bitrate_mode='CONSTANT', compression_level=0.35)
@@ -26,7 +27,7 @@ for a in ACTS['acts']:
         for t in range(3):
             wl = L['wrong'][t]['it']
             cands = sorted([(v['recall_wrong'], k, v) for k, v in scores.items() if v['line'] == i and v['tier'] == t + 1 and v['wrong'] == wl], key=lambda z: -z[0])
-            if not cands or cands[0][0] < MINREC: takes.append(None); continue
+            if not cands or cands[0][0] < MINREC or (aid, i, t + 1) in EXC: takes.append(None); continue
             rec, k, v = cands[0]
             z, sr2 = sf.read(os.path.join(R, k + '.mp3'), always_2d=True); z = z.astype(np.float32); assert sr2 == sr
             a0, a1 = int((s - 1.0) * sr), int((s - 0.05) * sr)

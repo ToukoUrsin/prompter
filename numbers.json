@@ -1,8 +1,8 @@
 {
  "project": "The Prompter",
- "version": "0.7.1",
+ "version": "0.7.2",
  "trailer_s": 28,
- "updated": "2026-12-07T00:52:51.198Z",
+ "updated": "2026-12-07T01:18:27.680Z",
  "headline": [
   {
    "value": "0.9745 vs 0.9595",
@@ -13,8 +13,8 @@
    "label": "test lines where inpainting kept the music after the edited line closer to the original (0.974 vs 0.919); before the edited line the re-render was closer in 30 of 30"
   },
   {
-   "value": "261 / 264",
-   "label": "wrong-line takes across six acts; each kept only if Scribe (speech-to-text) heard at least 60% of the wrong line's words (mean 0.887)"
+   "value": "257 / 264",
+   "label": "wrong-line takes across six acts; each kept only if Scribe (speech-to-text) heard at least 60% of the wrong line's words (mean 0.889) and did not hear the original word in place of the changed one"
   },
   {
    "value": "52 / 52 and 35 / 36",
@@ -135,33 +135,33 @@
    },
    "act2": {
     "lines": 15,
-    "takes": 44,
+    "takes": 43,
     "inpaint": 41,
-    "rerender": 3,
+    "rerender": 2,
     "renders": 72,
-    "recall_mean": 0.939,
+    "recall_mean": 0.943,
     "gain_abs_max": 0.35,
     "inp_secs_median": 4.5,
     "inp_n": 69
    },
    "act3": {
     "lines": 16,
-    "takes": 47,
+    "takes": 46,
     "inpaint": 8,
-    "rerender": 39,
+    "rerender": 38,
     "renders": 123,
-    "recall_mean": 0.902,
+    "recall_mean": 0.904,
     "gain_abs_max": 0.33,
     "inp_secs_median": 4.4,
     "inp_n": 21
    },
    "act4": {
     "lines": 13,
-    "takes": 39,
-    "inpaint": 36,
+    "takes": 37,
+    "inpaint": 34,
     "rerender": 3,
     "renders": 39,
-    "recall_mean": 0.9,
+    "recall_mean": 0.91,
     "gain_abs_max": 0.24,
     "inp_secs_median": 4.75,
     "inp_n": 36
@@ -194,13 +194,33 @@
   "missing_takes": [
    [
     "act2",
-    5,
+    4,
     1
    ],
    [
-    "act3",
-    10,
+    "act2",
+    14,
     2
+   ],
+   [
+    "act3",
+    8,
+    2
+   ],
+   [
+    "act3",
+    9,
+    2
+   ],
+   [
+    "act4",
+    0,
+    2
+   ],
+   [
+    "act4",
+    10,
+    1
    ],
    [
     "act6",
@@ -210,10 +230,13 @@
   ],
   "wrong_lines": {
    "written": 264,
-   "kept": 261,
-   "recall_mean": 0.887,
+   "kept": 257,
+   "recall_mean": 0.889,
    "rewritten_after_screening": 8,
-   "note": "8 wrong lines in Acts V and VI that Scribe could not hear in 5 takes were rewritten once and screened again; one (Act VI line 12, tier 3) still failed and the game falls back to another tier there"
+   "note": "8 wrong lines in Acts V and VI that Scribe could not hear in 5 takes were rewritten once and screened again; one (Act VI line 12, tier 3) still failed and the game falls back to another tier there",
+   "dropped_after_changed_word_check": 4,
+   "changed_word_check": "After round-6 review: in 4 kept takes Scribe heard the original word where the wrong word belonged (e.g. 'Una furtiva lacrima' for 'Una furtiva lumaca'); no other take of those line/tiers passed, so they were dropped (tools/excluded_takes.json, tools/changed_words.py). 6 more takes where Scribe heard neither word clearly were kept.",
+   "passed_60pct_gate": 261
   },
   "act_seconds": {
    "act1": 51,
@@ -223,7 +246,8 @@
    "act5": 70.5,
    "act6": 74.1
   },
-  "refused_requests_acts4_6": 0
+  "refused_requests_acts4_6": 0,
+  "missing_takes_note": "[act, line index from 0, tier]; the game falls back to another tier of the same line"
  },
  "path_check": {
   "method": "Chrome played each act with a scripted mix of on-time, late, early and missing taps; the game recorded its own output; log-mel correlation of each line (from the sung onset to the line end) against the original and against the chosen wrong take. Laughter and whisper sound effects were in the mix.",
@@ -243,7 +267,8 @@
    "note": "extra check on the act IV-VI recording: Scribe transcript of each line vs the words the game says were sung (distinct words, recall >= 0.5); Scribe misses some sung words, so this is stricter than the log-mel check",
    "hit": "26/29",
    "miss": "14/20"
-  }
+  },
+  "note": "recorded on v0.5.0 assets, before the 4 takes in tools/excluded_takes.json were dropped; the game now falls back to another tier on those lines"
  },
  "timing": {
   "windows_ms": {

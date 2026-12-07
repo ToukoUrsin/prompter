@@ -1,1 +1,1085 @@
-{"id":"act4","title":"Act IV · Una furtiva lagrima","source":"elisir","intro_ms":6000,"line_ms":4600,"outro_ms":5000,"flight_ms":650,"singers":{"N":{"name":"Nemorino","voice":"tenor"}},"source_ref":{"librettist":"Felice Romani","opera":"L'elisir d'amore (1832), Act II, romanza of Nemorino","url":"https://en.wikipedia.org/wiki/Una_furtiva_lagrima","licence":"public domain text"},"duration_ms":74632,"orig":"orig.mp3","lines":[{"i":0,"it":"Una furtiva lagrima","en":"A furtive tear","who":"N","s_ms":6000,"e_ms":11000,"onset_ms":6620,"onset_src":"fa","takes":[{"file":"w00_t1.mp3","it":"Una furtiva lucciola","en":"A furtive firefly","start_ms":5800,"end_ms":11200,"to_end":false,"gain_db":-0.02,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"una furtiva lucciola"},{"file":"w00_t2.mp3","it":"Una furtiva lumaca","en":"A furtive snail","start_ms":5800,"end_ms":11200,"to_end":false,"gain_db":0.06,"kind":"inpaint","scribe_recall":0.67,"scribe_heard":"una furtiva lacrima"},{"file":"w00_t3.mp3","it":"Una furtiva... che cos'era?","en":"A furtive... what was it?","start_ms":5800,"end_ms":11200,"to_end":false,"gain_db":-0.12,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"una furtiva che cos era"}],"sylls":[{"t_ms":6620,"x":"U","w":0},{"t_ms":6908,"x":"na","w":0},{"t_ms":7396,"x":"fur","w":1},{"t_ms":7988,"x":"ti","w":1},{"t_ms":8731,"x":"va","w":1},{"t_ms":9140,"x":"la","w":2},{"t_ms":10043,"x":"gri","w":2},{"t_ms":10240,"x":"ma","w":2}]},{"i":1,"it":"negli occhi suoi spuntò:","en":"welled up in her eyes:","who":"N","s_ms":11000,"e_ms":16000,"onset_ms":11280,"onset_src":"fa","takes":[{"file":"w01_t1.mp3","it":"negli occhiali suoi spuntò","en":"welled up in her glasses","start_ms":10800,"end_ms":16200,"to_end":false,"gain_db":-0.03,"kind":"inpaint","scribe_recall":0.75,"scribe_heard":"negli occhiari suoi spunto"},{"file":"w01_t2.mp3","it":"nel suo cappello spuntò","en":"sprouted in her hat","start_ms":10800,"end_ms":16200,"to_end":false,"gain_db":0.08,"kind":"inpaint","scribe_recall":0.75,"scribe_heard":"nel suo cappello scunto"},{"file":"w01_t3.mp3","it":"e poi... e poi... chi lo sa?","en":"and then... and then... who knows?","start_ms":10800,"end_ms":16200,"to_end":false,"gain_db":0.07,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"e poi e poi chi lo sa"}],"sylls":[{"t_ms":11280,"x":"ne","w":0},{"t_ms":11620,"x":"gli","w":0},{"t_ms":12020,"x":"oc","w":1},{"t_ms":12992,"x":"chi","w":1},{"t_ms":13386,"x":"suoi","w":2},{"t_ms":14292,"x":"spun","w":3},{"t_ms":14745,"x":"tò","w":3}]},{"i":2,"it":"quelle festose giovani","en":"those merry girls","who":"N","s_ms":16000,"e_ms":20600,"onset_ms":16440,"onset_src":"fa","takes":[{"file":"w02_t1.mp3","it":"quelle famose giovani","en":"those famous girls","start_ms":15800,"end_ms":20800,"to_end":false,"gain_db":0.12,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"quelle famose giovani invidiar"},{"file":"w02_t2.mp3","it":"quelle festose capre","en":"those merry goats","start_ms":15800,"end_ms":20800,"to_end":false,"gain_db":-0.0,"kind":"inpaint","scribe_recall":0.67,"scribe_heard":"quelle festose coppe"},{"file":"w02_t3.mp3","it":"quelle... giovani... chi sono?","en":"those... girls... who are they?","start_ms":15800,"end_ms":20800,"to_end":false,"gain_db":-0.08,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"quelle giovani chi sono invidiar"}],"sylls":[{"t_ms":16440,"x":"quel","w":0},{"t_ms":17067,"x":"le","w":0},{"t_ms":17322,"x":"fe","w":1},{"t_ms":18251,"x":"se","w":1},{"t_ms":18460,"x":"gio","w":2},{"t_ms":19307,"x":"va","w":2}]},{"i":3,"it":"invidiar sembrò.","en":"she seemed to envy.","who":"N","s_ms":20600,"e_ms":25600,"onset_ms":20380,"onset_src":"fa","takes":[{"file":"w03_t1.mp3","it":"indovinar sembrò","en":"she seemed to guess","start_ms":20400,"end_ms":25800,"to_end":false,"gain_db":-0.02,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"indovinar sembro"},{"file":"w03_t2.mp3","it":"a tutti un tè offrì","en":"she offered everyone tea","start_ms":20400,"end_ms":25800,"to_end":false,"gain_db":-0.05,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"a tutti un te offri"},{"file":"w03_t3.mp3","it":"suggeritor, dov'è?","en":"prompter, where are you?","start_ms":20400,"end_ms":25800,"to_end":false,"gain_db":-0.05,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"suggeritor dov e"}],"sylls":[{"t_ms":20380,"x":"in","w":0},{"t_ms":21300,"x":"vi","w":0},{"t_ms":21537,"x":"diar","w":0},{"t_ms":23243,"x":"sem","w":1},{"t_ms":23917,"x":"brò","w":1}]},{"i":4,"it":"Che più cercando io vo?","en":"What more am I looking for?","who":"N","s_ms":25600,"e_ms":30200,"onset_ms":26040,"onset_src":"fa","takes":[{"file":"w04_t1.mp3","it":"Che cosa cerco? Il mio cappel!","en":"What am I looking for? My hat!","start_ms":25400,"end_ms":30400,"to_end":false,"gain_db":-0.01,"kind":"inpaint","scribe_recall":0.83,"scribe_heard":"che cosa cerco il mio cappello m ama"},{"file":"w04_t2.mp3","it":"Che più cercando io vo? Un taxi!","en":"What more am I looking for? A taxi!","start_ms":25400,"end_ms":30400,"to_end":false,"gain_db":0.02,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"che piu cercando io vo un taxi o mamma"},{"file":"w04_t3.mp3","it":"Che cosa cerco? La battuta!","en":"What am I looking for? My line!","start_ms":25400,"end_ms":30400,"to_end":false,"gain_db":0.03,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"che cosa certa la battuta m ama"}],"sylls":[{"t_ms":26040,"x":"Che","w":0},{"t_ms":26552,"x":"più","w":1},{"t_ms":26865,"x":"cer","w":2},{"t_ms":27160,"x":"can","w":2},{"t_ms":27771,"x":"do","w":2},{"t_ms":28660,"x":"io","w":3},{"t_ms":29199,"x":"vo","w":4}]},{"i":5,"it":"M'ama! Sì, m'ama, lo vedo, lo vedo.","en":"She loves me! Yes, she loves me, I see it, I see it.","who":"N","s_ms":30200,"e_ms":35600,"onset_ms":30400,"onset_src":"fa","takes":[{"file":"w05_t1.mp3","it":"M'ama! Non m'ama! M'ama! Non m'ama!","en":"She loves me! She loves me not! She loves me! She loves me not!","start_ms":30000,"end_ms":35800,"to_end":false,"gain_db":0.21,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"m ama non m ama m ama non m ama"},{"file":"w05_t2.mp3","it":"M'ama la mamma, lo vedo, lo vedo","en":"My mum loves me, I see it, I see it","start_ms":30000,"end_ms":35800,"to_end":false,"gain_db":0.11,"kind":"inpaint","scribe_recall":0.62,"scribe_heard":"ma la man ma lo vedo lo vedo"},{"file":"w05_t3.mp3","it":"M'ama... chi m'ama? Non vedo, non vedo","en":"Loves me... who loves me? I can't see, I can't see","start_ms":30000,"end_ms":35800,"to_end":false,"gain_db":-0.09,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"m ama chi m ama non vedo non vedo"}],"sylls":[{"t_ms":30400,"x":"M","w":0},{"t_ms":31400,"x":"ma","w":1},{"t_ms":32369,"x":"Sì","w":2},{"t_ms":33158,"x":"ma","w":4},{"t_ms":33564,"x":"lo","w":5},{"t_ms":34191,"x":"do","w":6},{"t_ms":34540,"x":"lo","w":7},{"t_ms":35178,"x":"do","w":8}]},{"i":6,"it":"Un solo istante i palpiti","en":"For a single instant, the beating","who":"N","s_ms":35600,"e_ms":40200,"onset_ms":36100,"onset_src":"fa","takes":[{"file":"w06_t1.mp3","it":"Un solo istante, il telefono","en":"Just a moment, the telephone","start_ms":35400,"end_ms":40400,"to_end":false,"gain_db":-0.16,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"un solo istante il telefono"},{"file":"w06_t2.mp3","it":"Un solo istante: il parcheggio!","en":"Just a moment: the parking!","start_ms":35400,"end_ms":40400,"to_end":false,"gain_db":-0.24,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"un solo istante il par cheggio"},{"file":"w06_t3.mp3","it":"Un solo istante... come fa?","en":"Just a moment... how does it go?","start_ms":35400,"end_ms":40400,"to_end":false,"gain_db":-0.12,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"un solo istante come fa"}],"sylls":[{"t_ms":36100,"x":"Un","w":0},{"t_ms":36500,"x":"so","w":1},{"t_ms":36760,"x":"lo","w":1},{"t_ms":36978,"x":"i","w":2},{"t_ms":38139,"x":"te","w":2},{"t_ms":38320,"x":"i","w":3},{"t_ms":38951,"x":"pi","w":4}]},{"i":7,"it":"del suo bel cor sentir!","en":"of her lovely heart, to hear it!","who":"N","s_ms":40200,"e_ms":44800,"onset_ms":40480,"onset_src":"fa","takes":[{"file":"w07_t1.mp3","it":"del suo bel gatto sentir","en":"to hear her lovely cat","start_ms":40000,"end_ms":45000,"to_end":false,"gain_db":0.1,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"del suo bel dato sentir"},{"file":"w07_t2.mp3","it":"del suo trombone sentir","en":"to hear her trombone","start_ms":40000,"end_ms":45000,"to_end":false,"gain_db":-0.05,"kind":"inpaint","scribe_recall":0.75,"scribe_heard":"del suo trombon sentir"},{"file":"w07_t3.mp3","it":"del suo... bel... oh no!","en":"of her... lovely... oh no!","start_ms":40000,"end_ms":45000,"to_end":false,"gain_db":-0.03,"kind":"inpaint","scribe_recall":0.6,"scribe_heard":"del suo bello no"}],"sylls":[{"t_ms":40480,"x":"del","w":0},{"t_ms":41120,"x":"suo","w":1},{"t_ms":41355,"x":"bel","w":2},{"t_ms":41645,"x":"cor","w":3},{"t_ms":42899,"x":"sen","w":4},{"t_ms":43294,"x":"tir","w":4}]},{"i":8,"it":"I miei sospir confondere","en":"To mingle my sighs","who":"N","s_ms":44800,"e_ms":49400,"onset_ms":45100,"onset_src":"fa","takes":[{"file":"w08_t1.mp3","it":"I miei vicin confondere","en":"To confuse my neighbours","start_ms":44600,"end_ms":49600,"to_end":false,"gain_db":-0.05,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"i miei vicin confondere"},{"file":"w08_t2.mp3","it":"I miei occhiali confondere","en":"To mix up my glasses","start_ms":44600,"end_ms":49600,"to_end":false,"gain_db":0.01,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"i miei occhiali confondere"},{"file":"w08_t3.mp3","it":"I miei... sospir... ma che vuol dir?","en":"My... sighs... what does that mean?","start_ms":44600,"end_ms":49600,"to_end":false,"gain_db":-0.19,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"i miei sospir ma che vuol dir"}],"sylls":[{"t_ms":45100,"x":"I","w":0},{"t_ms":45440,"x":"miei","w":1},{"t_ms":46092,"x":"so","w":2},{"t_ms":46393,"x":"spir","w":2},{"t_ms":47287,"x":"con","w":3},{"t_ms":47680,"x":"fon","w":3},{"t_ms":48448,"x":"de","w":3},{"t_ms":48700,"x":"re","w":3}]},{"i":9,"it":"per poco a' suoi sospir!","en":"for a while with her sighs!","who":"N","s_ms":49400,"e_ms":54000,"onset_ms":49680,"onset_src":"fa","takes":[{"file":"w09_t1.mp3","it":"per poco a' suoi starnuti","en":"for a while with her sneezes","start_ms":49200,"end_ms":54200,"to_end":false,"gain_db":0.02,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"per poco a suoi sarnuti"},{"file":"w09_t2.mp3","it":"e poi andare a dormir","en":"and then go to sleep","start_ms":49200,"end_ms":54200,"to_end":false,"gain_db":0.01,"kind":"inpaint","scribe_recall":0.8,"scribe_heard":"e poi andar a dormir"},{"file":"w09_t3.mp3","it":"per poco... per... per... per?","en":"for a while... for... for... for?","start_ms":49200,"end_ms":54200,"to_end":false,"gain_db":-0.01,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"per poco per per per"}],"sylls":[{"t_ms":49680,"x":"per","w":0},{"t_ms":50236,"x":"po","w":1},{"t_ms":50875,"x":"co","w":1},{"t_ms":51320,"x":"suoi","w":3},{"t_ms":52384,"x":"so","w":4}]},{"i":10,"it":"Cielo, si può morir!","en":"Heavens, one could die!","who":"N","s_ms":54000,"e_ms":58600,"onset_ms":54460,"onset_src":"fa","takes":[{"file":"w10_t1.mp3","it":"Cielo, si può dormir!","en":"Heavens, one could sleep!","start_ms":53800,"end_ms":58800,"to_end":false,"gain_db":0.01,"kind":"inpaint","scribe_recall":0.75,"scribe_heard":"cielo si puo morir di"},{"file":"w10_t2.mp3","it":"Cielo, si può nuotar!","en":"Heavens, one could swim!","start_ms":53800,"end_ms":58800,"to_end":false,"gain_db":0.1,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"cielo si puo nuotar di"},{"file":"w10_t3.mp3","it":"Cielo, non so che dir!","en":"Heavens, I don't know what to say!","start_ms":53800,"end_ms":58800,"to_end":false,"gain_db":0.18,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"cielo non so che dir di"}],"sylls":[{"t_ms":54460,"x":"Cie","w":0},{"t_ms":55340,"x":"lo","w":0},{"t_ms":55640,"x":"si","w":1},{"t_ms":55920,"x":"può","w":2},{"t_ms":56940,"x":"mo","w":3},{"t_ms":57160,"x":"rir","w":3}]},{"i":11,"it":"Di più non chiedo, non chiedo.","en":"I ask no more, I ask no more.","who":"N","s_ms":58600,"e_ms":63600,"onset_ms":58780,"onset_src":"fa","takes":[{"file":"w11_t1.mp3","it":"Di più non chiedo, un caffè","en":"I ask no more, just a coffee","start_ms":58400,"end_ms":63800,"to_end":false,"gain_db":0.2,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"di piu non chiedo un caffe"},{"file":"w11_t2.mp3","it":"Di più non chiedo che una bici","en":"I ask for nothing more than a bike","start_ms":58400,"end_ms":63800,"to_end":false,"gain_db":0.07,"kind":"inpaint","scribe_recall":0.71,"scribe_heard":"di piu non chiedo che un addii"},{"file":"w11_t3.mp3","it":"Di più non chiedo... il seguito?","en":"I ask no more... what comes next?","start_ms":58400,"end_ms":63800,"to_end":false,"gain_db":0.07,"kind":"inpaint","scribe_recall":1.0,"scribe_heard":"di piu non chiedo il seguito"}],"sylls":[{"t_ms":58780,"x":"Di","w":0},{"t_ms":59083,"x":"più","w":1},{"t_ms":59954,"x":"non","w":2},{"t_ms":60244,"x":"chie","w":3},{"t_ms":61103,"x":"do","w":3},{"t_ms":61730,"x":"non","w":4},{"t_ms":62032,"x":"chie","w":5},{"t_ms":62903,"x":"do","w":5}]},{"i":12,"it":"Si può morir d'amor.","en":"One could die of love.","who":"N","s_ms":63600,"e_ms":69600,"onset_ms":63980,"onset_src":"fa","takes":[{"file":"w12_t1.mp3","it":"Si può morir di sonno","en":"One could die of sleepiness","start_ms":63400,"end_ms":74632,"to_end":true,"gain_db":-0.01,"kind":"rerender","scribe_recall":1.0,"scribe_heard":"si puo morir di sonno"},{"file":"w12_t2.mp3","it":"Si può morir di noia","en":"One could die of boredom","start_ms":63400,"end_ms":74632,"to_end":true,"gain_db":-0.01,"kind":"rerender","scribe_recall":1.0,"scribe_heard":"si puo morir di noia"},{"file":"w12_t3.mp3","it":"Si può sapere come finisce?","en":"Can someone tell me how it ends?","start_ms":63400,"end_ms":74632,"to_end":true,"gain_db":0.01,"kind":"rerender","scribe_recall":1.0,"scribe_heard":"si puo sapere come finisce"}],"sylls":[{"t_ms":63980,"x":"Si","w":0},{"t_ms":64459,"x":"può","w":1},{"t_ms":65387,"x":"mo","w":2},{"t_ms":66978,"x":"d","w":3},{"t_ms":67440,"x":"mor","w":4}]}],"seed":3403,"song_id":"BJxDGZBlxoOVTDA5znuu"}
+{
+ "id": "act4",
+ "title": "Act IV · Una furtiva lagrima",
+ "source": "elisir",
+ "intro_ms": 6000,
+ "line_ms": 4600,
+ "outro_ms": 5000,
+ "flight_ms": 650,
+ "singers": {
+  "N": {
+   "name": "Nemorino",
+   "voice": "tenor"
+  }
+ },
+ "source_ref": {
+  "librettist": "Felice Romani",
+  "opera": "L'elisir d'amore (1832), Act II, romanza of Nemorino",
+  "url": "https://en.wikipedia.org/wiki/Una_furtiva_lagrima",
+  "licence": "public domain text"
+ },
+ "duration_ms": 74632,
+ "orig": "orig.mp3",
+ "lines": [
+  {
+   "i": 0,
+   "it": "Una furtiva lagrima",
+   "en": "A furtive tear",
+   "who": "N",
+   "s_ms": 6000,
+   "e_ms": 11000,
+   "onset_ms": 6620,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w00_t1.mp3",
+     "it": "Una furtiva lucciola",
+     "en": "A furtive firefly",
+     "start_ms": 5800,
+     "end_ms": 11200,
+     "to_end": false,
+     "gain_db": -0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "una furtiva lucciola"
+    },
+    null,
+    {
+     "file": "w00_t3.mp3",
+     "it": "Una furtiva... che cos'era?",
+     "en": "A furtive... what was it?",
+     "start_ms": 5800,
+     "end_ms": 11200,
+     "to_end": false,
+     "gain_db": -0.12,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "una furtiva che cos era"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 6620,
+     "x": "U",
+     "w": 0
+    },
+    {
+     "t_ms": 6908,
+     "x": "na",
+     "w": 0
+    },
+    {
+     "t_ms": 7396,
+     "x": "fur",
+     "w": 1
+    },
+    {
+     "t_ms": 7988,
+     "x": "ti",
+     "w": 1
+    },
+    {
+     "t_ms": 8731,
+     "x": "va",
+     "w": 1
+    },
+    {
+     "t_ms": 9140,
+     "x": "la",
+     "w": 2
+    },
+    {
+     "t_ms": 10043,
+     "x": "gri",
+     "w": 2
+    },
+    {
+     "t_ms": 10240,
+     "x": "ma",
+     "w": 2
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "it": "negli occhi suoi spuntò:",
+   "en": "welled up in her eyes:",
+   "who": "N",
+   "s_ms": 11000,
+   "e_ms": 16000,
+   "onset_ms": 11280,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w01_t1.mp3",
+     "it": "negli occhiali suoi spuntò",
+     "en": "welled up in her glasses",
+     "start_ms": 10800,
+     "end_ms": 16200,
+     "to_end": false,
+     "gain_db": -0.03,
+     "kind": "inpaint",
+     "scribe_recall": 0.75,
+     "scribe_heard": "negli occhiari suoi spunto"
+    },
+    {
+     "file": "w01_t2.mp3",
+     "it": "nel suo cappello spuntò",
+     "en": "sprouted in her hat",
+     "start_ms": 10800,
+     "end_ms": 16200,
+     "to_end": false,
+     "gain_db": 0.08,
+     "kind": "inpaint",
+     "scribe_recall": 0.75,
+     "scribe_heard": "nel suo cappello scunto"
+    },
+    {
+     "file": "w01_t3.mp3",
+     "it": "e poi... e poi... chi lo sa?",
+     "en": "and then... and then... who knows?",
+     "start_ms": 10800,
+     "end_ms": 16200,
+     "to_end": false,
+     "gain_db": 0.07,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "e poi e poi chi lo sa"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 11280,
+     "x": "ne",
+     "w": 0
+    },
+    {
+     "t_ms": 11620,
+     "x": "gli",
+     "w": 0
+    },
+    {
+     "t_ms": 12020,
+     "x": "oc",
+     "w": 1
+    },
+    {
+     "t_ms": 12992,
+     "x": "chi",
+     "w": 1
+    },
+    {
+     "t_ms": 13386,
+     "x": "suoi",
+     "w": 2
+    },
+    {
+     "t_ms": 14292,
+     "x": "spun",
+     "w": 3
+    },
+    {
+     "t_ms": 14745,
+     "x": "tò",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "it": "quelle festose giovani",
+   "en": "those merry girls",
+   "who": "N",
+   "s_ms": 16000,
+   "e_ms": 20600,
+   "onset_ms": 16440,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w02_t1.mp3",
+     "it": "quelle famose giovani",
+     "en": "those famous girls",
+     "start_ms": 15800,
+     "end_ms": 20800,
+     "to_end": false,
+     "gain_db": 0.12,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "quelle famose giovani invidiar"
+    },
+    {
+     "file": "w02_t2.mp3",
+     "it": "quelle festose capre",
+     "en": "those merry goats",
+     "start_ms": 15800,
+     "end_ms": 20800,
+     "to_end": false,
+     "gain_db": -0.0,
+     "kind": "inpaint",
+     "scribe_recall": 0.67,
+     "scribe_heard": "quelle festose coppe"
+    },
+    {
+     "file": "w02_t3.mp3",
+     "it": "quelle... giovani... chi sono?",
+     "en": "those... girls... who are they?",
+     "start_ms": 15800,
+     "end_ms": 20800,
+     "to_end": false,
+     "gain_db": -0.08,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "quelle giovani chi sono invidiar"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 16440,
+     "x": "quel",
+     "w": 0
+    },
+    {
+     "t_ms": 17067,
+     "x": "le",
+     "w": 0
+    },
+    {
+     "t_ms": 17322,
+     "x": "fe",
+     "w": 1
+    },
+    {
+     "t_ms": 18251,
+     "x": "se",
+     "w": 1
+    },
+    {
+     "t_ms": 18460,
+     "x": "gio",
+     "w": 2
+    },
+    {
+     "t_ms": 19307,
+     "x": "va",
+     "w": 2
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "it": "invidiar sembrò.",
+   "en": "she seemed to envy.",
+   "who": "N",
+   "s_ms": 20600,
+   "e_ms": 25600,
+   "onset_ms": 20380,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w03_t1.mp3",
+     "it": "indovinar sembrò",
+     "en": "she seemed to guess",
+     "start_ms": 20400,
+     "end_ms": 25800,
+     "to_end": false,
+     "gain_db": -0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "indovinar sembro"
+    },
+    {
+     "file": "w03_t2.mp3",
+     "it": "a tutti un tè offrì",
+     "en": "she offered everyone tea",
+     "start_ms": 20400,
+     "end_ms": 25800,
+     "to_end": false,
+     "gain_db": -0.05,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "a tutti un te offri"
+    },
+    {
+     "file": "w03_t3.mp3",
+     "it": "suggeritor, dov'è?",
+     "en": "prompter, where are you?",
+     "start_ms": 20400,
+     "end_ms": 25800,
+     "to_end": false,
+     "gain_db": -0.05,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "suggeritor dov e"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 20380,
+     "x": "in",
+     "w": 0
+    },
+    {
+     "t_ms": 21300,
+     "x": "vi",
+     "w": 0
+    },
+    {
+     "t_ms": 21537,
+     "x": "diar",
+     "w": 0
+    },
+    {
+     "t_ms": 23243,
+     "x": "sem",
+     "w": 1
+    },
+    {
+     "t_ms": 23917,
+     "x": "brò",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "it": "Che più cercando io vo?",
+   "en": "What more am I looking for?",
+   "who": "N",
+   "s_ms": 25600,
+   "e_ms": 30200,
+   "onset_ms": 26040,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w04_t1.mp3",
+     "it": "Che cosa cerco? Il mio cappel!",
+     "en": "What am I looking for? My hat!",
+     "start_ms": 25400,
+     "end_ms": 30400,
+     "to_end": false,
+     "gain_db": -0.01,
+     "kind": "inpaint",
+     "scribe_recall": 0.83,
+     "scribe_heard": "che cosa cerco il mio cappello m ama"
+    },
+    {
+     "file": "w04_t2.mp3",
+     "it": "Che più cercando io vo? Un taxi!",
+     "en": "What more am I looking for? A taxi!",
+     "start_ms": 25400,
+     "end_ms": 30400,
+     "to_end": false,
+     "gain_db": 0.02,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "che piu cercando io vo un taxi o mamma"
+    },
+    {
+     "file": "w04_t3.mp3",
+     "it": "Che cosa cerco? La battuta!",
+     "en": "What am I looking for? My line!",
+     "start_ms": 25400,
+     "end_ms": 30400,
+     "to_end": false,
+     "gain_db": 0.03,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "che cosa certa la battuta m ama"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 26040,
+     "x": "Che",
+     "w": 0
+    },
+    {
+     "t_ms": 26552,
+     "x": "più",
+     "w": 1
+    },
+    {
+     "t_ms": 26865,
+     "x": "cer",
+     "w": 2
+    },
+    {
+     "t_ms": 27160,
+     "x": "can",
+     "w": 2
+    },
+    {
+     "t_ms": 27771,
+     "x": "do",
+     "w": 2
+    },
+    {
+     "t_ms": 28660,
+     "x": "io",
+     "w": 3
+    },
+    {
+     "t_ms": 29199,
+     "x": "vo",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "it": "M'ama! Sì, m'ama, lo vedo, lo vedo.",
+   "en": "She loves me! Yes, she loves me, I see it, I see it.",
+   "who": "N",
+   "s_ms": 30200,
+   "e_ms": 35600,
+   "onset_ms": 30400,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w05_t1.mp3",
+     "it": "M'ama! Non m'ama! M'ama! Non m'ama!",
+     "en": "She loves me! She loves me not! She loves me! She loves me not!",
+     "start_ms": 30000,
+     "end_ms": 35800,
+     "to_end": false,
+     "gain_db": 0.21,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "m ama non m ama m ama non m ama"
+    },
+    {
+     "file": "w05_t2.mp3",
+     "it": "M'ama la mamma, lo vedo, lo vedo",
+     "en": "My mum loves me, I see it, I see it",
+     "start_ms": 30000,
+     "end_ms": 35800,
+     "to_end": false,
+     "gain_db": 0.11,
+     "kind": "inpaint",
+     "scribe_recall": 0.62,
+     "scribe_heard": "ma la man ma lo vedo lo vedo"
+    },
+    {
+     "file": "w05_t3.mp3",
+     "it": "M'ama... chi m'ama? Non vedo, non vedo",
+     "en": "Loves me... who loves me? I can't see, I can't see",
+     "start_ms": 30000,
+     "end_ms": 35800,
+     "to_end": false,
+     "gain_db": -0.09,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "m ama chi m ama non vedo non vedo"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 30400,
+     "x": "M",
+     "w": 0
+    },
+    {
+     "t_ms": 31400,
+     "x": "ma",
+     "w": 1
+    },
+    {
+     "t_ms": 32369,
+     "x": "Sì",
+     "w": 2
+    },
+    {
+     "t_ms": 33158,
+     "x": "ma",
+     "w": 4
+    },
+    {
+     "t_ms": 33564,
+     "x": "lo",
+     "w": 5
+    },
+    {
+     "t_ms": 34191,
+     "x": "do",
+     "w": 6
+    },
+    {
+     "t_ms": 34540,
+     "x": "lo",
+     "w": 7
+    },
+    {
+     "t_ms": 35178,
+     "x": "do",
+     "w": 8
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "it": "Un solo istante i palpiti",
+   "en": "For a single instant, the beating",
+   "who": "N",
+   "s_ms": 35600,
+   "e_ms": 40200,
+   "onset_ms": 36100,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w06_t1.mp3",
+     "it": "Un solo istante, il telefono",
+     "en": "Just a moment, the telephone",
+     "start_ms": 35400,
+     "end_ms": 40400,
+     "to_end": false,
+     "gain_db": -0.16,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "un solo istante il telefono"
+    },
+    {
+     "file": "w06_t2.mp3",
+     "it": "Un solo istante: il parcheggio!",
+     "en": "Just a moment: the parking!",
+     "start_ms": 35400,
+     "end_ms": 40400,
+     "to_end": false,
+     "gain_db": -0.24,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "un solo istante il par cheggio"
+    },
+    {
+     "file": "w06_t3.mp3",
+     "it": "Un solo istante... come fa?",
+     "en": "Just a moment... how does it go?",
+     "start_ms": 35400,
+     "end_ms": 40400,
+     "to_end": false,
+     "gain_db": -0.12,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "un solo istante come fa"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 36100,
+     "x": "Un",
+     "w": 0
+    },
+    {
+     "t_ms": 36500,
+     "x": "so",
+     "w": 1
+    },
+    {
+     "t_ms": 36760,
+     "x": "lo",
+     "w": 1
+    },
+    {
+     "t_ms": 36978,
+     "x": "i",
+     "w": 2
+    },
+    {
+     "t_ms": 38139,
+     "x": "te",
+     "w": 2
+    },
+    {
+     "t_ms": 38320,
+     "x": "i",
+     "w": 3
+    },
+    {
+     "t_ms": 38951,
+     "x": "pi",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "it": "del suo bel cor sentir!",
+   "en": "of her lovely heart, to hear it!",
+   "who": "N",
+   "s_ms": 40200,
+   "e_ms": 44800,
+   "onset_ms": 40480,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w07_t1.mp3",
+     "it": "del suo bel gatto sentir",
+     "en": "to hear her lovely cat",
+     "start_ms": 40000,
+     "end_ms": 45000,
+     "to_end": false,
+     "gain_db": 0.1,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "del suo bel dato sentir"
+    },
+    {
+     "file": "w07_t2.mp3",
+     "it": "del suo trombone sentir",
+     "en": "to hear her trombone",
+     "start_ms": 40000,
+     "end_ms": 45000,
+     "to_end": false,
+     "gain_db": -0.05,
+     "kind": "inpaint",
+     "scribe_recall": 0.75,
+     "scribe_heard": "del suo trombon sentir"
+    },
+    {
+     "file": "w07_t3.mp3",
+     "it": "del suo... bel... oh no!",
+     "en": "of her... lovely... oh no!",
+     "start_ms": 40000,
+     "end_ms": 45000,
+     "to_end": false,
+     "gain_db": -0.03,
+     "kind": "inpaint",
+     "scribe_recall": 0.6,
+     "scribe_heard": "del suo bello no"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 40480,
+     "x": "del",
+     "w": 0
+    },
+    {
+     "t_ms": 41120,
+     "x": "suo",
+     "w": 1
+    },
+    {
+     "t_ms": 41355,
+     "x": "bel",
+     "w": 2
+    },
+    {
+     "t_ms": 41645,
+     "x": "cor",
+     "w": 3
+    },
+    {
+     "t_ms": 42899,
+     "x": "sen",
+     "w": 4
+    },
+    {
+     "t_ms": 43294,
+     "x": "tir",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "it": "I miei sospir confondere",
+   "en": "To mingle my sighs",
+   "who": "N",
+   "s_ms": 44800,
+   "e_ms": 49400,
+   "onset_ms": 45100,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w08_t1.mp3",
+     "it": "I miei vicin confondere",
+     "en": "To confuse my neighbours",
+     "start_ms": 44600,
+     "end_ms": 49600,
+     "to_end": false,
+     "gain_db": -0.05,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "i miei vicin confondere"
+    },
+    {
+     "file": "w08_t2.mp3",
+     "it": "I miei occhiali confondere",
+     "en": "To mix up my glasses",
+     "start_ms": 44600,
+     "end_ms": 49600,
+     "to_end": false,
+     "gain_db": 0.01,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "i miei occhiali confondere"
+    },
+    {
+     "file": "w08_t3.mp3",
+     "it": "I miei... sospir... ma che vuol dir?",
+     "en": "My... sighs... what does that mean?",
+     "start_ms": 44600,
+     "end_ms": 49600,
+     "to_end": false,
+     "gain_db": -0.19,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "i miei sospir ma che vuol dir"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 45100,
+     "x": "I",
+     "w": 0
+    },
+    {
+     "t_ms": 45440,
+     "x": "miei",
+     "w": 1
+    },
+    {
+     "t_ms": 46092,
+     "x": "so",
+     "w": 2
+    },
+    {
+     "t_ms": 46393,
+     "x": "spir",
+     "w": 2
+    },
+    {
+     "t_ms": 47287,
+     "x": "con",
+     "w": 3
+    },
+    {
+     "t_ms": 47680,
+     "x": "fon",
+     "w": 3
+    },
+    {
+     "t_ms": 48448,
+     "x": "de",
+     "w": 3
+    },
+    {
+     "t_ms": 48700,
+     "x": "re",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "it": "per poco a' suoi sospir!",
+   "en": "for a while with her sighs!",
+   "who": "N",
+   "s_ms": 49400,
+   "e_ms": 54000,
+   "onset_ms": 49680,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w09_t1.mp3",
+     "it": "per poco a' suoi starnuti",
+     "en": "for a while with her sneezes",
+     "start_ms": 49200,
+     "end_ms": 54200,
+     "to_end": false,
+     "gain_db": 0.02,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "per poco a suoi sarnuti"
+    },
+    {
+     "file": "w09_t2.mp3",
+     "it": "e poi andare a dormir",
+     "en": "and then go to sleep",
+     "start_ms": 49200,
+     "end_ms": 54200,
+     "to_end": false,
+     "gain_db": 0.01,
+     "kind": "inpaint",
+     "scribe_recall": 0.8,
+     "scribe_heard": "e poi andar a dormir"
+    },
+    {
+     "file": "w09_t3.mp3",
+     "it": "per poco... per... per... per?",
+     "en": "for a while... for... for... for?",
+     "start_ms": 49200,
+     "end_ms": 54200,
+     "to_end": false,
+     "gain_db": -0.01,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "per poco per per per"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 49680,
+     "x": "per",
+     "w": 0
+    },
+    {
+     "t_ms": 50236,
+     "x": "po",
+     "w": 1
+    },
+    {
+     "t_ms": 50875,
+     "x": "co",
+     "w": 1
+    },
+    {
+     "t_ms": 51320,
+     "x": "suoi",
+     "w": 3
+    },
+    {
+     "t_ms": 52384,
+     "x": "so",
+     "w": 4
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "it": "Cielo, si può morir!",
+   "en": "Heavens, one could die!",
+   "who": "N",
+   "s_ms": 54000,
+   "e_ms": 58600,
+   "onset_ms": 54460,
+   "onset_src": "fa",
+   "takes": [
+    null,
+    {
+     "file": "w10_t2.mp3",
+     "it": "Cielo, si può nuotar!",
+     "en": "Heavens, one could swim!",
+     "start_ms": 53800,
+     "end_ms": 58800,
+     "to_end": false,
+     "gain_db": 0.1,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "cielo si puo nuotar di"
+    },
+    {
+     "file": "w10_t3.mp3",
+     "it": "Cielo, non so che dir!",
+     "en": "Heavens, I don't know what to say!",
+     "start_ms": 53800,
+     "end_ms": 58800,
+     "to_end": false,
+     "gain_db": 0.18,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "cielo non so che dir di"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 54460,
+     "x": "Cie",
+     "w": 0
+    },
+    {
+     "t_ms": 55340,
+     "x": "lo",
+     "w": 0
+    },
+    {
+     "t_ms": 55640,
+     "x": "si",
+     "w": 1
+    },
+    {
+     "t_ms": 55920,
+     "x": "può",
+     "w": 2
+    },
+    {
+     "t_ms": 56940,
+     "x": "mo",
+     "w": 3
+    },
+    {
+     "t_ms": 57160,
+     "x": "rir",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "it": "Di più non chiedo, non chiedo.",
+   "en": "I ask no more, I ask no more.",
+   "who": "N",
+   "s_ms": 58600,
+   "e_ms": 63600,
+   "onset_ms": 58780,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w11_t1.mp3",
+     "it": "Di più non chiedo, un caffè",
+     "en": "I ask no more, just a coffee",
+     "start_ms": 58400,
+     "end_ms": 63800,
+     "to_end": false,
+     "gain_db": 0.2,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "di piu non chiedo un caffe"
+    },
+    {
+     "file": "w11_t2.mp3",
+     "it": "Di più non chiedo che una bici",
+     "en": "I ask for nothing more than a bike",
+     "start_ms": 58400,
+     "end_ms": 63800,
+     "to_end": false,
+     "gain_db": 0.07,
+     "kind": "inpaint",
+     "scribe_recall": 0.71,
+     "scribe_heard": "di piu non chiedo che un addii"
+    },
+    {
+     "file": "w11_t3.mp3",
+     "it": "Di più non chiedo... il seguito?",
+     "en": "I ask no more... what comes next?",
+     "start_ms": 58400,
+     "end_ms": 63800,
+     "to_end": false,
+     "gain_db": 0.07,
+     "kind": "inpaint",
+     "scribe_recall": 1.0,
+     "scribe_heard": "di piu non chiedo il seguito"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 58780,
+     "x": "Di",
+     "w": 0
+    },
+    {
+     "t_ms": 59083,
+     "x": "più",
+     "w": 1
+    },
+    {
+     "t_ms": 59954,
+     "x": "non",
+     "w": 2
+    },
+    {
+     "t_ms": 60244,
+     "x": "chie",
+     "w": 3
+    },
+    {
+     "t_ms": 61103,
+     "x": "do",
+     "w": 3
+    },
+    {
+     "t_ms": 61730,
+     "x": "non",
+     "w": 4
+    },
+    {
+     "t_ms": 62032,
+     "x": "chie",
+     "w": 5
+    },
+    {
+     "t_ms": 62903,
+     "x": "do",
+     "w": 5
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "it": "Si può morir d'amor.",
+   "en": "One could die of love.",
+   "who": "N",
+   "s_ms": 63600,
+   "e_ms": 69600,
+   "onset_ms": 63980,
+   "onset_src": "fa",
+   "takes": [
+    {
+     "file": "w12_t1.mp3",
+     "it": "Si può morir di sonno",
+     "en": "One could die of sleepiness",
+     "start_ms": 63400,
+     "end_ms": 74632,
+     "to_end": true,
+     "gain_db": -0.01,
+     "kind": "rerender",
+     "scribe_recall": 1.0,
+     "scribe_heard": "si puo morir di sonno"
+    },
+    {
+     "file": "w12_t2.mp3",
+     "it": "Si può morir di noia",
+     "en": "One could die of boredom",
+     "start_ms": 63400,
+     "end_ms": 74632,
+     "to_end": true,
+     "gain_db": -0.01,
+     "kind": "rerender",
+     "scribe_recall": 1.0,
+     "scribe_heard": "si puo morir di noia"
+    },
+    {
+     "file": "w12_t3.mp3",
+     "it": "Si può sapere come finisce?",
+     "en": "Can someone tell me how it ends?",
+     "start_ms": 63400,
+     "end_ms": 74632,
+     "to_end": true,
+     "gain_db": 0.01,
+     "kind": "rerender",
+     "scribe_recall": 1.0,
+     "scribe_heard": "si puo sapere come finisce"
+    }
+   ],
+   "sylls": [
+    {
+     "t_ms": 63980,
+     "x": "Si",
+     "w": 0
+    },
+    {
+     "t_ms": 64459,
+     "x": "può",
+     "w": 1
+    },
+    {
+     "t_ms": 65387,
+     "x": "mo",
+     "w": 2
+    },
+    {
+     "t_ms": 66978,
+     "x": "d",
+     "w": 3
+    },
+    {
+     "t_ms": 67440,
+     "x": "mor",
+     "w": 4
+    }
+   ]
+  }
+ ],
+ "seed": 3403,
+ "song_id": "BJxDGZBlxoOVTDA5znuu"
+}
