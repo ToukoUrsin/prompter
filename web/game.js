@@ -30,7 +30,9 @@ let ctx = null, sfx = {}, data = {}, buffers = {};
 function audio() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
-    const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination); ctx.master = master;
+    const master = ctx.createGain(); master.gain.value = 1; ctx.master = master;
+    // a missed syllable dulls the whole house for a moment (dip): the music itself stumbles
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = 0.7; master.connect(lp).connect(ctx.destination); ctx.lp = lp;
     const fx = ctx.createGain(); fx.gain.value = 0.55; fx.connect(master); ctx.fx = fx;
     if (FILM) master.gain.value = 0;
   }
@@ -148,10 +150,11 @@ async function startAct(id, opts = {}) {
     return L;
   });
   notes.sort((a, b) => a.tau - b.tau);
+  const beats = lines.flatMap((L) => (L.sylls || []).map((o) => ({ t: o.t_ms / 1000, L }))).sort((a, b) => a.t - b.t);
   // phones: rails are wider (stacked), and notes travel a little faster so dense syllables stay apart
   const narrow = matchMedia('(max-width:700px)').matches;
   run = { id, d, W, lines, notes, maestro, every: LEVELS[maestro ? 'maestro' : 'prompter'].every, sources: [], score: 0, combo: 0, best: 0, counts: { perfetto: 0, bene: 0, cosi: 0, miss: 0, shh: 0, syl: 0, sylHit: 0 },
-    missStreak: 0, heard: [], newGags: 0, route: null, T0: 0, done: false, lead: LEAD[id] * (narrow ? 0.78 : 1), bot: params.get('bot') };
+    missStreak: 0, heard: [], newGags: 0, beats, bp: 0, route: null, T0: 0, done: false, lead: LEAD[id] * (narrow ? 0.78 : 1), bot: params.get('bot') };
   const from = opts.from || 0;
   const c = ctx, T0 = c.currentTime + 1.9 - from; run.T0 = T0;
   run.filmT0 = performance.now() / 1000 + 1.9 - from;
@@ -235,8 +238,16 @@ function sylHit(n, g) {
   n.state = 'hit'; n.grade = g; run.counts.sylHit++; flash(n.lane, true);
   bump(); run.score += Math.round(GRADE[g][3] / 2) * mult(); comboText();
 }
+function dip() {
+  const c = ctx, f = c && c.lp; if (!f) return; const now = c.currentTime;
+  f.frequency.cancelScheduledValues(now); f.frequency.setValueAtTime(Math.max(600, f.frequency.value), now);
+  f.frequency.exponentialRampToValueAtTime(600, now + 0.03); f.frequency.exponentialRampToValueAtTime(20000, now + 0.42);
+  flog({ kind: 'dip' });
+}
+// the singer's mouth and body move on every sung syllable (the Forced Alignment onsets), in both levels
+function pulse(L) { for (const f of singersOf(L)) { f.classList.remove('syl'); void f.offsetWidth; f.classList.add('syl'); } }
 function sylMiss(n) {
-  run.counts.syl++;
+  run.counts.syl++; dip();
   if (run.combo >= run.every) playSfx('gasp', 0, 0.35);
   run.combo = 0; comboText(); glance(n.line);
 }
@@ -244,6 +255,7 @@ function sylMiss(n) {
 function flash(lane, small) {
   const r = $('.rail[data-lane="' + lane + '"]'); if (!r) return;
   const c = small ? 'hit-s' : 'hit'; r.classList.remove('hit', 'hit-s'); void r.offsetWidth; r.classList.add(c);
+  const fl = document.querySelector('#stage .footlights'); if (fl) { fl.classList.remove('lit', 'lit-s'); void fl.offsetWidth; fl.classList.add(small ? 'lit-s' : 'lit'); }
 }
 function singersOf(L) { return [...document.querySelectorAll('#stage .fig')].filter((f) => L.lanes.length > 1 || f.dataset.who === L.who); }
 // a missed syllable: the singer glances down at the prompter's box
@@ -397,6 +409,7 @@ function draw() {
     b.el.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-100%) scale(' + (k >= 1 ? 1 + (k - 1) * 3 : 0.7 + 0.3 * q) + ')';
     b.el.style.opacity = k >= 1 ? String(Math.max(0, 1 - (k - 1) * 4)) : '1';
   }
+  while (run.bp < run.beats.length && run.beats[run.bp].t <= t) { const B = run.beats[run.bp++]; if (B.t > t - 0.12) pulse(B.L); }
   const prog = Math.min(1, t / (run.d.duration_ms / 1000));
   $('#progress').style.width = (prog * 100).toFixed(2) + '%';
 }
@@ -563,7 +576,7 @@ function botPlay() {
 // test patterns (inputs test): exact tap times, judged as if pressed at that instant
 function patternPlay(p) {
   const evs = [];
-  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null || L.state === 'skip') return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); if (p.syl && run.maestro) for (const n of L.syl || []) evs.push({ t: n.tau + o / 1000, lane: n.lane }); });
+  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null || L.state === 'skip') return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); if (p.syl && run.maestro && !(p.syl_skip || []).includes(i)) for (const n of L.syl || []) evs.push({ t: n.tau + o / 1000, lane: n.lane }); });
   if (p.type === 'mash') for (let t = p.from_s; t <= Math.min(p.to_s, run.d.duration_ms / 1000); t += p.every_ms / 1000) for (const ln of (p.lane === 'both' ? ['L', 'R'] : [run.id === 'act1' ? 'C' : p.lane])) evs.push({ t, lane: ln });
   evs.sort((a, b) => a.t - b.t); let k = 0;
   const iv = setInterval(() => {

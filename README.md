@@ -18,7 +18,7 @@ A rhythm game set in the prompter's box of an opera house. The singers have forg
 - **Encore:** write your own wrong line; the server asks Eleven Music to re-sing that one line of Act I live, keeping the orchestra around it, and Scribe reads back what it heard (a second take if it heard under half the words).
 - **Gag reel:** every wrong line you have heard, 261 in all.
 
-Two levels. **Prompter** has one cue per line. **Maestro** (the default) adds a cue on every sung syllable, 591 in all (1.56 to 2.4 cues a second): only the line cue decides whether the right line is sung, but a missed syllable breaks your combo and makes the singer glance down at the box. Every 20 cues in a row (8 on Prompter) the house applauds and throws roses.
+Two levels. **Prompter** has one cue per line. **Maestro** (the default) adds a cue on every sung syllable, 591 in all (1.56 to 2.4 cues a second): only the line cue decides whether the right line is sung, but a missed syllable breaks your combo, dulls the music for a moment and makes the singer glance down at the box. The singers move on every sung syllable and the footlights flare on each hit. Every 20 cues in a row (8 on Prompter) the house applauds and throws roses.
 
 Keyboard (Space, F, J) or touch (left and right half of the screen; on a phone the two lanes stack, top and bottom). Sound check and relaxed timing windows are in the menu.
 

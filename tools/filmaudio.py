@@ -89,6 +89,17 @@ for e in log:
     elif e['kind'] == 'clip':
         b = load(e['file']); a0 = int(e['from'] * SR); b = b[a0:a0 + int(e['dur'] * SR)]
         place(b, vt(e['at']))
+# ---- syllable-miss dips (game.js dip(): master lowpass 20 kHz -> 600 Hz in 30 ms, back to 20 kHz by 420 ms) ----
+for e in log:
+    if e['kind'] != 'dip': continue
+    i0 = int(round(vt(e['perf']) * SR)); n = int(0.45 * SR)
+    if i0 < 0 or i0 >= N: continue
+    seg = mix[i0:i0 + n]; tt = np.arange(len(seg)) / SR
+    fc = np.where(tt < 0.03, 20000 * (600 / 20000) ** (tt / 0.03), 600 * (20000 / 600) ** (np.clip(tt - 0.03, 0, 0.39) / 0.39))
+    a = 1 - np.exp(-2 * math.pi * fc / SR); y = np.zeros_like(seg); prev = seg[0].copy()
+    for k in range(len(seg)):
+        prev = prev + a[k] * (seg[k] - prev); y[k] = prev
+    mix[i0:i0 + len(seg)] = y
 mix = mix[:int(dur * SR)]
 pk = float(np.abs(mix).max())
 if pk > 0.99: mix *= 0.99 / pk
