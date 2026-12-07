@@ -9,7 +9,7 @@ const store = {
 };
 const settings = Object.assign({ offset: 0, windows: 'normal', level: 'maestro' }, store.get('settings', {}));
 const LEVELS = { prompter: { name: 'Prompter', every: 4 }, maestro: { name: 'Maestro', every: 10 } };
-const WINDOWS = { normal: [0.045, 0.09, 0.14], relaxed: [0.062, 0.122, 0.185] };
+const WINDOWS = { normal: [0.045, 0.09, 0.14], relaxed: [0.062, 0.122, 0.185], strict: [0.032, 0.062, 0.095] };
 const GRADE = [['perfetto', 'Perfetto!', 'perfect', 100], ['bene', 'Bene!', 'good', 70], ['cosi', 'Così così', 'ok', 40]];
 const MARK = { C: 0.4, L: 0.88, R: 0.12 };
 const LEAD = { act1: 2.6, act2: 2.2, act3: 1.9, act4: 2.6, act5: 2.2, act6: 1.9 };
@@ -164,6 +164,9 @@ async function startAct(id, opts = {}) {
   }
   flog({ kind: 'act', act: id, at: run.filmT0, from, file: 'audio/' + id + '/' + d.orig });
   playSfx('baton', c.currentTime + 0.15, 0.9);
+  // count-in from the top of an act: the conductor taps three beats (one flight each) and the first tap lands on the fourth
+  const cue1 = !from && lines.find((L) => L.state === 'pending');
+  if (cue1) { const f = d.flight_ms / 1000, R = run; ['3', '2', '1', 'Tap!'].forEach((lab, k) => { const ts = cue1.tau - (3 - k) * f; if (k < 3) playSfx('baton', T0 + ts, 0.5, 1.3); setTimeout(() => { if (run === R && !R.done) countIn(lab); }, Math.max(0, (T0 + ts - c.currentTime) * 1000)); }); }
   const og = c.createGain(); og.gain.value = 1; og.connect(c.master);
   const src = c.createBufferSource(); src.buffer = buffers['audio/' + id + '/' + d.orig]; src.connect(og); if (from) src.start(c.currentTime + 1.9, from); else src.start(T0);
   run.orig = { gain: og }; run.sources.push(src);
@@ -245,6 +248,9 @@ function dip() {
   flog({ kind: 'dip' });
 }
 // the singer's mouth and body move on every sung syllable (the Forced Alignment onsets), in both levels
+function countIn(lab) {
+  const st = $('#stage'); if (!st) return; const el = document.createElement('div'); el.className = 'count' + (lab.length > 1 ? ' go' : ''); el.textContent = lab; st.appendChild(el); setTimeout(() => el.remove(), 600);
+}
 function pulse(L) { for (const f of singersOf(L)) { f.classList.remove('syl'); void f.offsetWidth; f.classList.add('syl'); } }
 function sylMiss(n) {
   run.counts.syl++; dip();

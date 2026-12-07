@@ -269,4 +269,7 @@ footer{font-size:12.5px;line-height:1.5;color:var(--muted);border-top:1px solid 
 @keyframes plead{0%{transform:rotate(-4deg) translateY(4px)}100%{transform:rotate(-13deg) translateY(22px)}}
 .fig.cheer .body{animation:cheer .42s ease-out 3}
 @keyframes cheer{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-26px) rotate(-3deg)}}
-@media (prefers-reduced-motion:reduce){.fig.plead .body,.fig.cheer .body,.fig.syl .fig-svg{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.fig.plead .body,.fig.cheer .body,.fig.syl .fig-svg,.footlights i{animation:none!important}}
+.count{position:absolute;left:50%;top:38%;z-index:4;transform:translate(-50%,-50%);font:italic 600 clamp(48px,9vw,110px)/1 'EB Garamond',Georgia,serif;color:#ffe3a0;text-shadow:0 2px 0 #2a1d17,0 0 30px rgba(255,214,140,.7);pointer-events:none;animation:count .6s ease-out forwards}
+.count.go{color:#fff8e0}
+@keyframes count{0%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(.95)}}
