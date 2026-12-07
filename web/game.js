@@ -576,7 +576,12 @@ function botPlay() {
 // test patterns (inputs test): exact tap times, judged as if pressed at that instant
 function patternPlay(p) {
   const evs = [];
-  if (p.type === 'offsets') run.lines.forEach((L, i) => { const o = p.offsets_ms[i]; if (o == null || L.state === 'skip') return; const lanes = p.lane === 'auto' ? L.lanes : [p.lane]; for (const ln of lanes) evs.push({ t: L.tau + o / 1000, lane: ln }); if (p.syl && run.maestro && !(p.syl_skip || []).includes(i)) for (const n of L.syl || []) evs.push({ t: n.tau + o / 1000, lane: n.lane }); });
+  if (p.type === 'offsets') run.lines.forEach((L, i) => {
+    const o = p.offsets_ms[i], so = o == null ? (p.syl_always ? 0 : null) : o;
+    if (o != null && L.state !== 'skip') for (const ln of (p.lane === 'auto' ? L.lanes : [p.lane])) evs.push({ t: L.tau + o / 1000, lane: ln });
+    // syllables are played even when their line started before 'from' (a film shot that starts mid-line)
+    if (so != null && p.syl && run.maestro && !(p.syl_skip || []).includes(i)) for (const n of L.syl || []) if (n.state !== 'skip') evs.push({ t: n.tau + so / 1000, lane: n.lane });
+  });
   if (p.type === 'mash') for (let t = p.from_s; t <= Math.min(p.to_s, run.d.duration_ms / 1000); t += p.every_ms / 1000) for (const ln of (p.lane === 'both' ? ['L', 'R'] : [run.id === 'act1' ? 'C' : p.lane])) evs.push({ t, lane: ln });
   evs.sort((a, b) => a.t - b.t); let k = 0;
   const iv = setInterval(() => {
